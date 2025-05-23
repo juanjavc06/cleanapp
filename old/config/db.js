@@ -9,7 +9,6 @@ mongoose
     .connect(process.env.DB,{ 
     	useNewUrlParser: true,
     	useUnifiedTopology: true, 
-        
     })
     .catch(e=>{
         console.log('Error de conexion:',e.message)

@@ -1,0 +1,223 @@
+{
+     "dashboard": "dashboard",
+     "bitacora": {
+          "access": [
+               "bitacora",
+               "access"
+          ],
+          "read": [
+               "bitacora",
+               "read"
+          ]
+     },
+     "prospectos": {
+          "assign-vendedor": [
+               "prospectos",
+               "assign-vendedor"
+          ],
+          "access": [
+               "prospectos",
+               "access"
+          ],
+          "read": [
+               "prospectos",
+               "read"
+          ],
+          "create": [
+               "prospectos",
+               "create"
+          ],
+          "edit": [
+               "prospectos",
+               "edit"
+          ],
+          "delete": [
+               "prospectos",
+               "delete"
+          ]
+     },
+     "settings": {
+          "access": [
+               "settings",
+               "access"
+          ],
+          "usuarios": [
+               "settings",
+               "usuarios"
+          ],
+          "roles": [
+               "settings",
+               "roles"
+          ],
+          "proyectos": [
+               "settings",
+               "proyectos"
+          ]
+     },
+     "proyectos": {
+          "access": [
+               "proyectos",
+               "access"
+          ],
+          "read": [
+               "proyectos",
+               "read"
+          ],
+          "create": [
+               "proyectos",
+               "create"
+          ],
+          "edit": [
+               "proyectos",
+               "edit"
+          ],
+          "link-facebook": [
+               "proyectos",
+               "link-facebook"
+          ],
+          "delete": [
+               "proyectos",
+               "delete"
+          ]
+     },
+     "citas": {
+          "access": [
+               "citas",
+               "access"
+          ],
+          "read": [
+               "citas",
+               "read"
+          ],
+          "create": [
+               "citas",
+               "create"
+          ],
+          "edit": [
+               "citas",
+               "edit"
+          ],
+          "delete": [
+               "citas",
+               "delete"
+          ]
+     },
+     "redes_sociales": {
+          "access": [
+               "redes_sociales",
+               "access"
+          ],
+          "read": [
+               "redes_sociales",
+               "read"
+          ],
+          "create": [
+               "redes_sociales",
+               "create"
+          ],
+          "edit": [
+               "redes_sociales",
+               "edit"
+          ],
+          "delete": [
+               "redes_sociales",
+               "delete"
+          ]
+     },
+     "automatizaciones": {
+          "access": [
+               "automatizaciones",
+               "access"
+          ],
+          "read": [
+               "automatizaciones",
+               "read"
+          ],
+          "create": [
+               "automatizaciones",
+               "create"
+          ],
+          "edit": [
+               "automatizaciones",
+               "edit"
+          ],
+          "delete": [
+               "automatizaciones",
+               "delete"
+          ]
+     },
+     "asesores": {
+          "access": [
+               "asesores",
+               "access"
+          ],
+          "read": [
+               "asesores",
+               "read"
+          ],
+          "create": [
+               "asesores",
+               "create"
+          ],
+          "edit": [
+               "asesores",
+               "edit"
+          ],
+          "delete": [
+               "asesores",
+               "delete"
+          ]
+     },
+     "usuarios": {
+          "access": [
+               "usuarios",
+               "access"
+          ],
+          "read": [
+               "usuarios",
+               "read"
+          ],
+          "create": [
+               "usuarios",
+               "create"
+          ],
+          "edit": [
+               "usuarios",
+               "edit"
+          ],
+          "delete": [
+               "usuarios",
+               "delete"
+          ],
+          "update_password": [
+               "usuarios",
+               "update_password"
+          ],
+          "recovery_password": [
+               "usuarios",
+               "recovery_password"
+          ]
+     },
+     "roles": {
+          "access": [
+               "roles",
+               "access"
+          ],
+          "read": [
+               "roles",
+               "read"
+          ],
+          "create": [
+               "roles",
+               "create"
+          ],
+          "edit": [
+               "roles",
+               "edit"
+          ],
+          "delete": [
+               "roles",
+               "delete"
+          ]
+     }
+}

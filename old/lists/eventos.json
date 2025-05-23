@@ -1,0 +1,10 @@
+{
+     "NuevoProspecto": {
+          "Facebook": "nuevo-prospecto/facebook",
+          "Whatsapp": "nuevo-prospecto/whatsapp",
+          "Instagram": "nuevo-prospecto/instagram",
+          "Humanistics": "nuevo-prospecto/Humanistics"
+     },
+     "AgendaCita": "agenda-cita",
+     "RecordatorioCita": "recordatorio-cita"
+}

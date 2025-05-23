@@ -1,0 +1,865 @@
+{
+    "count": 30,
+    "totalCount": 30,
+    "limit": 50,
+    "offset": 0,
+    "items": [
+        {
+            "id": "775131480490059",
+            "name": "etoile",
+            "language": "es_MX",
+            "status": "APPROVED",
+            "wabaId": "104969902571278",
+            "namespace": "e9730c3b_c9df_4583_b62f_35d662aeea86",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "¡Bienvenido! Etoile es una prevención de 58 departamentos totalmente equipados a 5 min de Zona Esmeralda desde $2.9 MDP.\n\nNuestros departamentos tienen vistas panoramicas y amenidades de primer nivel.\n\nTenemos departamentos de:\n\n- 90 m2\n- 120 m2\n- 125 m2\n- 160 m2\n\nVen y conoce nuestro departamento muestra.\n\nAparta con $50,000 MXN, paga a MSI y estrena en Diciembre del 2024!"
+                },
+                {
+                    "type": "HEADER",
+                    "format": "IMAGE",
+                    "example": {
+                        "header_url": [
+                            "https:s//media.messagebird.com/v1/media/4a526cc3-ed10-42c7-9eb2-10b0a41b2be0"
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "Ver Presentación"
+                        },
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "Agendar una Visita"
+                        }
+                    ]
+                }
+            ],
+            "category": "MARKETING",
+            "createdAt": "2023-04-08T22:40:16.666274954Z",
+            "updatedAt": "2023-04-08T22:40:42.536714614Z"
+        },
+        {
+            "id": "689897266225290",
+            "name": "sample_template",
+            "language": "en_US",
+            "status": "APPROVED",
+            "wabaId": "104969902571278",
+            "namespace": "e9730c3b_c9df_4583_b62f_35d662aeea86",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "TEXT",
+                    "text": "Hello World"
+                },
+                {
+                    "type": "BODY",
+                    "text": "Welcome and congratulations!! This message demonstrates your ability to send a WhatsApp message notification. Thank you for taking the time to test with us."
+                },
+                {
+                    "type": "FOOTER",
+                    "text": "WhatsApp Business Platform sample message"
+                }
+            ],
+            "category": "UTILITY",
+            "createdAt": "2023-04-08T22:09:17.819102002Z",
+            "updatedAt": "2023-04-08T22:09:17.819102002Z"
+        },
+        {
+            "id": "1450470532363994",
+            "name": "etoile",
+            "language": "es_MX",
+            "status": "APPROVED",
+            "wabaId": "104268152641741",
+            "namespace": "a613906d_db87_4f0f_a956_39fd0b6c3ca4",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "Bienvenido {{1}}! Etoile es una preventa de 58 departamentos totalmente equipados desde $2.9 MDP.\n\nIncluyen 2 estacionamientos techados y las Amenidades son cancha de Padel, Gimnasios y Asadores\n\nTenemos departamentos de:\n\n- 90 m2\n- 120 m2\n- 125 m2\n- 160 m2",
+                    "example": {
+                        "body_text": [
+                            [
+                                "Ximena"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "HEADER",
+                    "format": "IMAGE",
+                    "example": {
+                        "header_url": [
+                            "https://media.messagebird.com/v1/media/20a4f82b-ba37-4749-b23e-4b48d4e99f0c"
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "Ver Presentación"
+                        },
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "Agendar una Visita"
+                        }
+                    ]
+                }
+            ],
+            "category": "MARKETING",
+            "createdAt": "2023-04-08T15:28:53.045561274Z",
+            "updatedAt": "2023-04-08T15:29:17.239208325Z"
+        },
+        {
+            "id": "769111451171326",
+            "name": "sample_template",
+            "language": "en_US",
+            "status": "APPROVED",
+            "wabaId": "104268152641741",
+            "namespace": "a613906d_db87_4f0f_a956_39fd0b6c3ca4",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "TEXT",
+                    "text": "Hello World"
+                },
+                {
+                    "type": "BODY",
+                    "text": "Welcome and congratulations!! This message demonstrates your ability to send a WhatsApp message notification. Thank you for taking the time to test with us."
+                },
+                {
+                    "type": "FOOTER",
+                    "text": "WhatsApp Business Platform sample message"
+                }
+            ],
+            "category": "UTILITY",
+            "createdAt": "2023-04-08T15:17:57.394527785Z",
+            "updatedAt": "2023-04-08T15:17:57.394527785Z"
+        },
+        {
+            "id": "343914413498657",
+            "name": "sample_happy_hour_announcement",
+            "language": "en_US",
+            "status": "APPROVED",
+            "wabaId": "141244734518917",
+            "namespace": "54e521e3_0481_48e4_8497_6b37e55fed4d",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "VIDEO"
+                },
+                {
+                    "type": "BODY",
+                    "text": "Happy hour is here! 🍺😀🍸\nPlease be merry and enjoy the day. 🎉\nVenue: {{1}}\nTime: {{2}}"
+                },
+                {
+                    "type": "FOOTER",
+                    "text": "This message is from an unverified business."
+                }
+            ],
+            "category": "MARKETING",
+            "rejectedReason": "NONE",
+            "createdAt": "2023-03-30T11:55:54.159055946Z",
+            "updatedAt": "2023-03-30T11:55:54.159055946Z"
+        },
+        {
+            "id": "148918360403876",
+            "name": "sample_flight_confirmation",
+            "language": "es",
+            "status": "APPROVED",
+            "wabaId": "141244734518917",
+            "namespace": "54e521e3_0481_48e4_8497_6b37e55fed4d",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "DOCUMENT"
+                },
+                {
+                    "type": "BODY",
+                    "text": "Confirmamos tu vuelo a {{1}}-{{2}} para el {{3}}."
+                },
+                {
+                    "type": "FOOTER",
+                    "text": "Este mensaje proviene de un negocio no verificado."
+                }
+            ],
+            "category": "UTILITY",
+            "rejectedReason": "NONE",
+            "createdAt": "2023-03-30T11:51:54.48933364Z",
+            "updatedAt": "2023-03-30T11:51:54.48933364Z"
+        },
+        {
+            "id": "461524318330539",
+            "name": "sample_flight_confirmation",
+            "language": "id",
+            "status": "APPROVED",
+            "wabaId": "141244734518917",
+            "namespace": "54e521e3_0481_48e4_8497_6b37e55fed4d",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "DOCUMENT"
+                },
+                {
+                    "type": "BODY",
+                    "text": "Ini merupakan konfirmasi penerbangan Anda untuk {{1}}-{{2}} di {{3}}."
+                },
+                {
+                    "type": "FOOTER",
+                    "text": "Pesan ini berasal dari bisnis yang tidak terverifikasi."
+                }
+            ],
+            "category": "UTILITY",
+            "rejectedReason": "NONE",
+            "createdAt": "2023-03-30T11:34:00.114363608Z",
+            "updatedAt": "2023-03-30T11:34:00.114363608Z"
+        },
+        {
+            "id": "1134144243705841",
+            "name": "sample_movie_ticket_confirmation",
+            "language": "es",
+            "status": "APPROVED",
+            "wabaId": "141244734518917",
+            "namespace": "54e521e3_0481_48e4_8497_6b37e55fed4d",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "IMAGE"
+                },
+                {
+                    "type": "BODY",
+                    "text": "Tu entrada para *{{1}}*\n*Hora* - {{2}}\n*Lugar* - {{3}}\n*Asientos* - {{4}}"
+                },
+                {
+                    "type": "FOOTER",
+                    "text": "Este mensaje proviene de un negocio no verificado."
+                }
+            ],
+            "category": "UTILITY",
+            "rejectedReason": "NONE",
+            "createdAt": "2023-03-30T11:30:49.529837878Z",
+            "updatedAt": "2023-03-30T11:30:49.529837878Z"
+        },
+        {
+            "id": "251440483208054",
+            "name": "sample_happy_hour_announcement",
+            "language": "es",
+            "status": "APPROVED",
+            "wabaId": "141244734518917",
+            "namespace": "54e521e3_0481_48e4_8497_6b37e55fed4d",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "VIDEO"
+                },
+                {
+                    "type": "BODY",
+                    "text": "¡Llegó el happy hour! 🍺😀🍸\nA divertirse y disfrutar. 🎉\nLugar: {{1}}\nHora: {{2}}"
+                },
+                {
+                    "type": "FOOTER",
+                    "text": "Este mensaje proviene de un negocio no verificado."
+                }
+            ],
+            "category": "MARKETING",
+            "rejectedReason": "NONE",
+            "createdAt": "2023-03-30T11:28:38.580527521Z",
+            "updatedAt": "2023-03-30T11:28:38.580527521Z"
+        },
+        {
+            "id": "1597844580605309",
+            "name": "sample_movie_ticket_confirmation",
+            "language": "en_US",
+            "status": "APPROVED",
+            "wabaId": "141244734518917",
+            "namespace": "54e521e3_0481_48e4_8497_6b37e55fed4d",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "IMAGE"
+                },
+                {
+                    "type": "BODY",
+                    "text": "Your ticket for *{{1}}*\n*Time* - {{2}}\n*Venue* - {{3}}\n*Seats* - {{4}}"
+                },
+                {
+                    "type": "FOOTER",
+                    "text": "This message is from an unverified business."
+                }
+            ],
+            "category": "UTILITY",
+            "rejectedReason": "NONE",
+            "createdAt": "2023-03-30T08:03:04.310359728Z",
+            "updatedAt": "2023-03-30T08:03:04.310359728Z"
+        },
+        {
+            "id": "332738541486809",
+            "name": "sample_flight_confirmation",
+            "language": "pt_BR",
+            "status": "APPROVED",
+            "wabaId": "141244734518917",
+            "namespace": "54e521e3_0481_48e4_8497_6b37e55fed4d",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "DOCUMENT"
+                },
+                {
+                    "type": "BODY",
+                    "text": "Esta é a sua confirmação de voo para {{1}}-{{2}} em {{3}}."
+                },
+                {
+                    "type": "FOOTER",
+                    "text": "Esta mensagem é de uma empresa não verificada."
+                }
+            ],
+            "category": "UTILITY",
+            "rejectedReason": "NONE",
+            "createdAt": "2023-03-30T08:01:37.242472068Z",
+            "updatedAt": "2023-03-30T08:01:37.242472068Z"
+        },
+        {
+            "id": "3255034537929922",
+            "name": "sample_happy_hour_announcement",
+            "language": "pt_BR",
+            "status": "APPROVED",
+            "wabaId": "141244734518917",
+            "namespace": "54e521e3_0481_48e4_8497_6b37e55fed4d",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "VIDEO"
+                },
+                {
+                    "type": "BODY",
+                    "text": "O happy hour chegou! 🍺😀🍸\nSeja feliz e aproveite o dia. 🎉\nLocal: {{1}}\nHorário: {{2}}"
+                },
+                {
+                    "type": "FOOTER",
+                    "text": "Esta mensagem é de uma empresa não verificada."
+                }
+            ],
+            "category": "MARKETING",
+            "rejectedReason": "NONE",
+            "createdAt": "2023-03-30T08:00:54.859522966Z",
+            "updatedAt": "2023-03-30T08:00:54.859522966Z"
+        },
+        {
+            "id": "466433484723418",
+            "name": "sample_movie_ticket_confirmation",
+            "language": "pt_BR",
+            "status": "APPROVED",
+            "wabaId": "141244734518917",
+            "namespace": "54e521e3_0481_48e4_8497_6b37e55fed4d",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "IMAGE"
+                },
+                {
+                    "type": "BODY",
+                    "text": "Seu ingresso para *{{1}}*\n*Horário* - {{2}}\n*Local* - {{3}}\n*Assentos* - {{4}}"
+                },
+                {
+                    "type": "FOOTER",
+                    "text": "Esta mensagem é de uma empresa não verificada."
+                }
+            ],
+            "category": "UTILITY",
+            "rejectedReason": "NONE",
+            "createdAt": "2023-03-30T07:57:22.001167399Z",
+            "updatedAt": "2023-03-30T07:57:22.001167399Z"
+        },
+        {
+            "id": "165993405181461",
+            "name": "sample_purchase_feedback",
+            "language": "pt_BR",
+            "status": "APPROVED",
+            "wabaId": "141244734518917",
+            "namespace": "54e521e3_0481_48e4_8497_6b37e55fed4d",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "IMAGE"
+                },
+                {
+                    "type": "BODY",
+                    "text": "Agradecemos a aquisição de {{1}}! Valorizamos seu feedback e gostaríamos de saber mais sobre sua experiência."
+                },
+                {
+                    "type": "FOOTER",
+                    "text": "Esta mensagem é de uma empresa não verificada."
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "Participe da pesquisa",
+                            "url": "https://www.example.com/"
+                        }
+                    ]
+                }
+            ],
+            "category": "MARKETING",
+            "rejectedReason": "NONE",
+            "createdAt": "2023-03-30T07:56:10.618782762Z",
+            "updatedAt": "2023-03-30T07:56:10.618782762Z"
+        },
+        {
+            "id": "500078981380943",
+            "name": "sample_movie_ticket_confirmation",
+            "language": "id",
+            "status": "APPROVED",
+            "wabaId": "141244734518917",
+            "namespace": "54e521e3_0481_48e4_8497_6b37e55fed4d",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "IMAGE"
+                },
+                {
+                    "type": "BODY",
+                    "text": "Tiket Anda untuk *{{1}}*\n*Waktu* - {{2}}\n*Tempat* - {{3}}\n*Kursi* - {{4}}"
+                },
+                {
+                    "type": "FOOTER",
+                    "text": "Pesan ini berasal dari bisnis yang tidak terverifikasi."
+                }
+            ],
+            "category": "UTILITY",
+            "rejectedReason": "NONE",
+            "createdAt": "2023-03-30T07:55:32.418906918Z",
+            "updatedAt": "2023-03-30T07:55:32.418906918Z"
+        },
+        {
+            "id": "134722198526040",
+            "name": "sample_purchase_feedback",
+            "language": "id",
+            "status": "APPROVED",
+            "wabaId": "141244734518917",
+            "namespace": "54e521e3_0481_48e4_8497_6b37e55fed4d",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "IMAGE"
+                },
+                {
+                    "type": "BODY",
+                    "text": "Terima kasih sudah membeli {{1}}! Kami menghargai masukan Anda dan ingin mempelajari lebih lanjut terkait pengalaman Anda."
+                },
+                {
+                    "type": "FOOTER",
+                    "text": "Pesan ini berasal dari bisnis yang tidak terverifikasi."
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "Ikuti survei",
+                            "url": "https://www.example.com/"
+                        }
+                    ]
+                }
+            ],
+            "category": "MARKETING",
+            "rejectedReason": "NONE",
+            "createdAt": "2023-03-30T07:49:23.763152933Z",
+            "updatedAt": "2023-03-30T07:49:23.763152933Z"
+        },
+        {
+            "id": "469117571165284",
+            "name": "sample_happy_hour_announcement",
+            "language": "id",
+            "status": "APPROVED",
+            "wabaId": "141244734518917",
+            "namespace": "54e521e3_0481_48e4_8497_6b37e55fed4d",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "VIDEO"
+                },
+                {
+                    "type": "BODY",
+                    "text": "Jam diskon telah tiba! 🍺😀🍸\nBergembiralah dan nikmati hari Anda. 🎉\nTempat: {{1}}\nWaktu: {{2}}"
+                },
+                {
+                    "type": "FOOTER",
+                    "text": "Pesan ini berasal dari bisnis yang tidak terverifikasi."
+                }
+            ],
+            "category": "MARKETING",
+            "rejectedReason": "NONE",
+            "createdAt": "2023-03-30T05:59:37.703176243Z",
+            "updatedAt": "2023-03-30T05:59:37.703176243Z"
+        },
+        {
+            "id": "764175944513274",
+            "name": "sample_flight_confirmation",
+            "language": "en_US",
+            "status": "APPROVED",
+            "wabaId": "141244734518917",
+            "namespace": "54e521e3_0481_48e4_8497_6b37e55fed4d",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "DOCUMENT"
+                },
+                {
+                    "type": "BODY",
+                    "text": "This is your flight confirmation for {{1}}-{{2}} on {{3}}."
+                },
+                {
+                    "type": "FOOTER",
+                    "text": "This message is from an unverified business."
+                }
+            ],
+            "category": "UTILITY",
+            "rejectedReason": "NONE",
+            "createdAt": "2023-03-30T04:24:00.781179904Z",
+            "updatedAt": "2023-03-30T04:24:00.781179904Z"
+        },
+        {
+            "id": "121291686583596",
+            "name": "sample_purchase_feedback",
+            "language": "es",
+            "status": "APPROVED",
+            "wabaId": "141244734518917",
+            "namespace": "54e521e3_0481_48e4_8497_6b37e55fed4d",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "IMAGE"
+                },
+                {
+                    "type": "BODY",
+                    "text": "¡Gracias por comprar {{1}}! Valoramos tus comentarios y nos gustaría saber cómo fue tu experiencia."
+                },
+                {
+                    "type": "FOOTER",
+                    "text": "Este mensaje proviene de un negocio no verificado."
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "Responder encuesta",
+                            "url": "https://www.example.com/"
+                        }
+                    ]
+                }
+            ],
+            "category": "MARKETING",
+            "rejectedReason": "NONE",
+            "createdAt": "2023-03-30T03:44:41.762469917Z",
+            "updatedAt": "2023-03-30T03:44:41.762469917Z"
+        },
+        {
+            "id": "138878391430620",
+            "name": "sample_purchase_feedback",
+            "language": "en_US",
+            "status": "APPROVED",
+            "wabaId": "141244734518917",
+            "namespace": "54e521e3_0481_48e4_8497_6b37e55fed4d",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "IMAGE"
+                },
+                {
+                    "type": "BODY",
+                    "text": "Thank you for purchasing {{1}}! We value your feedback and would like to learn more about your experience."
+                },
+                {
+                    "type": "FOOTER",
+                    "text": "This message is from an unverified business."
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "Take Survey",
+                            "url": "https://www.example.com/"
+                        }
+                    ]
+                }
+            ],
+            "category": "MARKETING",
+            "rejectedReason": "NONE",
+            "createdAt": "2023-03-29T22:59:04.000436847Z",
+            "updatedAt": "2023-03-29T22:59:04.000436847Z"
+        },
+        {
+            "id": "3023685481187553",
+            "name": "continuar_conversacion",
+            "language": "es",
+            "status": "APPROVED",
+            "wabaId": "141244734518917",
+            "namespace": "54e521e3_0481_48e4_8497_6b37e55fed4d",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "Seguimos conectados contigo, ¿podemos ayudarte con algo más?"
+                }
+            ],
+            "category": "MARKETING",
+            "previousCategory": "ISSUE_RESOLUTION",
+            "createdAt": "2021-03-16T15:55:27.498782173Z",
+            "updatedAt": "2023-03-30T08:03:38.684403657Z"
+        },
+        {
+            "id": "774709423167887",
+            "name": "info_conversacion",
+            "language": "es",
+            "status": "APPROVED",
+            "wabaId": "141244734518917",
+            "namespace": "54e521e3_0481_48e4_8497_6b37e55fed4d",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "Hola {{1}}, bienvenido al chat de ventas de Grupo Manantial. Tenemos los siguientes proyectos disponibles:\n* Parque Esmeralda\n* Residencial Diamante\n* Torre Manantial\n\n¿De cual deseas recibir información?"
+                }
+            ],
+            "category": "MARKETING",
+            "previousCategory": "ALERT_UPDATE",
+            "createdAt": "2021-03-05T18:24:05.857962853Z",
+            "updatedAt": "2023-03-30T11:36:17.059446303Z"
+        },
+        {
+            "id": "570745500550834",
+            "name": "sample_shipping_confirmation",
+            "language": "es",
+            "status": "APPROVED",
+            "wabaId": "141244734518917",
+            "namespace": "54e521e3_0481_48e4_8497_6b37e55fed4d",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "ó tu paquete. La entrega se realizará en {{1}} dí."
+                },
+                {
+                    "type": "FOOTER",
+                    "text": "Este mensaje proviene de un negocio no verificado."
+                }
+            ],
+            "category": "UTILITY",
+            "previousCategory": "SHIPPING_UPDATE",
+            "createdAt": "2021-02-24T02:43:20.638005828Z",
+            "updatedAt": "2023-03-30T08:03:50.266664939Z"
+        },
+        {
+            "id": "441556533757502",
+            "name": "sample_shipping_confirmation",
+            "language": "pt_BR",
+            "status": "APPROVED",
+            "wabaId": "141244734518917",
+            "namespace": "54e521e3_0481_48e4_8497_6b37e55fed4d",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "Seu pacote foi enviado. Ele será entregue em {{1}} dias úteis."
+                },
+                {
+                    "type": "FOOTER",
+                    "text": "Esta mensagem é de uma empresa não verificada."
+                }
+            ],
+            "category": "UTILITY",
+            "previousCategory": "SHIPPING_UPDATE",
+            "createdAt": "2021-02-24T02:43:20.626182125Z",
+            "updatedAt": "2023-03-30T11:43:54.529802571Z"
+        },
+        {
+            "id": "242116504180587",
+            "name": "sample_shipping_confirmation",
+            "language": "en_US",
+            "status": "APPROVED",
+            "wabaId": "141244734518917",
+            "namespace": "54e521e3_0481_48e4_8497_6b37e55fed4d",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "Your package has been shipped. It will be delivered in {{1}} business days."
+                },
+                {
+                    "type": "FOOTER",
+                    "text": "This message is from an unverified business."
+                }
+            ],
+            "category": "UTILITY",
+            "previousCategory": "SHIPPING_UPDATE",
+            "createdAt": "2021-02-24T02:43:20.608746411Z",
+            "updatedAt": "2023-03-30T07:41:47.433277256Z"
+        },
+        {
+            "id": "233986391704148",
+            "name": "sample_shipping_confirmation",
+            "language": "id",
+            "status": "APPROVED",
+            "wabaId": "141244734518917",
+            "namespace": "54e521e3_0481_48e4_8497_6b37e55fed4d",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "Paket Anda sudah dikirim. Paket akan sampai dalam {{1}} hari kerja."
+                },
+                {
+                    "type": "FOOTER",
+                    "text": "Pesan ini berasal dari bisnis yang tidak terverifikasi."
+                }
+            ],
+            "category": "UTILITY",
+            "previousCategory": "SHIPPING_UPDATE",
+            "createdAt": "2021-02-24T02:43:20.59755046Z",
+            "updatedAt": "2023-03-30T07:36:54.420572158Z"
+        },
+        {
+            "id": "4023517614367763",
+            "name": "sample_issue_resolution",
+            "language": "es",
+            "status": "APPROVED",
+            "wabaId": "141244734518917",
+            "namespace": "54e521e3_0481_48e4_8497_6b37e55fed4d",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "Hola, {{1}}. ¿Pudiste solucionar el problema que tenías?"
+                },
+                {
+                    "type": "FOOTER",
+                    "text": "Este mensaje proviene de un negocio no verificado."
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "Sí"
+                        },
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "No"
+                        }
+                    ]
+                }
+            ],
+            "category": "MARKETING",
+            "previousCategory": "ISSUE_RESOLUTION",
+            "createdAt": "2021-02-24T02:43:20.5761997Z",
+            "updatedAt": "2023-03-30T05:28:22.359639136Z"
+        },
+        {
+            "id": "899570643949466",
+            "name": "sample_issue_resolution",
+            "language": "id",
+            "status": "APPROVED",
+            "wabaId": "141244734518917",
+            "namespace": "54e521e3_0481_48e4_8497_6b37e55fed4d",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "Halo {{1}}, apakah kami bisa mengatasi masalah yang sedang Anda hadapi?"
+                },
+                {
+                    "type": "FOOTER",
+                    "text": "Pesan ini berasal dari bisnis yang tidak terverifikasi."
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "Ya"
+                        },
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "Tidak"
+                        }
+                    ]
+                }
+            ],
+            "category": "MARKETING",
+            "previousCategory": "ISSUE_RESOLUTION",
+            "createdAt": "2021-02-24T02:43:20.564662859Z",
+            "updatedAt": "2023-03-30T08:01:31.130108794Z"
+        },
+        {
+            "id": "797045121223930",
+            "name": "sample_issue_resolution",
+            "language": "en_US",
+            "status": "APPROVED",
+            "wabaId": "141244734518917",
+            "namespace": "54e521e3_0481_48e4_8497_6b37e55fed4d",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "Hi {{1}}, were we able to solve the issue that you were facing?"
+                },
+                {
+                    "type": "FOOTER",
+                    "text": "This message is from an unverified business."
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "Yes"
+                        },
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "No"
+                        }
+                    ]
+                }
+            ],
+            "category": "UTILITY",
+            "previousCategory": "ISSUE_RESOLUTION",
+            "createdAt": "2021-02-24T02:43:20.546619361Z",
+            "updatedAt": "2023-03-29T18:40:08.485587537Z"
+        },
+        {
+            "id": "755098821814078",
+            "name": "sample_issue_resolution",
+            "language": "pt_BR",
+            "status": "APPROVED",
+            "wabaId": "141244734518917",
+            "namespace": "54e521e3_0481_48e4_8497_6b37e55fed4d",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "Oi, {{1}}. Nós conseguimos resolver o problema que você estava enfrentando?"
+                },
+                {
+                    "type": "FOOTER",
+                    "text": "Esta mensagem é de uma empresa não verificada."
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "Sim"
+                        },
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "Não"
+                        }
+                    ]
+                }
+            ],
+            "category": "MARKETING",
+            "previousCategory": "ISSUE_RESOLUTION",
+            "createdAt": "2021-02-24T02:43:20.518872069Z",
+            "updatedAt": "2023-03-30T05:50:22.512809797Z"
+        }
+    ]
+}
