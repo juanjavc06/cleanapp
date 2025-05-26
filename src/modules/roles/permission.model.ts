@@ -42,7 +42,5 @@ PermissionTypeSchema.add({
     permissions: [PermissionTypeSchema]
 })
 
-
 export const PermissionSchema = PermissionTypeSchema 
 export default PermissionSchema
-
