@@ -6,11 +6,17 @@ import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import bodyParser from 'body-parser';
 import fileupload from 'express-fileupload';
+
+
+
+import roleRouter from '../modules/roles/role.router';
+
+
 import contactRouter from '../modules/contacts/contact.router';
 import spaceRouter from '../modules/spaces/space.router';
 
 
-export function startApplication({ cookieParser }: { cookieParser: cookieParser }) : express.Express {
+export function startApplication({ cookieParser }: { cookieParser: cookieParser }): express.Express {
     const app = express();
 
     //middlewares
@@ -37,8 +43,10 @@ export function startApplication({ cookieParser }: { cookieParser: cookieParser 
 
     //AGREGAR RUTAS AL SERVIDOR
     app.use(
-      contactRouter,
-      spaceRouter
+        '/api',
+        contactRouter,
+        spaceRouter,
+        roleRouter
     );
     return app;
 }

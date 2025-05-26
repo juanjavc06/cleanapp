@@ -1,6 +1,7 @@
 import { FilterQuery, PipelineStage } from "mongoose";
 import RoleModel, { RoleAttrs, RoleDoc } from "./role.model";
 import { Paginate } from "../../shared/paginate.type";
+import { RoleNotFoundError } from "./role.errors";
 
 export const createRole = async (data: RoleAttrs) => {
   try {
@@ -17,6 +18,7 @@ export const createRole = async (data: RoleAttrs) => {
 
 export const deleteRole = async (id: string) => {
   try {
+    if (await RoleModel.findById(id) === null)  throw new RoleNotFoundError();
     const role = await RoleModel.findByIdAndDelete(id);
     return role;
   } catch (err: any) {
@@ -26,6 +28,8 @@ export const deleteRole = async (id: string) => {
 
 export const updateRole = async (id: string, data: RoleAttrs): Promise<RoleDoc | null> => {
   try {
+
+    if (await RoleModel.findById(id) === null)  throw new RoleNotFoundError();
     const role = await RoleModel.findByIdAndUpdate(id, data, { new: true });
     return role;
   } catch (err: any) {
@@ -71,7 +75,10 @@ export const paginateRoles = async (query: Paginate<RoleDoc>, filter: FilterQuer
 
 export const getRole = async (id: string) => {
   try {
+
     const role = await RoleModel.findById(id);
+    if (role === null)  throw new RoleNotFoundError();
+
     return role;
   } catch (err: any) {
     throw err;

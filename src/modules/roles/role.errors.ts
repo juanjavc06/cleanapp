@@ -1,14 +1,13 @@
-// modules/users/user.errors.ts
 import { AppError } from '../../shared/appError';
 
-export class EmailDuplicadoError extends AppError {
+export class RoleDuplicadoError extends AppError {
   constructor() {
-    super('El email ya está registrado.', 409);
+    super('Ya existe un rol con ese nombre.', 409);
   }
 }
 
-export class UsuarioNoEncontradoError extends AppError {
+export class RoleNotFoundError extends AppError {
   constructor() {
-    super('Usuario no encontrado.', 404);
+    super('El rol especificado no existe.', 404);
   }
 }

@@ -1,7 +1,7 @@
 import { Schema, model, AggregatePaginateModel } from "mongoose";
 // import { getSchemaTreePermission } from "..";
 
-import { PermissionSchema, PermissionType } from "./permissions/permission.schema";
+import { PermissionSchema, PermissionType } from "./permission.model";
 import mongooseAggregatePaginate from "mongoose-aggregate-paginate-v2";
 
 
@@ -12,7 +12,9 @@ export interface RoleAttrs {
   permissions?: PermissionType[];
 }
 
-export interface RoleDoc extends Document, RoleAttrs {}
+export interface RoleDoc extends Document, RoleAttrs {
+    toObject(): RoleAttrs; 
+}
 
 
 export const RolesSchema = new Schema({

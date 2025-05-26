@@ -1,11 +1,14 @@
-
-
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import mongoose from 'mongoose';
 import { createRole, deleteRole, updateRole, paginateRoles, getRole } from './role.service';
-
+import RoleModel from './role.model';
 
 describe('Role Service', () => {
+
+    //Quiero probar que el servicio de roles funcione correctamente.
+    //Necesito crear, y eliminar roles.
+    //Necesito actualizar el arbol de roles,
+    //Necesito obtener y paginar la lista de roles
 
     const permission = [
         {
@@ -40,10 +43,9 @@ describe('Role Service', () => {
     });
 
 
-    //Quiero probar que el servicio de roles funcione correctamente.
-    //Necesito crear, y eliminar roles.
-    //Necesito actualizar el arbol de roles,
-    //Necesito obtener y paginar la lista de roles
+    beforeEach(async () => {
+        await RoleModel.deleteMany({});
+    });
 
     it("Debe crear un rol", async () => {
         const role = await createRole({
@@ -69,7 +71,7 @@ describe('Role Service', () => {
         });
 
         const deletedRole = await deleteRole(role._id.toString());
-        console.log('deletedRole', deletedRole);
+        // console.log('deletedRole', deletedRole);
         expect(deletedRole).toBeDefined();
     });
 
@@ -162,6 +164,12 @@ describe('Role Service', () => {
 
 
     it("Debe obtener y paginar los roles con filtro", async () => {
+        const rolesprev = await paginateRoles({
+            page: 1,
+            limit: 10,
+            sort: { createdAt: -1 },
+        }, { name: "Role Test" });
+
 
         for (let i = 0; i < 30; i++) {
             await createRole({
@@ -180,6 +188,12 @@ describe('Role Service', () => {
 
         expect(roles).toBeDefined();
         expect(roles.data).toHaveLength(10);
+        expect(roles.pages).toBe(3);
+        expect(roles.page).toBe(1);
+        expect(roles.total).toBe(30);
+        expect(roles.limit).toBe(10);
+        expect(roles.next).toBe(2);
+        expect(roles.prev).toBe(null);
     });
 
 });
