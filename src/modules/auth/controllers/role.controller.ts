@@ -5,8 +5,8 @@ import {
   updateRole,
   paginateRoles,
   getRole
-} from './role.service';
-import { handleError } from '../../shared/appError';
+} from '../services/role.service';
+import { handleError } from '../../../shared/appError';
 
 export const create = async (req: Request, res: Response) => {
   try {

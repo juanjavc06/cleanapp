@@ -1,7 +1,7 @@
 import { FilterQuery, PipelineStage } from "mongoose";
-import RoleModel, { RoleAttrs, RoleDoc } from "./role.model";
-import { Paginate } from "../../shared/paginate.type";
-import { RoleNotFoundError } from "./role.errors";
+import RoleModel, { RoleAttrs, RoleDoc } from "../models/role.model";
+import { Paginate } from "../../../shared/paginate.type";
+import { RoleNotFoundError } from "../errors/role.errors";
 
 export const createRole = async (data: RoleAttrs) => {
   try {

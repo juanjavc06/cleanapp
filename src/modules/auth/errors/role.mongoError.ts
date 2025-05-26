@@ -1,4 +1,4 @@
-import { EmailDuplicadoError } from "./role.errors";
+import { RoleDuplicadoError } from "./role.errors";
 
 export function handleMongoError(error: any): never {
 //   if (error.code === 11000 && error.keyPattern?.email) {

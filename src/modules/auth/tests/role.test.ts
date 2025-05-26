@@ -1,7 +1,7 @@
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import mongoose from 'mongoose';
-import { createRole, deleteRole, updateRole, paginateRoles, getRole } from './role.service';
-import RoleModel from './role.model';
+import { createRole, deleteRole, updateRole, paginateRoles, getRole } from '../auth/services/role.service';
+import RoleModel from '../auth/models/role.model';
 
 describe('Role Service', () => {
 

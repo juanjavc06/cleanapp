@@ -9,7 +9,7 @@ import fileupload from 'express-fileupload';
 
 
 
-import roleRouter from '../modules/roles/role.router';
+import roleRouter from '../modules/auth/routers/role.router';
 
 
 import contactRouter from '../modules/contacts/contact.router';
