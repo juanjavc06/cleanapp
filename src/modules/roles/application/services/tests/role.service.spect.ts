@@ -1,0 +1,85 @@
+import { Test, TestingModule } from '@nestjs/testing';
+import { RoleService } from '../role.service';
+import { RoleRepository } from '../../../infrastructure/database/repositories/role.repository';
+import { NotFoundException } from '@nestjs/common';
+import { Role } from 'src/modules/roles/domain/interfaces/role.interface';
+
+const mockRepo = {
+  create: jest.fn(),
+  findAll: jest.fn(),
+  findById: jest.fn(),
+  update: jest.fn(),
+  delete: jest.fn(),
+};
+
+describe('RoleService', () => {
+  let service: RoleService;
+
+  beforeEach(async () => {
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        RoleService,
+        { provide: RoleRepository, useValue: mockRepo },
+      ],
+    }).compile();
+
+    service = module.get<RoleService>(RoleService);
+  });
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
+  it('debe crear un rol', async () => {
+    mockRepo.create.mockResolvedValue({ name: 'Admin' });
+
+    const result = await service.createRole(
+        {
+            name: 'Admin',
+            title: 'Admin',
+            description: 'Admin',
+            required: ['Admin'],
+            editable: true,
+            type: 1,
+            permissions: []
+        }
+    );
+
+    expect(result).toEqual({ name: 'Admin' });
+    expect(mockRepo.create).toHaveBeenCalledWith({ name: 'Admin', permissions: [] });
+  });
+
+  it('debe lanzar error si no encuentra el rol por ID', async () => {
+    mockRepo.findById.mockResolvedValue(null);
+
+    await expect(service.findRoleById('id-no-existe')).rejects.toThrow(NotFoundException);
+  });
+
+  it('debe actualizar un rol existente', async () => {
+    const updatedRole = <Role>{ name: 'Nuevo Nombre' };
+    mockRepo.update.mockResolvedValue(updatedRole);
+
+    const result = await service.updateRole('123', updatedRole);
+    expect(result).toBe(updatedRole);
+  });
+
+  it('debe lanzar error si al actualizar el rol no existe', async () => {
+    mockRepo.update.mockResolvedValue(null);
+
+    await expect(service.updateRole('123', <Role>{ name: 'X', title: 'X', required: ['X'], editable: true, type: 1, permissions: [] })).rejects.toThrow(NotFoundException);
+  });
+
+  it('debe eliminar un rol correctamente', async () => {
+    const role = { _id: '1', name: 'Eliminar' };
+    mockRepo.delete.mockResolvedValue(role);
+
+    const result = await service.deleteRole('1');
+    expect(result).toEqual(role);
+  });
+
+  it('debe lanzar error si al eliminar el rol no existe', async () => {
+    mockRepo.delete.mockResolvedValue(null);
+
+    await expect(service.deleteRole('1')).rejects.toThrow(NotFoundException);
+  });
+});
