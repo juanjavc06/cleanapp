@@ -36,11 +36,8 @@ describe('RoleService', () => {
     const result = await service.createRole(
         {
             name: 'Admin',
-            title: 'Admin',
             description: 'Admin',
-            required: ['Admin'],
             editable: true,
-            type: 1,
             permissions: []
         }
     );

@@ -1,20 +1,28 @@
-import { CreateRoleDto } from '../dto/createRole.dto';
+import { CreatePermissionDto, CreateRoleDto } from '../dto/createRole.dto';
 import { UpdateRoleDto } from '../dto/updateRole.dto';
-import { Role } from '../../domain/interfaces/role.interface';
+import { Permission, Role } from '../../domain/interfaces/role.interface';
 
-export const mapCreateDtoToRole = (dto: CreateRoleDto): Role => ({
+const mapPermissionDtoToPermission = (dto: CreatePermissionDto): Permission => ({
   name: dto.name,
+  title: dto.title,
   description: dto.description,
   editable: dto.editable ?? true,
-  required: dto.permissions?.map(p => p.required) ?? [],
-  permissions: dto.permissions ?? [],
+  type: dto.type,
+  required: dto.required ?? [],
+  permissions: dto.permissions?.map(mapPermissionDtoToPermission) ?? [],
 });
 
-export const mapUpdateDtoToRole = (
+
+export const mapUpdateRoleDtoToRole = (
   dto: UpdateRoleDto,
   existing: Role
 ): Role => ({
   ...existing,
   ...dto,
-  permissions: dto.permissions ?? existing.permissions,
+  permissions: dto.permissions?.map(mapPermissionDtoToPermission) ?? existing.permissions,
+});
+
+export const mapCreateRoleDtoToRole = (dto: CreateRoleDto): Role => ({
+  ...dto,
+  permissions: dto.permissions?.map(mapPermissionDtoToPermission) ?? [],
 });

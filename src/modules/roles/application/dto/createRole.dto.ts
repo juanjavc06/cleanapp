@@ -3,7 +3,8 @@ import {
     IsOptional,
     IsBoolean,
     ValidateNested,
-    IsArray
+    IsArray,
+    IsNumber
   } from 'class-validator';
   import { Type } from 'class-transformer';
   
@@ -46,6 +47,10 @@ import {
     @IsOptional()
     @IsBoolean()
     editable?: boolean;
+
+    // @IsOptional()
+    @IsNumber()
+    type?: number;
   
     @IsArray()
     @ValidateNested({ each: true })
