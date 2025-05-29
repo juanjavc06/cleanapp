@@ -34,12 +34,12 @@ describe('RoleService', () => {
     mockRepo.create.mockResolvedValue({ name: 'Admin' });
 
     const result = await service.createRole(
-        {
-            name: 'Admin',
-            description: 'Admin',
-            editable: true,
-            permissions: []
-        }
+      {
+        name: 'Admin',
+        description: 'Admin',
+        editable: true,
+        permissions: []
+      }
     );
 
     expect(result).toEqual({ name: 'Admin' });

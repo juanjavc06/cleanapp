@@ -19,28 +19,28 @@ import { UpdateRoleDto } from '../../application/dto/updateRole.dto';
 export class RoleController {
   constructor(private readonly roleService: RoleService) { }
 
-  @Post()
+  @Post("")
   @HttpCode(HttpStatus.CREATED)
   create(@Body() createRoleDto: CreateRoleDto) {
     return this.roleService.createRole(createRoleDto);
   }
 
-  @Get()
+  @Get("")
   findAll() {
     return this.roleService.findAllRoles();
   }
 
-  @Get(':id')
+  @Get("/:id")
   findOne(@Param('id') id: string) {
     return this.roleService.findRoleById(id);
   }
 
-  @Put(':id')
+  @Put("/:id")
   update(@Param('id') id: string, @Body() updateRoleDto: UpdateRoleDto) {
     return this.roleService.updateRole(id, updateRoleDto);
   }
 
-  @Delete(':id')
+  @Delete("/:id")
   remove(@Param('id') id: string) {
     return this.roleService.deleteRole(id);
   }

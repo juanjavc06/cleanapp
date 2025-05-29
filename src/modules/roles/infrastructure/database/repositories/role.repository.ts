@@ -30,9 +30,4 @@ export class RoleRepository {
     async delete(id: string): Promise<Role | null> {
         return this.roleModel.findByIdAndDelete(id).exec();
     }
-
-    // async create(role: Role): Promise<Role> {
-    //     const createdRole = new this.roleModel(role);
-    //     return createdRole.save();
-    // }
 }

@@ -2,6 +2,7 @@
 
 
 export interface Permission {
+    _id?: string;
     name: string;
     title: string;
     description?: string;
@@ -13,6 +14,7 @@ export interface Permission {
 
 
 export interface Role  {
+    _id?: string;
     name: string;
     description?: string;
     editable?: boolean;
