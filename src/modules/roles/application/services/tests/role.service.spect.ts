@@ -76,7 +76,7 @@ describe('RoleService', () => {
 
   it('debe lanzar error si al eliminar el rol no existe', async () => {
     mockRepo.delete.mockResolvedValue(null);
-
+t
     await expect(service.deleteRole('1')).rejects.toThrow(NotFoundException);
   });
 });
