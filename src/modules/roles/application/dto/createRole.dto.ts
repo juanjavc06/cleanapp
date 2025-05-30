@@ -9,6 +9,9 @@ import {
   import { Type } from 'class-transformer';
   
   export class CreatePermissionDto {
+
+
+
     @IsString()
     name: string;
   
@@ -23,8 +26,8 @@ import {
     @IsBoolean()
     editable?: boolean;
   
-    @IsOptional()
-    type?: number;
+    @IsNumber()
+    type: number;
   
     @IsArray()
     @IsString({ each: true })
