@@ -5,5 +5,5 @@ import {  } from 'express';
 
 export interface FileStorageInterface {
     
-    uploadFile(file: Express): Promise<FileMetaVO>;
+    // uploadFile(file: Express.Multer.File): Promise<FileMetaVO>;
 }

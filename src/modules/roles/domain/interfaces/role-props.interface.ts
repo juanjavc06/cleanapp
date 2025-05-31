@@ -1,4 +1,4 @@
-import { Permission } from "../entities/permission.entity";
+import { Permission, RolePermission } from "../entities/permission.entity";
 import { PermissionProps } from "./permission-props.interface";
 
 export interface RoleProps {
@@ -7,5 +7,5 @@ export interface RoleProps {
     editable?: boolean;
     type?: number;
     description?: string;
-    permissions?: PermissionProps[];
+    permissions?: string[];
 }

@@ -11,5 +11,5 @@ export class PermissionSchemaClass {
   @Prop({ type: [String] }) required: string[];
   @Prop() editable?: boolean;
   @Prop() type?: number;
-  @Prop({ type: [Object] }) permissions?: PermissionSchemaClass[];
+  @Prop({ type: [String] }) permissions?: string[];
 }

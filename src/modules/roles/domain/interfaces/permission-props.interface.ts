@@ -4,7 +4,7 @@ export interface PermissionProps {
     name: string;
     title: string;
     description: string;
-    required: string[];
-    hasPermission: boolean;
-    permissions: PermissionProps[];
+    
+    required?: string[];
+    permissions?: Permission[];
 }

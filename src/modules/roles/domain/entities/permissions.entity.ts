@@ -1,0 +1,60 @@
+import { Permission } from "./permission.entity"
+
+const
+    access = {
+        name: "access",
+        title: "Acceso al Módulo",
+    },
+    read = {
+        name: "read",
+        title: "Visualizar",
+    },
+    create = {
+        name: "create",
+        title: "Crear",
+    },
+    edit = {
+        name: "edit",
+        title: "Editar",
+    },
+    delete_ = {
+        name: "delete",
+        title: "Eliminar",
+    }
+
+//Modulos del sistema y sus permisos
+export const modulosPermisos = <Permission[]>[
+    Permission.create({
+        name: "roles",
+        title: "Roles de Usuario",
+        description: "Permisos de Roles",
+        required: ["roles", "access"],
+        permissions: [
+            Permission.create({
+                ...access,
+                description: "Permite acceder al módulo de roles",
+                required: ["roles", "read"],
+            }),
+            Permission.create({
+                ...read,
+                description: "Permite visualizar los roles de usuario",
+            }),
+            Permission.create({
+                ...create,
+                description: "Permite crear roles de usuario",
+                required: ["roles", "access"],//Requiere acceso al módulo para crear
+            }),
+            Permission.create({
+                ...edit,
+                description: "Permite editar roles de usuario",
+                required: ["roles", "access"],//Requiere acceso al módulo para editar
+            }),
+            Permission.create({
+                ...delete_,
+                description: "Permite eliminar roles de usuario",
+                required: ["roles", "access"], //Requiere acceso al módulo para eliminar
+            }),
+        ]
+    }),
+]
+

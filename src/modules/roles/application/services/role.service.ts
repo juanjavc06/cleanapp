@@ -4,6 +4,8 @@ import { Role } from "../../domain/entities/role.entity";
 import { CreateRoleDto } from "../dto/createRole.dto";
 import { mapUpdateRoleDtoToRole, mapCreateRoleDtoToRole } from "../mappers/role.mapper";
 import { UpdateRoleDto } from "../dto/updateRole.dto";
+import { PaginationQueryDto } from "src/shared/application/dtos/pagination-query.dto";
+import { PaginatedResult } from "src/shared/application/dtos/paginationMeta.dto";
 
 
 @Injectable()  
@@ -34,13 +36,14 @@ export class RoleService {
             throw new NotFoundException(`Role ${id} no encontrado`);
         }
 
-        const updated = await this.roleRepository.update(id, mapUpdateRoleDtoToRole(role, existingRole));
+        const newRole = mapUpdateRoleDtoToRole(role, existingRole);
+        const updated = await this.roleRepository.update(id, newRole);
 
         if (!updated) {
           throw new NotFoundException(`No se pudo actualizar el role ${id}`);
         }
-        
-        return this.roleRepository.update(id, mapUpdateRoleDtoToRole(role, existingRole));
+
+        return updated;
     }
 
     async deleteRole(id: string): Promise<Role | null> {
@@ -55,4 +58,10 @@ export class RoleService {
         return deleted;
         // return this.roleRepository.delete(id);
     }
+
+
+    async getRoles(query: PaginationQueryDto): Promise<PaginatedResult<Role>> {
+        // Aquí puedes añadir lógica de negocio, como añadir filtros por rol del usuario
+        return this.roleRepository.findPaginated(query);
+      }
 }

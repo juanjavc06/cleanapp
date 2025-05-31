@@ -7,6 +7,8 @@ import { MongoMemoryServer } from 'mongodb-memory-server';
 import mongoose, { Connection } from 'mongoose';
 import { Permission } from 'src/modules/roles/domain/entities/permission.entity';
 import { RoleProps } from 'src/modules/roles/domain/interfaces/role-props.interface';
+import { PaginationQueryDto, SortOrder } from 'src/shared/application/dtos/pagination-query.dto';
+import { PaginatedResult } from 'src/shared/application/dtos/paginationMeta.dto';
 
 describe('RoleRepository', () => {
   let repository: RoleRepository;
@@ -42,23 +44,21 @@ describe('RoleRepository', () => {
   });
 
   const mockPermissions = [
-    {
-      name: 'Permiso Test',
-      title: 'permiso-test',
-      description: 'Este es un permiso de test',
-      required: [],
-      hasPermission: false,
-      permissions: [
-        {
-          name: 'Permiso Sub',
-          title: 'permiso-sub',
-          description: 'Este es un permiso hijo',
-          required: [],
-          hasPermission: false,
-          permissions: [],
-        },
-      ],
-    },
+    "user|access",
+    "user|read",
+    "user|create",
+    "user|edit",
+    "user|delete",
+    "role|access",
+    "role|read",
+    "role|create",
+    "role|edit",
+    "role|delete",
+    "permission|access",
+    "permission|read",
+    "permission|create",
+    "permission|edit",
+    "permission|delete",
   ];
 
   it('Debe crear un rol correctamente', async () => {
@@ -73,7 +73,7 @@ describe('RoleRepository', () => {
     expect(role.permissions).toBeDefined();
     
     if (role.permissions) {
-      expect(role.permissions.length).toBe(1);
+      expect(role.permissions.length).toBe(mockPermissions.length);
     }
   });
 
@@ -109,5 +109,59 @@ describe('RoleRepository', () => {
 
     expect(deleted).toBeDefined();
     expect(found).toBeNull();
+  });
+
+
+
+  it('Debe Paginar los roles correctamente', async () => {
+
+    for (let i = 0; i < 30; i++) {
+      await repository.create(Role.create(<RoleProps>{ name: `Role ${i}`, permissions: [] }));
+    }
+
+
+    const paginate = await repository.findPaginated({
+      page: 1,
+      limit: 20,
+    })
+    const result = await repository.findAll();
+    expect(result.length).toBe(20);
+    
+    
+
+  });
+
+
+    it('debe retornar una lista paginada de usuarios', async () => {
+    const query: PaginationQueryDto = {
+      page: 1,
+      limit: 2,
+      sortBy: 'createdAt',
+      sortOrder: SortOrder.DESC,
+      filters: { role: 'admin' },
+    };
+
+    const fakeUsers: Role[] = [
+      Role.create({ name: 'Juan', description: 'Juan', editable: true, type: 1, permissions: [] }),
+      Role.create({ name: 'Ana', description: 'Ana', editable: true, type: 1, permissions: [] }),
+    ];
+
+    const expectedResult: PaginatedResult<Role> = {
+      data: fakeUsers,
+      meta: {
+        total: 10,
+        limit: 2,
+        pages: 5,
+        page: 1,
+      },
+    };
+
+    const result = await repository.findPaginated(query);
+
+    expect(result).toEqual(expectedResult);
+    expect(result.meta.total).toBe(10);
+    expect(result.meta.limit).toBe(2);
+    expect(result.meta.pages).toBe(5);
+    expect(result.meta.page).toBe(1);
   });
 });
