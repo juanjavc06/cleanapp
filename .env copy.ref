@@ -15,7 +15,12 @@ URL = 'http://localhost:5173'
 
 # PORT=3000
 MONGO_URI=mongodb://localhost:27017/leadconnect
-AWS_REGION=us-west-1
-AWS_BUCKET=leadconnect-archivos
-AWS_ACCESS_KEY_ID=tu_key
-AWS_SECRET_ACCESS_KEY=tu_secret
+STORAGE_DRIVER=s3 # o minio
+AWS_REGION=us-east-1
+AWS_ACCESS_KEY_ID=...
+AWS_SECRET_ACCESS_KEY=...
+MINIO_ENDPOINT=localhost
+MINIO_PORT=9000
+MINIO_ACCESS_KEY=minio
+MINIO_SECRET_KEY=minio123
+MINIO_PUBLIC_URL=http://localhost:9000
