@@ -1,10 +1,8 @@
-
-
 export interface FileMetaVO {
-    
-    filename: string;
-    originalFileName: number;
-    type: string;
-
+    bucket: string;
+    key: string;
+    originalName: string;
+    extension: string;
+    size: number;
     url: string;
 }
