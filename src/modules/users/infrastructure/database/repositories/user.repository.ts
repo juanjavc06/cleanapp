@@ -1,7 +1,8 @@
 import { Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
-import { User } from "../../../domain/entities/user.entity";
+import { User } from "../../../domain/entity/user.entity";
+import { UserProps } from "src/modules/users/domain/interfaces/user-props.interface";
 
 
 
@@ -11,8 +12,8 @@ export class UserRepository {
         @InjectModel('User') private userModel: Model<User>,
     ) {}
 
-    // async create(user: User): Promise<User> {
-    //     const createdUser = new this.userModel(user);
-    //     return createdUser.save();
-    // }
+    async create(user: User): Promise<User> {
+        const createdUser = new this.userModel(user);
+        return createdUser.save();
+    }
 }

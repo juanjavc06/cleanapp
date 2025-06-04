@@ -1,0 +1,24 @@
+import { Module } from "@nestjs/common";
+import { UserSchema } from "./infrastructure/database/schemas/user.schema";
+import { MongooseModule } from "@nestjs/mongoose";
+// import { RoleController } from "./presentation/controllers/role.controller";
+// application/services/role.service
+// import { RoleService } from "./application/services/role.service";
+// import { RoleRepository } from "./infrastructure/database/repositories/role.repository";
+// import { UserController } from "./presentation/controllers/user.controller";
+import { UserService } from "./application/services/user.service";
+import { UserRepository } from "./infrastructure/database/repositories/user.repository";
+
+
+@Module({
+    imports: [
+        MongooseModule.forFeature([
+            { name: 'User', schema: UserSchema }
+        ]),
+    ],
+    controllers: [
+        // UserController
+    ],
+    providers: [UserService, UserRepository],
+})
+export class UserModule { }

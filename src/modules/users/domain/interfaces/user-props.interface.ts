@@ -1,5 +1,5 @@
 
-export interface User {
+export type UserProps = {
 
     _id?: string;
     

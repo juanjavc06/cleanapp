@@ -1,3 +1,4 @@
+import { UserProps } from "../interfaces/user-props.interface";
 
 
 
@@ -38,32 +39,24 @@ export class User {
         public avatar: string,
         public color: string,
 
-        public facebook: FacebookAuth,
-        public google: GoogleAuth,
-        public apple: AppleAuth,
-        public x: XAuth,
+        // public facebook: FacebookAuth,
+        // public google: GoogleAuth,
+        // public apple: AppleAuth,
+        // public x: XAuth,
+
+        public readonly rolId: string,
     ) {}
+
+    static create(userProps: UserProps) : User {
+        return new User(
+            userProps._id!,
+            userProps.firstname,
+            userProps.lastname,
+            userProps.email,
+            userProps.password,
+            userProps.avatar!,
+            userProps.color!,
+            userProps.role_id,
+        );
+    }
 }
-
-//FACEBOOK
-//MESSENGER
-//GOOGLE
-//LINKEDIN
-//APPLE
-
-	/**
-	 * Primer registro
-	 * */
-	// nombre
-    // telefono
-    // password
-    // email
-    // avatar
-    // color
-    // facebook: 
-	// // Es la cuenta de empresa que creo esta cuenta. Si esta vacia, es que es una cuenta de empresa.-
-	// parent_user: { type: ObjectId,
-	// proyectos_permisos: [],
-	// proyectos_all: { type: Boolean
-	// rol_id: type: ObjectId,
-	// activo: type: Boolean,
