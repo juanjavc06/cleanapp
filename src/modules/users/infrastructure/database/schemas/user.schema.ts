@@ -1,5 +1,16 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+
 import { Document, isValidObjectId, SchemaTypes, Types } from 'mongoose';
+
+
+// public name: string,
+// public familyName: string,
+
+// public email: string,
+// public password: string,
+
+// public avatar: string,
+// public color: string,
 
 @Schema({ timestamps: true })
 export class UserSchemaClass {
@@ -8,13 +19,15 @@ export class UserSchemaClass {
     name: string;
 
     @Prop()
-    lastName: string;
+    familyName: string;
+
 
     @Prop({ required: true })
     email: string;
 
     @Prop()
     password: string;
+    
 
     @Prop({ type: String })
     avatar?: string;

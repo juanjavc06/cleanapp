@@ -1,7 +1,8 @@
 import { Test, TestingModule } from "@nestjs/testing";
 import { UserService } from "../user.service";
-import { UserRepository } from "src/modules/users/infrastructure/database/repositories/user.repository";
-import { User } from "src/modules/users/domain/entity/user.entity";
+
+import { MongoUserRepository } from "src/modules/users/infrastructure/database/repositories/user.repository";
+import { UserRepository } from "src/modules/users/domain/repositories/user.repository";
 import { UserProps } from "src/modules/users/domain/interfaces/user-props.interface";
 
 const mockRepo = {
@@ -12,12 +13,12 @@ const mockRepo = {
     delete: jest.fn(),
 };
 
-
 describe('UserService', () => {
 
     let service: UserService;
 
     beforeEach(async () => {
+
 
         const module: TestingModule = await Test.createTestingModule({
             providers: [
@@ -35,10 +36,18 @@ describe('UserService', () => {
 
 
     it('debe crear un usuario', async () => {
-        mockRepo.create.mockResolvedValue({ name: 'Admin' });
-
+        mockRepo.create.mockResolvedValue({ 
+            _id: '6840752eb89ff36c4853013e',
+            name: 'Admin',
+            familyName: 'Admin',
+            email: 'admin@admin.com',
+            password: 'admin',
+            avatar: 'admin',
+            color: 'admin',
+            rolId: '6840752eb89ff36c4853013e',
+         });
         const result = await service.createUser(
-            {
+            <UserProps>{
                 name: 'Admin',
                 familyName: 'Admin',
                 email: 'admin@admin.com',
@@ -46,28 +55,14 @@ describe('UserService', () => {
                 avatar: 'admin',
                 color: 'admin',
                 rolId: '6840752eb89ff36c4853013e',
-            }
+            },
         );
-        console.log('result', result);
-        expect(result._id).toBeDefined();
-        // expect(result).toHaveProperty('name', 'Admin');
-        // expect(result).toHaveProperty('familyName', 'Admin');
-        // expect(result).toHaveProperty('email', 'admin@admin.com');
-        // expect(result).toHaveProperty('password', 'admin');
-        // expect(result).toHaveProperty('avatar', 'admin');
-        // expect(result).toHaveProperty('color', 'admin');
-        // expect(result).toHaveProperty('rolId', '6840752eb89ff36c4853013e');
-
-
-        // .toEqual({
-        //     name: 'Admin',
-        //     familyName: 'Admin',
-        //     email: 'admin@admin.com',    
-        //     password: 'admin',
-        //     avatar: 'admin',
-        //     color: 'admin',
-        //     rolId: '6840752eb89ff36c4853013e',
-        // }));
+        expect(result._id).toBe('6840752eb89ff36c4853013e');
+        expect(result.name).toBe('Admin');
+        expect(result.familyName).toBe('Admin');
+        expect(result.email).toBe('admin@admin.com');
+        expect(result.password).toBe('admin');
+        expect(result.avatar).toBe('admin');
     });
 
     //Debe crear un usuario

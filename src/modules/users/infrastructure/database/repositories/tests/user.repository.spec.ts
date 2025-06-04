@@ -7,9 +7,10 @@ import { getConnectionToken } from "@nestjs/mongoose";
 
 
 
-import { UserRepository } from "../user.repository";
+import { MongoUserRepository } from "../user.repository";
 // domain/entity/user.entity
-import { User } from "../../../../domain/entity/user.entity";
+import { User } from "../../../../domain/entities/user.entity";
+import { UserRepository } from "src/modules/users/domain/repositories/user.repository";
 
 
 describe('UserRepository', () => {
@@ -27,7 +28,12 @@ describe('UserRepository', () => {
                 MongooseModule.forRoot(uri),
                 MongooseModule.forFeature([{ name: 'User', schema: UserSchema }])
             ],
-            providers: [UserRepository],
+            providers: [
+                {
+                    provide: UserRepository,
+                    useClass: MongoUserRepository,
+                }
+            ],
         }).compile();
 
         repository = module.get<UserRepository>(UserRepository);
@@ -57,16 +63,14 @@ describe('UserRepository', () => {
             color: 'admin',
             rolId: '6840752eb89ff36c4853013e',
         }));
-        
+
         expect(user).toBeDefined();
-        // expect(user._id).toBeDefined();
-        // expect(user.name).toBe('Admin');
-        // expect(user.familyName).toBe('Admin');
-        // expect(user.email).toBe('admin@admin.com');
-        // expect(user.password).toBe('admin');
-        // expect(user.avatar).toBe('admin');
-        // expect(user.color).toBe('admin');
-        // expect(user.rolId).toBe('1');
+        expect(user._id).toBeDefined();
+        expect(user.name).toBe('Admin');
+        expect(user.familyName).toBe('Admin');
+        expect(user.email).toBe('admin@admin.com');
+        expect(user.password).toBe('admin');
+        expect(user.avatar).toBe('admin');
     })
 
     //Debe lanzar un error porque un usuario ya existe.

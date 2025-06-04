@@ -7,7 +7,8 @@ import { MongooseModule } from "@nestjs/mongoose";
 // import { RoleRepository } from "./infrastructure/database/repositories/role.repository";
 // import { UserController } from "./presentation/controllers/user.controller";
 import { UserService } from "./application/services/user.service";
-import { UserRepository } from "./infrastructure/database/repositories/user.repository";
+import { MongoUserRepository } from "./infrastructure/database/repositories/user.repository";
+import { UserRepository } from "./domain/repositories/user.repository";
 
 
 @Module({
@@ -19,6 +20,12 @@ import { UserRepository } from "./infrastructure/database/repositories/user.repo
     controllers: [
         // UserController
     ],
-    providers: [UserService, UserRepository],
+    providers: [
+        UserService,
+        {
+            provide: UserRepository, // <- Interfaz (token)
+            useClass: MongoUserRepository, // <- Implementación
+        },
+    ],
 })
 export class UserModule { }
