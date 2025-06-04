@@ -49,21 +49,6 @@ describe('RoleService', () => {
     );
 
     expect(result).toEqual({ name: 'Admin' });
-    // expect(mockRepo.create).toHaveBeenCalledWith(
-    //   Role.create({
-    //     name: 'Admin',
-    //     description: 'Admin',
-    //     editable: true,
-    //     permissions: [],
-    //   })
-    // );
-      // {
-      //   name: 'Admin',
-      //   description: 'Admin',
-      //   editable: true,
-      //   permissions: []
-      // }
-    // );
   });
 
   it('debe lanzar error si no encuentra el rol por ID', async () => {

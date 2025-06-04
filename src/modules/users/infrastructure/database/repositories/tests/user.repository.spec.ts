@@ -45,18 +45,30 @@ describe('UserRepository', () => {
         await model.deleteMany({});
     }); 
 
+
     //Debe crear un usuario
     it('Debe crear un usuario', async () => {
         const user = await repository.create(User.create({
-            firstname: 'Admin',
-            lastname: 'Admin',
+            name: 'Admin',
+            familyName: 'Admin',
             email: 'admin@admin.com',
             password: 'admin',
             avatar: 'admin',
             color: 'admin',
-            role_id: '1',
+            rolId: '6840752eb89ff36c4853013e',
         }));
-
+        
         expect(user).toBeDefined();
+        // expect(user._id).toBeDefined();
+        // expect(user.name).toBe('Admin');
+        // expect(user.familyName).toBe('Admin');
+        // expect(user.email).toBe('admin@admin.com');
+        // expect(user.password).toBe('admin');
+        // expect(user.avatar).toBe('admin');
+        // expect(user.color).toBe('admin');
+        // expect(user.rolId).toBe('1');
     })
+
+    //Debe lanzar un error porque un usuario ya existe.
+
 })  

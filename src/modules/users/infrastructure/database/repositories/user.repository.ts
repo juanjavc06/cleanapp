@@ -13,7 +13,7 @@ export class UserRepository {
     ) {}
 
     async create(user: User): Promise<User> {
-        const createdUser = new this.userModel(user);
+        const createdUser = new this.userModel(user, { new: true });
         return createdUser.save();
     }
 }

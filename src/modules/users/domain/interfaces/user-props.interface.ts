@@ -3,8 +3,8 @@ export type UserProps = {
 
     _id?: string;
     
-    firstname: string;
-    lastname: string;
+    name: string;
+    familyName: string;
 
     email: string;
     password: string;
@@ -14,6 +14,6 @@ export type UserProps = {
 
     active?: boolean;
 
-    role_id: string;
+    rolId: string;
     
 }

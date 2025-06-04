@@ -7,6 +7,7 @@ import {
   IsNumber,
   IsObject,
   IsEmail,
+  isObject,
 } from 'class-validator';
 import { Type } from 'class-transformer';
 
@@ -14,10 +15,10 @@ type Permissions = boolean | Map<string, Permissions>;
 
 export class CreateUserDto {
   @IsString()
-  firstname: string;
+  name: string;
 
   @IsString()
-  lastname: string;
+  familyName: string;
 
   @IsEmail()
   @IsString()
@@ -32,6 +33,9 @@ export class CreateUserDto {
   @IsString()
   color: string;
 
-  @IsString()
-  role_id: string;
+  @IsObject()
+  rolId: string;
 }
+
+
+

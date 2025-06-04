@@ -31,14 +31,14 @@ export class User {
         public _id: string,
 
         public name: string,
-        public lastName: string,
+        public familyName: string,
         
         public email: string,
         public password: string,
 
         public avatar: string,
         public color: string,
-
+        
         // public facebook: FacebookAuth,
         // public google: GoogleAuth,
         // public apple: AppleAuth,
@@ -50,13 +50,13 @@ export class User {
     static create(userProps: UserProps) : User {
         return new User(
             userProps._id!,
-            userProps.firstname,
-            userProps.lastname,
+            userProps.name,
+            userProps.familyName,
             userProps.email,
             userProps.password,
             userProps.avatar!,
             userProps.color!,
-            userProps.role_id,
+            userProps.rolId,
         );
     }
 }
