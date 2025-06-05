@@ -27,8 +27,8 @@ export class CreateUserDto {
   @IsString()
   password: string;
 
-  @IsString()
-  avatar: string;
+  @IsOptional()
+  avatar?: any;
 
   @IsString()
   color: string;

@@ -1,14 +1,18 @@
-import { Injectable, NotFoundException } from "@nestjs/common";
+import { Injectable, NotFoundException, Inject } from "@nestjs/common";
 import { User } from "../../domain/entities/user.entity";
 import { UserProps } from "../../domain/interfaces/user-props.interface";
 import { UserRepository } from "../../domain/repositories/user.repository";
 import { PaginationQueryDto } from "src/shared/application/dtos/pagination-query.dto";
 import { PaginatedResult } from "src/shared/application/dtos/paginationMeta.dto";
+import { FileService } from "src/modules/storage/application/services/file.service";
 
 @Injectable()
 export class UserService {
     constructor(
-        private readonly userRepository: UserRepository
+        private readonly userRepository: UserRepository,
+        private readonly fileService: FileService,
+        @Inject('AVATAR_STORAGE_LOCATION')
+        private readonly avatarLocation: string,
     ) {}
 
     async createUser(userProps: UserProps): Promise<User> {
@@ -49,5 +53,38 @@ export class UserService {
             throw new NotFoundException(`User ${id} no encontrado`);
         }
         return deleted;
+    }
+
+    async addAvatar(id: string, file: Express.Multer.File): Promise<User | null> {
+        const user = await this.findUserById(id);
+        const stored = await this.fileService.uploadFile({
+            file,
+            bucket: this.avatarLocation,
+        });
+        const { createdAt, updatedAt, ...copy } = stored as any;
+        return this.userRepository.update(id, { avatar: copy });
+    }
+
+    async updateAvatar(id: string, file: Express.Multer.File): Promise<User | null> {
+        const user = await this.findUserById(id);
+        if (!user.avatar?._id) {
+            throw new NotFoundException(`User ${id} sin avatar`);
+        }
+        const updatedFile = await this.fileService.updateFile({
+            id: String((user.avatar as any)._id),
+            bucket: this.avatarLocation,
+            file,
+        });
+        const { createdAt, updatedAt, ...copy } = updatedFile as any;
+        return this.userRepository.update(id, { avatar: copy });
+    }
+
+    async deleteAvatar(id: string): Promise<User | null> {
+        const user = await this.findUserById(id);
+        if (!user.avatar?._id) {
+            throw new NotFoundException(`User ${id} sin avatar`);
+        }
+        await this.fileService.deleteFile(String((user.avatar as any)._id));
+        return this.userRepository.update(id, { avatar: undefined });
     }
 }
