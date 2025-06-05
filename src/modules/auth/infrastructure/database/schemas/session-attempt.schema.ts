@@ -4,7 +4,7 @@ import { Document, Types } from 'mongoose';
 @Schema({ timestamps: true })
 export class SessionAttemptSchemaClass {
     @Prop({ type: Types.ObjectId, ref: 'User' })
-    userId?: Types.ObjectId;
+    userId: Types.ObjectId;
 
     @Prop({ required: true })
     email: string;

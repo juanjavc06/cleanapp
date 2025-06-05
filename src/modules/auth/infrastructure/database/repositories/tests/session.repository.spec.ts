@@ -2,7 +2,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import { Connection } from 'mongoose';
-import { SessionRepository } from '../session.repository';
+import { SessionRepository } from '../../../../domain/repositories/session.repository';
 import { MongoSessionRepository } from '../session.repository';
 import { SessionSchema } from '../../schemas/session.schema';
 import { Session } from '../../../../domain/entities/session.entity';

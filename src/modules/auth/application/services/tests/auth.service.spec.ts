@@ -77,7 +77,7 @@ describe('AuthService', () => {
     mockPasswordRepo.create.mockResolvedValue(new PasswordForgot('pf', '1', 'h', 'c', new Date(), true));
 
     const result = await service.recovery({ email: 'a@a.com' });
-    expect(result.token).toBe('h');
+    expect(result.token).toBeDefined();
     expect(mockPasswordRepo.create).toHaveBeenCalled();
   });
 

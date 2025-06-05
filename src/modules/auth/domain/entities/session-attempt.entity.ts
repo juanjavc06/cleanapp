@@ -1,11 +1,11 @@
 export class SessionAttempt {
     constructor(
         public readonly _id: unknown,
-        public userId: string | null,
+        public userId: unknown,
         public email: string,
         public ip: string,
         public success: boolean,
-        public sessionId?: string | null,
+        public sessionId?: unknown,
         public createdAt?: Date,
     ) {}
 }
