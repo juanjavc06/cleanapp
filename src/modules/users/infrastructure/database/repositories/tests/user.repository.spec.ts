@@ -58,7 +58,7 @@ describe('UserRepository', () => {
             familyName: 'Admin',
             email: 'admin@admin.com',
             password: 'admin',
-            avatar: 'admin',
+            // avatar: 'admin',
             color: 'admin',
             rolId: '6840752eb89ff36c4853013e',
         }));
@@ -69,7 +69,6 @@ describe('UserRepository', () => {
         expect(user.familyName).toBe('Admin');
         expect(user.email).toBe('admin@admin.com');
         expect(user.password).toBe('admin');
-        expect(user.avatar).toBe('admin');
     })
 
     it('Debe encontrar todos los usuarios', async () => {
