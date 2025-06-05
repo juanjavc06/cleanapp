@@ -1,6 +1,6 @@
 export class SessionAttempt {
     constructor(
-        public readonly _id: string | undefined,
+        public readonly _id: unknown,
         public userId: string | null,
         public email: string,
         public ip: string,

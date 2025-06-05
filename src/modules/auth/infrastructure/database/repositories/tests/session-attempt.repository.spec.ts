@@ -3,7 +3,7 @@ import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import { Connection } from 'mongoose';
 import { MongoSessionAttemptRepository } from '../session-attempt.repository';
-import { SessionAttemptRepository } from '../session-attempt.repository';
+import { SessionAttemptRepository } from '../../../../domain/repositories/session-attempt.repository';
 import { SessionAttemptSchema } from '../../schemas/session-attempt.schema';
 import { SessionAttempt } from '../../../../domain/entities/session-attempt.entity';
 

@@ -3,7 +3,7 @@ import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import { Connection } from 'mongoose';
 import { MongoPasswordForgotRepository } from '../password-forgot.repository';
-import { PasswordForgotRepository } from '../password-forgot.repository';
+import { PasswordForgotRepository } from '../../../../domain/repositories/password-forgot.repository';
 import { PasswordForgotSchema } from '../../schemas/password-forgot.schema';
 import { PasswordForgot } from '../../../../domain/entities/password-forgot.entity';
 
