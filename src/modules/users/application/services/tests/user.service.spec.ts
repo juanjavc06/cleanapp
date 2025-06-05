@@ -6,6 +6,7 @@ import { UserRepository } from "src/modules/users/domain/repositories/user.repos
 import { UserProps } from "src/modules/users/domain/interfaces/user-props.interface";
 import { NotFoundException } from "@nestjs/common";
 import { PaginatedResult } from "src/shared/application/dtos/paginationMeta.dto";
+import { FileService } from "src/modules/storage/application/services/file.service";
 
 const mockRepo = {
     create: jest.fn(),
@@ -14,6 +15,12 @@ const mockRepo = {
     update: jest.fn(),
     delete: jest.fn(),
     findPaginated: jest.fn(),
+};
+
+const mockFileService = {
+    uploadFile: jest.fn(),
+    updateFile: jest.fn(),
+    deleteFile: jest.fn(),
 };
 
 describe('UserService', () => {
@@ -27,6 +34,8 @@ describe('UserService', () => {
             providers: [
                 UserService,
                 { provide: UserRepository, useValue: mockRepo },
+                { provide: FileService, useValue: mockFileService },
+                { provide: 'AVATAR_STORAGE_LOCATION', useValue: 'avatar-path' },
             ],
         }).compile();
 
@@ -39,13 +48,13 @@ describe('UserService', () => {
 
 
     it('debe crear un usuario', async () => {
-        mockRepo.create.mockResolvedValue({ 
+        mockRepo.create.mockResolvedValue({
             _id: '6840752eb89ff36c4853013e',
             name: 'Admin',
             familyName: 'Admin',
             email: 'admin@admin.com',
             password: 'admin',
-            avatar: 'admin',
+            avatar: { _id: 'f' },
             color: 'admin',
             rolId: '6840752eb89ff36c4853013e',
          });
@@ -55,7 +64,7 @@ describe('UserService', () => {
                 familyName: 'Admin',
                 email: 'admin@admin.com',
                 password: 'admin',
-                avatar: 'admin',
+                avatar: { _id: 'f' },
                 color: 'admin',
                 rolId: '6840752eb89ff36c4853013e',
             },
@@ -65,7 +74,7 @@ describe('UserService', () => {
         expect(result.familyName).toBe('Admin');
         expect(result.email).toBe('admin@admin.com');
         expect(result.password).toBe('admin');
-        expect(result.avatar).toBe('admin');
+        expect(result.avatar).toEqual({ _id: 'f' });
     });
 
     it('debe obtener un usuario por id', async () => {
@@ -114,6 +123,34 @@ describe('UserService', () => {
 
         expect(result).toEqual(expected);
         expect(mockRepo.findPaginated).toHaveBeenCalledWith(query);
+    });
+
+    it('debe agregar avatar', async () => {
+        mockRepo.findById.mockResolvedValue({ _id: '1' });
+        mockFileService.uploadFile.mockResolvedValue({ _id: 'f', bucket: 'b', key: 'k', url: 'u' });
+        mockRepo.update.mockResolvedValue({ _id: '1', avatar: { _id: 'f' } });
+        const file = {} as any;
+        const result = await service.addAvatar('1', file);
+        expect(mockFileService.uploadFile).toHaveBeenCalledWith({ file, bucket: 'avatar-path' });
+        expect(result).toEqual({ _id: '1', avatar: { _id: 'f' } });
+    });
+
+    it('debe actualizar avatar', async () => {
+        mockRepo.findById.mockResolvedValue({ _id: '1', avatar: { _id: 'f', key: 'k' } });
+        mockFileService.updateFile.mockResolvedValue({ _id: 'f', bucket: 'b', key: 'k2', url: 'u2' });
+        mockRepo.update.mockResolvedValue({ _id: '1', avatar: { _id: 'f', key: 'k2' } });
+        const file = {} as any;
+        const result = await service.updateAvatar('1', file);
+        expect(mockFileService.updateFile).toHaveBeenCalledWith({ id: 'f', bucket: 'avatar-path', file });
+        expect(result).toEqual({ _id: '1', avatar: { _id: 'f', key: 'k2' } });
+    });
+
+    it('debe eliminar avatar', async () => {
+        mockRepo.findById.mockResolvedValue({ _id: '1', avatar: { _id: 'f' } });
+        mockRepo.update.mockResolvedValue({ _id: '1', avatar: undefined });
+        const result = await service.deleteAvatar('1');
+        expect(mockFileService.deleteFile).toHaveBeenCalledWith('f');
+        expect(result).toEqual({ _id: '1', avatar: undefined });
     });
 
     //Debe crear un usuario

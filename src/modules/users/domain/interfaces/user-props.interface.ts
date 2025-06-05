@@ -1,4 +1,6 @@
 
+import type { File } from 'src/modules/storage/domain/entities/file.entity';
+
 export type UserProps = {
 
     _id?: string;
@@ -9,7 +11,7 @@ export type UserProps = {
     email: string;
     password: string;
     
-    avatar?: string;
+    avatar?: File;
     color?: string;
 
     active?: boolean;

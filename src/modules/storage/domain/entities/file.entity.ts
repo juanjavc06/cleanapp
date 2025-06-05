@@ -28,4 +28,10 @@ export class File {
     addHistory(action: string) {
         this.history.push({ action, timestamp: new Date() });
     }
+
+    static buildUrl(bucket: string, key: string): string {
+        const base =
+            process.env.BASE_STORAGE_URL || process.env.MINIO_PUBLIC_URL || '';
+        return `${base.replace(/\/$/, '')}/${bucket}/${key}`;
+    }
 }

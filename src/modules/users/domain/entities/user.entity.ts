@@ -1,4 +1,5 @@
 import { UserProps } from "../interfaces/user-props.interface";
+import { File } from "src/modules/storage/domain/entities/file.entity";
 
 
 
@@ -36,7 +37,7 @@ export class User {
         public email: string,
         public password: string,
 
-        public avatar: string,
+        public avatar: File | null,
         public color: string,
         
         // public facebook: FacebookAuth,
@@ -54,7 +55,7 @@ export class User {
             userProps.familyName,
             userProps.email,
             userProps.password,
-            userProps.avatar!,
+            userProps.avatar ?? null,
             userProps.color!,
             userProps.rolId,
         );

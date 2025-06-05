@@ -29,8 +29,8 @@ export class UserSchemaClass {
     password: string;
     
 
-    @Prop({ type: String })
-    avatar?: string;
+    @Prop({ type: SchemaTypes.Mixed })
+    avatar?: any;
 
     @Prop({ type: String })
     color?: string;
