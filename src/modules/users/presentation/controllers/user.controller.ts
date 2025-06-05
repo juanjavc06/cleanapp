@@ -1,8 +1,11 @@
-import { Controller, Post, HttpCode, HttpStatus, Body, Get, Param, Put, Delete } from "@nestjs/common";
+import { Controller, Post, HttpCode, HttpStatus, Body, Get, Param, Put, Delete, Query } from "@nestjs/common";
 import { ParseObjectIdPipe } from "@nestjs/mongoose";
 import { UserService } from "../../application/services/user.service";
 import { CreateUserDto } from "../../application/dto/create-user.dto";
 import { UpdateUserDto } from "../../application/dto/update-user.dto";
+import { PaginationQueryDto } from "src/shared/application/dtos/pagination-query.dto";
+import { PaginatedResult } from "src/shared/application/dtos/paginationMeta.dto";
+import { User } from "../../domain/entities/user.entity";
 
 @Controller('users')
 export class UserController {
@@ -17,8 +20,8 @@ export class UserController {
     }
 
     @Get('')
-    findAll() {
-        return this.userService.findAllUsers();
+    getUsers(@Query() query: PaginationQueryDto): Promise<PaginatedResult<User>> {
+        return this.userService.getUsers(query);
     }
 
     @Get(':id')

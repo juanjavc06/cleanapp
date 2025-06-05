@@ -5,6 +5,7 @@ import { MongoUserRepository } from "src/modules/users/infrastructure/database/r
 import { UserRepository } from "src/modules/users/domain/repositories/user.repository";
 import { UserProps } from "src/modules/users/domain/interfaces/user-props.interface";
 import { NotFoundException } from "@nestjs/common";
+import { PaginatedResult } from "src/shared/application/dtos/paginationMeta.dto";
 
 const mockRepo = {
     create: jest.fn(),
@@ -12,6 +13,7 @@ const mockRepo = {
     findById: jest.fn(),
     update: jest.fn(),
     delete: jest.fn(),
+    findPaginated: jest.fn(),
 };
 
 describe('UserService', () => {
@@ -98,6 +100,20 @@ describe('UserService', () => {
     it('debe lanzar error si al eliminar no existe', async () => {
         mockRepo.delete.mockResolvedValue(null);
         await expect(service.deleteUser('1')).rejects.toThrow(NotFoundException);
+    });
+
+    it('debe retornar una lista paginada de usuarios', async () => {
+        const query = { page: 1, limit: 2 } as any;
+        const expected: PaginatedResult<any> = {
+            data: [<any>{ _id: '1' }, <any>{ _id: '2' }],
+            meta: { total: 2, limit: 2, pages: 1, page: 1 },
+        };
+        mockRepo.findPaginated.mockResolvedValue(expected);
+
+        const result = await service.getUsers(query);
+
+        expect(result).toEqual(expected);
+        expect(mockRepo.findPaginated).toHaveBeenCalledWith(query);
     });
 
     //Debe crear un usuario
