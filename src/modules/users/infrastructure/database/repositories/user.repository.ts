@@ -52,6 +52,10 @@ export class MongoUserRepository implements UserRepository {
         return this.userModel.findById(id);
     }
 
+    async findByEmail(email: string): Promise<User | null> {
+        return this.userModel.findOne({ email });
+    }
+
     async update(id: string, data: Partial<User>): Promise<User | null> {
         return this.userModel.findByIdAndUpdate(id, data, { new: true });
     }

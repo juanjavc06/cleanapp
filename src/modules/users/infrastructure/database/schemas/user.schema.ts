@@ -35,6 +35,9 @@ export class UserSchemaClass {
     @Prop({ type: String })
     color?: string;
 
+    @Prop({ type: Boolean, default: true })
+    active: boolean;
+
     @Prop({ type: Types.ObjectId, ref: 'Rol' })
     rolId: Types.ObjectId;
 }
