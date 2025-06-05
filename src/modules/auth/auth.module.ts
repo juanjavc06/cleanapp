@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { Module, forwardRef } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { AuthController } from './presentation/controllers/auth.controller';
 import { AuthService } from './application/services/auth.service';
@@ -11,6 +11,7 @@ import { SessionRepository } from './domain/repositories/session.repository';
 import { PasswordForgotRepository } from './domain/repositories/password-forgot.repository';
 import { SessionAttemptRepository } from './domain/repositories/session-attempt.repository';
 import { UserModule } from '../users/user.module';
+import { ValidateSessionMiddleware } from './application/middlewares/validate-session.middleware';
 import { SessionAttemptSchema } from './infrastructure/database/schemas/session-attempt.schema';
 
 @Module({
@@ -20,7 +21,7 @@ import { SessionAttemptSchema } from './infrastructure/database/schemas/session-
             { name: 'PasswordForgot', schema: PasswordForgotSchema },
             { name: 'SessionAttempt', schema: SessionAttemptSchema },
         ]),
-        UserModule,
+        forwardRef(() => UserModule),
     ],
     controllers: [AuthController],
     providers: [
@@ -28,6 +29,8 @@ import { SessionAttemptSchema } from './infrastructure/database/schemas/session-
         { provide: SessionRepository, useClass: MongoSessionRepository },
         { provide: PasswordForgotRepository, useClass: MongoPasswordForgotRepository },
         { provide: SessionAttemptRepository, useClass: MongoSessionAttemptRepository },
+        ValidateSessionMiddleware,
     ],
+    exports: [SessionRepository, ValidateSessionMiddleware],
 })
 export class AuthModule {}
