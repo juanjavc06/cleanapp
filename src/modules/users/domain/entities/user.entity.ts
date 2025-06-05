@@ -39,6 +39,8 @@ export class User {
 
         public avatar: File | null,
         public color: string,
+
+        public active: boolean,
         
         // public facebook: FacebookAuth,
         // public google: GoogleAuth,
@@ -57,6 +59,7 @@ export class User {
             userProps.password,
             userProps.avatar ?? null,
             userProps.color!,
+            userProps.active ?? true,
             userProps.rolId,
         );
     }

@@ -34,5 +34,6 @@ import { StorageLocations } from "../storage/storage-locations";
             useClass: MongoUserRepository, // <- Implementación
         },
     ],
+    exports: [UserService, UserRepository],
 })
 export class UserModule { }

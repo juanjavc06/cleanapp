@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { RolesModule } from './modules/roles/role.module';
 import { StorageModule } from './modules/storage/storage.module';
 import { UserModule } from './modules/users/user.module';
+import { AuthModule } from './modules/auth/auth.module';
 import { MongooseModule } from '@nestjs/mongoose';
 
 @Module({
@@ -10,6 +11,7 @@ import { MongooseModule } from '@nestjs/mongoose';
     RolesModule,
     StorageModule,
     UserModule,
+    AuthModule,
   ],
 })
 export class AppModule {}

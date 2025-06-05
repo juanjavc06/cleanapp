@@ -10,6 +10,8 @@ export abstract class UserRepository {
 
     abstract findById(id: string): Promise<User | null>;
 
+    abstract findByEmail(email: string): Promise<User | null>;
+
     abstract findPaginated(query: PaginationQueryDto): Promise<PaginatedResult<User>>;
 
     abstract update(id: string, data: Partial<User>): Promise<User | null>;
