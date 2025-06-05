@@ -2,6 +2,8 @@ import { Injectable, NotFoundException } from "@nestjs/common";
 import { User } from "../../domain/entities/user.entity";
 import { UserProps } from "../../domain/interfaces/user-props.interface";
 import { UserRepository } from "../../domain/repositories/user.repository";
+import { PaginationQueryDto } from "src/shared/application/dtos/pagination-query.dto";
+import { PaginatedResult } from "src/shared/application/dtos/paginationMeta.dto";
 
 @Injectable()
 export class UserService {
@@ -15,6 +17,10 @@ export class UserService {
 
     async findAllUsers(): Promise<User[]> {
         return this.userRepository.findAll();
+    }
+
+    async getUsers(query: PaginationQueryDto): Promise<PaginatedResult<User>> {
+        return this.userRepository.findPaginated(query);
     }
 
     async findUserById(id: string): Promise<User | null> {

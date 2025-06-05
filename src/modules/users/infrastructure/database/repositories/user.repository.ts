@@ -3,6 +3,8 @@ import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
 import { User } from "../../../domain/entities/user.entity";
 import { UserRepository } from "../../../domain/repositories/user.repository";
+import { PaginationQueryDto } from "src/shared/application/dtos/pagination-query.dto";
+import { PaginatedResult } from "src/shared/application/dtos/paginationMeta.dto";
 
 
 
@@ -21,6 +23,29 @@ export class MongoUserRepository implements UserRepository {
 
     async findAll(): Promise<User[]> {
         return this.userModel.find();
+    }
+
+    async findPaginated(query: PaginationQueryDto): Promise<PaginatedResult<User>> {
+        const { page = 1, limit = 10, sortBy, sortOrder, filters = {} } = query;
+
+        const [data, total = 0] = await Promise.all([
+            this.userModel
+                .find(filters)
+                .sort({ [sortBy!]: sortOrder === 'asc' ? 1 : -1 })
+                .skip((page! - 1) * limit)
+                .limit(limit),
+            this.userModel.countDocuments(filters),
+        ]);
+
+        return {
+            data,
+            meta: {
+                total,
+                limit: limit,
+                pages: Math.ceil(total / limit),
+                page: page,
+            },
+        };
     }
 
     async findById(id: string): Promise<User | null> {

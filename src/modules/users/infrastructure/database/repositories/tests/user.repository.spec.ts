@@ -100,6 +100,27 @@ describe('UserRepository', () => {
         expect(found).toBeNull();
     });
 
+    it('Debe paginar los usuarios correctamente', async () => {
+        for (let i = 0; i < 30; i++) {
+            await repository.create(User.create({
+                name: `User ${i}`,
+                familyName: `User ${i}`,
+                email: `${i}@test.com`,
+                password: 'x',
+                rolId: '1',
+            }));
+        }
+
+        const paginate = await repository.findPaginated({
+            page: 1,
+            limit: 20,
+        });
+
+        expect(paginate.data.length).toBe(20);
+        expect(paginate.meta.total).toBe(30);
+        expect(paginate.meta.pages).toBe(2);
+    });
+
     //Debe lanzar un error porque un usuario ya existe.
 
 })  
