@@ -4,6 +4,7 @@ import { UserService } from "../user.service";
 import { MongoUserRepository } from "src/modules/users/infrastructure/database/repositories/user.repository";
 import { UserRepository } from "src/modules/users/domain/repositories/user.repository";
 import { UserProps } from "src/modules/users/domain/interfaces/user-props.interface";
+import { NotFoundException } from "@nestjs/common";
 
 const mockRepo = {
     create: jest.fn(),
@@ -63,6 +64,40 @@ describe('UserService', () => {
         expect(result.email).toBe('admin@admin.com');
         expect(result.password).toBe('admin');
         expect(result.avatar).toBe('admin');
+    });
+
+    it('debe obtener un usuario por id', async () => {
+        mockRepo.findById.mockResolvedValue({ _id: '1' });
+        const result = await service.findUserById('1');
+        expect(result).toEqual({ _id: '1' });
+    });
+
+    it('debe lanzar error si usuario no existe', async () => {
+        mockRepo.findById.mockResolvedValue(null);
+        await expect(service.findUserById('1')).rejects.toThrow(NotFoundException);
+    });
+
+    it('debe actualizar un usuario existente', async () => {
+        mockRepo.findById.mockResolvedValue({ _id: '1' });
+        mockRepo.update.mockResolvedValue({ _id: '1', name: 'Nuevo' });
+        const result = await service.updateUser('1', { name: 'Nuevo' });
+        expect(result).toEqual({ _id: '1', name: 'Nuevo' });
+    });
+
+    it('debe lanzar error si al actualizar no existe', async () => {
+        mockRepo.findById.mockResolvedValue(null);
+        await expect(service.updateUser('1', { name: 'X' })).rejects.toThrow(NotFoundException);
+    });
+
+    it('debe eliminar un usuario', async () => {
+        mockRepo.delete.mockResolvedValue({ _id: '1' });
+        const result = await service.deleteUser('1');
+        expect(result).toEqual({ _id: '1' });
+    });
+
+    it('debe lanzar error si al eliminar no existe', async () => {
+        mockRepo.delete.mockResolvedValue(null);
+        await expect(service.deleteUser('1')).rejects.toThrow(NotFoundException);
     });
 
     //Debe crear un usuario

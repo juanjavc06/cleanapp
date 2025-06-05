@@ -19,8 +19,20 @@ export class MongoUserRepository implements UserRepository {
         return createdUser.save();
     }
 
-    findById(id: string): Promise<User | null> {
-        throw new Error("Method not implemented.");
+    async findAll(): Promise<User[]> {
+        return this.userModel.find();
+    }
+
+    async findById(id: string): Promise<User | null> {
+        return this.userModel.findById(id);
+    }
+
+    async update(id: string, data: Partial<User>): Promise<User | null> {
+        return this.userModel.findByIdAndUpdate(id, data, { new: true });
+    }
+
+    async delete(id: string): Promise<User | null> {
+        return this.userModel.findByIdAndDelete(id);
     }
 
 
