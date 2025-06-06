@@ -37,8 +37,10 @@ export class RoleController {
 
   @Post("")
   @HttpCode(HttpStatus.CREATED)
-  create(@Body() createRoleDto: CreateRoleDto) {
-    return this.roleService.createRole(createRoleDto);
+  async create(@Body() createRoleDto: CreateRoleDto) {
+    const x = await this.roleService.createRole(createRoleDto);
+    console.log("X", x)
+    return x
   }
 
   @Get("")

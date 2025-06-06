@@ -22,7 +22,7 @@ export class RoleService {
             if (error instanceof RoleAlreadyExistsError) {
                 throw new ConflictException(error.message);
             }
-            throw error;
+            throw new ConflictException(error.message);
         }
     }
 
