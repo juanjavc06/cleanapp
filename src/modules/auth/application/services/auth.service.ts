@@ -10,6 +10,7 @@ import { Session } from '../../domain/entities/session.entity';
 import { PasswordForgot } from '../../domain/entities/password-forgot.entity';
 import { SessionAttempt } from '../../domain/entities/session-attempt.entity';
 import * as crypto from 'crypto';
+import * as jwt from 'jsonwebtoken';
 
 @Injectable()
 export class AuthService {
@@ -18,7 +19,7 @@ export class AuthService {
         private readonly sessionRepository: SessionRepository,
         private readonly passwordForgotRepository: PasswordForgotRepository,
         private readonly sessionAttemptRepository: SessionAttemptRepository,
-    ) {}
+    ) { }
 
     async login(dto: LoginDto, ip: string) {
         const user = await this.userRepository.findByEmail(dto.email);
@@ -72,8 +73,13 @@ export class AuthService {
         await this.sessionAttemptRepository.create(successAttempt);
 
         const tokenPayload = { _id: user._id, sessionId: session._id };
-        const token = Buffer.from(JSON.stringify(tokenPayload)).toString('base64');
-
+        // const token = Buffer.from(JSON.stringify(tokenPayload)).toString('base64');
+        console.log("process.env.SECRET", process.env.SECRET)
+        const token = jwt.sign(
+            { _id: user._id, sessionId: session._id },
+            process.env.SECRET as string,
+            { expiresIn: '1h' } // o el tiempo que quieras
+        );
         return { token, user };
     }
 

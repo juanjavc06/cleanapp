@@ -1,7 +1,7 @@
 type: collection.insomnia.rest/5.0
 name: LeadConnect
 meta:
-  id: wrk_bf839672906b48fca1ee3d2c96e33bad
+  id: wrk_bf432ed3e46d4b028ff1c49643551a08
   created: 1747981986234
   modified: 1748547283086
 collection:
@@ -12,15 +12,13 @@ collection:
         url: "{{base_url}}/roles"
         body:
           mimeType: application/json
-          text: |
-            {
-              "name": "",
-              "description": "",
-              "permissions": []
-            }
+          text:
+            "{\n  \"name\": \"\",\n  \"description\": \"\",\n  \"permissions\": []\n\
+            }\n"
       - name: List Roles
         method: GET
         url: "{{base_url}}/roles"
+        id: req_0ac411336d8c490f93cf579cb7267ed2
       - name: List Roles Paginated
         method: GET
         url: "{{base_url}}/roles"
@@ -37,12 +35,9 @@ collection:
         url: "{{base_url}}/roles/:id"
         body:
           mimeType: application/json
-          text: |
-            {
-              "name": "",
-              "description": "",
-              "permissions": []
-            }
+          text:
+            "{\n  \"name\": \"\",\n  \"description\": \"\",\n  \"permissions\": []\n\
+            }\n"
       - name: Delete Role
         method: DELETE
         url: "{{base_url}}/roles/:id"
@@ -56,18 +51,14 @@ collection:
         url: "{{base_url}}/users"
         body:
           mimeType: application/json
-          text: |
-            {
-              "name": "",
-              "familyName": "",
-              "email": "user@example.com",
-              "password": "pass",
-              "color": "",
-              "rolId": ""
-            }
+          text:
+            "{\n  \"name\": \"\",\n  \"familyName\": \"\",\n  \"email\": \"user@example.com\"\
+            ,\n  \"password\": \"pass\",\n  \"color\": \"\",\n  \"rolId\": \"\"\n}\n"
+        id: req_ab1200fdcc534669acbad0a206f7adec
       - name: List Users
         method: GET
         url: "{{base_url}}/users"
+        id: req_15cf23a32ff84f61889b8cb90bb5f8b9
       - name: Get Users Paginated
         method: GET
         url: "{{base_url}}/users"
@@ -76,37 +67,40 @@ collection:
             value: "1"
           - name: limit
             value: "10"
+        id: req_ac676eb07fd64beabbb3dcc4a9cd5508
       - name: Get User
         method: GET
         url: "{{base_url}}/users/:id"
+        id: req_aea83a3d580b491e99eded4da594825a
       - name: Update User
         method: PUT
         url: "{{base_url}}/users/:id"
         body:
           mimeType: application/json
-          text: |
-            {
-              "name": "",
-              "familyName": "",
-              "color": "",
-              "rolId": ""
-            }
+          text:
+            "{\n  \"name\": \"\",\n  \"familyName\": \"\",\n  \"color\": \"\",\n \
+            \ \"rolId\": \"\"\n}\n"
+        id: req_99e5beb813e94822b6e00d274ff221cc
       - name: Delete User
         method: DELETE
         url: "{{base_url}}/users/:id"
+        id: req_d299b6712b9043348eb143a49bfd51f7
       - name: Add Avatar
         method: POST
         url: "{{base_url}}/users/:id/avatar"
         body:
           mimeType: multipart/form-data
+        id: req_6d886ba6ee4448ca8e356562bdfc6568
       - name: Update Avatar
         method: PUT
         url: "{{base_url}}/users/:id/avatar"
         body:
           mimeType: multipart/form-data
+        id: req_92a6748685f74071bc19875eaf969879
       - name: Delete Avatar
         method: DELETE
         url: "{{base_url}}/users/:id/avatar"
+        id: req_205f73aba233479ca2ce7762e66b5c88
   - name: Auth
     children:
       - name: Login
@@ -114,40 +108,33 @@ collection:
         url: "{{base_url}}/auth/login"
         body:
           mimeType: application/json
-          text: |
-            {
-              "email": "user@example.com",
-              "password": "password"
-            }
+          text:
+            "{\n  \"email\": \"user@example.com\",\n  \"password\": \"password\"\n\
+            }\n"
+        id: req_34238527eb8043c586b2a29b2025e79a
       - name: Logout
         method: POST
         url: "{{base_url}}/auth/logout"
         body:
           mimeType: application/json
-          text: |
-            {
-              "sessionId": ""
-            }
+          text: "{\n  \"sessionId\": \"\"\n}\n"
+        id: req_3aca54d26d60431cb3f4826c90b7aa23
       - name: Recovery Password
         method: POST
         url: "{{base_url}}/auth/recovery"
         body:
           mimeType: application/json
-          text: |
-            {
-              "email": "user@example.com"
-            }
+          text: "{\n  \"email\": \"user@example.com\"\n}\n"
+        id: req_225c3cea8984400b9c7d2e1ad5fbe6fd
       - name: Reset Password
         method: POST
         url: "{{base_url}}/auth/reset"
         body:
           mimeType: application/json
-          text: |
-            {
-              "email": "user@example.com",
-              "password": "newPassword",
-              "token": ""
-            }
+          text:
+            "{\n  \"email\": \"user@example.com\",\n  \"password\": \"newPassword\"\
+            ,\n  \"token\": \"\"\n}\n"
+        id: req_ddd3232e2f2d400a93023d02ef2c8632
   - name: Storage
     children:
       - name: Upload File
@@ -155,24 +142,27 @@ collection:
         url: "{{base_url}}/storage/:bucket"
         body:
           mimeType: multipart/form-data
+        id: req_92f391f441f241e9bb82b286f25e9417
       - name: Update File
         method: PUT
         url: "{{base_url}}/storage/:id"
         body:
           mimeType: multipart/form-data
+        id: req_5e2cc8c01c994f4895f43b881897898b
       - name: Delete File
         method: DELETE
         url: "{{base_url}}/storage/:id"
+        id: req_37dfbed0e3d84792bbd5c9afe5704188
 cookieJar:
   name: Default Jar
   meta:
-    id: jar_2b15b7b49a15984a24a412267f922ac4531dd28d
+    id: jar_e6c697b7315949b78b861a7b75267a36
     created: 1748273211918
     modified: 1748273211918
 environments:
   name: Base Environment
   meta:
-    id: env_2b15b7b49a15984a24a412267f922ac4531dd28d
+    id: env_88d892ea260b4441a90591d5448f2a09
     created: 1747981986236
     modified: 1748478095676
     isPrivate: false

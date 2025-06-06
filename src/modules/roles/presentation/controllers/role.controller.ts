@@ -38,7 +38,16 @@ export class RoleController {
   @Post("")
   @HttpCode(HttpStatus.CREATED)
   create(@Body() createRoleDto: CreateRoleDto) {
-    return this.roleService.createRole(createRoleDto);
+    console.log("RECIBIDO",createRoleDto);
+    
+    return this.roleService.createRole(createRoleDto)
+      .then(e => {
+        return e
+      })
+      .catch(e => {
+        console.log("E",e.message);
+        return e
+      });
   }
 
   @Get("")
