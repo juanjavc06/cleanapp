@@ -40,14 +40,16 @@ export class UserController {
         return this.userService.deleteUser(id);
     }
 
+
+
     @Post(':id/avatar')
-    @UseInterceptors(FileInterceptor('file'))
+    @UseInterceptors(FileInterceptor('avatar'))
     addAvatar(@Param('id', ParseObjectIdPipe) id: string, @UploadedFile() file: Express.Multer.File) {
         return this.userService.addAvatar(id, file);
     }
 
     @Put(':id/avatar')
-    @UseInterceptors(FileInterceptor('file'))
+    @UseInterceptors(FileInterceptor('avatar'))
     updateAvatar(@Param('id', ParseObjectIdPipe) id: string, @UploadedFile() file: Express.Multer.File) {
         return this.userService.updateAvatar(id, file);
     }

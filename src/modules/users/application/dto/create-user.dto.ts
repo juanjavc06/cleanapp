@@ -33,7 +33,7 @@ export class CreateUserDto {
   @IsString()
   color: string;
 
-  @IsObject()
+  @IsString()
   rolId: string;
 }
 
