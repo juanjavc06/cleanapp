@@ -14,6 +14,7 @@ const mockRepo = {
 const mockStorage = {
     uploadFile: jest.fn(),
     deleteFile: jest.fn(),
+    getFile: jest.fn(),
 };
 
 describe('FileService', () => {
