@@ -8,7 +8,7 @@ import {
   Put,
   HttpCode,
   HttpStatus,
-  Query
+  Query,
 } from '@nestjs/common';
 import { RoleService } from '../../application/services/role.service';
 
@@ -38,16 +38,7 @@ export class RoleController {
   @Post("")
   @HttpCode(HttpStatus.CREATED)
   create(@Body() createRoleDto: CreateRoleDto) {
-    console.log("RECIBIDO",createRoleDto);
-    
-    return this.roleService.createRole(createRoleDto)
-      .then(e => {
-        return e
-      })
-      .catch(e => {
-        console.log("E",e.message);
-        return e
-      });
+    return this.roleService.createRole(createRoleDto);
   }
 
   @Get("")

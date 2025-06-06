@@ -1,7 +1,8 @@
 import { Module, MiddlewareConsumer, NestModule } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { RoleSchema } from './infrastructure/database/schemas/role.schema';
-import { RoleRepository } from './infrastructure/database/repositories/role.repository';
+import { MongoRoleRepository } from './infrastructure/database/repositories/role.repository';
+import { RoleRepository } from './domain/repositories/role.repository';
 import { RoleService } from './application/services/role.service';
 import { RoleController } from './presentation/controllers/role.controller';
 import { AuthModule } from '../auth/auth.module';
@@ -17,7 +18,14 @@ import { UserModule } from '../users/user.module';
     UserModule,
   ],
   controllers: [RoleController],
-  providers: [RoleService, RoleRepository],
+  providers: [
+    RoleService,
+    {
+      provide: RoleRepository,
+      useClass: MongoRoleRepository,
+    },
+  ],
+  exports: [RoleService, RoleRepository],
 })
 export class RolesModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {

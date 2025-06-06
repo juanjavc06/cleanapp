@@ -1,14 +1,14 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
 import { RoleSchema } from '../../schemas/role.schema';
-import { RoleRepository } from '../role.repository';
+import { MongoRoleRepository } from '../role.repository';
 import { Role } from '../../../../domain/entities/role.entity';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import { Connection } from 'mongoose';
 import { RoleProps } from 'src/modules/roles/domain/interfaces/role-props.interface';
 
 describe('RoleRepository', () => {
-  let repository: RoleRepository;
+  let repository: MongoRoleRepository;
   let mongod: MongoMemoryServer;
   let mongoConnection: Connection;
 
@@ -21,10 +21,10 @@ describe('RoleRepository', () => {
         MongooseModule.forRoot(uri),
         MongooseModule.forFeature([{ name: 'Role', schema: RoleSchema }])
       ],
-      providers: [RoleRepository],
+      providers: [MongoRoleRepository],
     }).compile();
 
-    repository = module.get<RoleRepository>(RoleRepository);
+    repository = module.get<MongoRoleRepository>(MongoRoleRepository);
     mongoConnection = module.get<Connection>(getConnectionToken()); // <- este es el correcto
   });
 
