@@ -44,4 +44,8 @@ export class FileService {
         await this.repository.update(id, { history: existing.history });
         return this.repository.delete(id);
     }
+
+    async getFile(id: string): Promise<File | null> {
+        return this.repository.findById(id);
+    }
 }
