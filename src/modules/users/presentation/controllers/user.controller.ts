@@ -36,11 +36,17 @@ export class UserController {
     }
 
     @Delete(':id')
+
     remove(@Param('id', ParseObjectIdPipe) id: string) {
         return this.userService.deleteUser(id);
     }
 
 
+
+    @Get(":id/avatar")
+    getAvatar(@Param("id", ParseObjectIdPipe) id: string) {
+        return this.userService.getAvatar(id);
+    }
 
     @Put(':id/avatar')
     @UseInterceptors(FileInterceptor('avatar'))
