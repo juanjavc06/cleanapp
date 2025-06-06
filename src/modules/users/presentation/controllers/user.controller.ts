@@ -8,6 +8,7 @@ import { PaginatedResult } from "src/shared/application/dtos/paginationMeta.dto"
 import { User } from "../../domain/entities/user.entity";
 import { FileInterceptor } from "@nestjs/platform-express";
 import { Response } from 'express';
+import { lookup as lookupMimeType } from 'mime-types';
 
 @Controller('users')
 export class UserController {
@@ -49,9 +50,11 @@ export class UserController {
         @Param("id", ParseObjectIdPipe) id: string,
         @Res() res: Response,
     ) {
-        const file = await this.userService.getAvatar(id);
-        res.setHeader('Content-Type', 'application/octet-stream');
-        return res.send(file);
+        const { buffer, extension } = await this.userService.getAvatar(id);
+
+        const mimeType = lookupMimeType(extension) || 'application/octet-stream';
+        res.setHeader('Content-Type', mimeType);
+        return res.send(buffer);
     }
 
     @Put(':id/avatar')
