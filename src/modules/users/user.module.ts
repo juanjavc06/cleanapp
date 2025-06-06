@@ -1,4 +1,4 @@
-import { Module } from "@nestjs/common";
+import { Module, MiddlewareConsumer, NestModule, forwardRef } from "@nestjs/common";
 import { UserSchema } from "./infrastructure/database/schemas/user.schema";
 import { MongooseModule } from "@nestjs/mongoose";
 // import { RoleController } from "./presentation/controllers/role.controller";
@@ -11,6 +11,8 @@ import { MongoUserRepository } from "./infrastructure/database/repositories/user
 import { UserRepository } from "./domain/repositories/user.repository";
 import { StorageModule } from "../storage/storage.module";
 import { StorageLocations } from "../storage/storage-locations";
+import { AuthModule } from "../auth/auth.module";
+import { ValidateSessionMiddleware } from "../auth/application/middlewares/validate-session.middleware";
 
 
 @Module({
@@ -19,6 +21,7 @@ import { StorageLocations } from "../storage/storage-locations";
             { name: 'User', schema: UserSchema }
         ]),
         StorageModule,
+        forwardRef(() => AuthModule),
     ],
     controllers: [
         UserController,
@@ -36,4 +39,8 @@ import { StorageLocations } from "../storage/storage-locations";
     ],
     exports: [UserService, UserRepository],
 })
-export class UserModule { }
+export class UserModule implements NestModule {
+    configure(consumer: MiddlewareConsumer) {
+        consumer.apply(ValidateSessionMiddleware).forRoutes(UserController);
+    }
+}
