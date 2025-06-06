@@ -1,20 +1,30 @@
 import { Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
+import { MongoServerError } from "mongodb";
 import { Role } from "../../../domain/entities/role.entity";
 import { PaginationQueryDto } from "src/shared/application/dtos/pagination-query.dto";
 import { PaginatedResult } from "src/shared/application/dtos/paginationMeta.dto";
+import { RoleRepository } from "../../../domain/repositories/role.repository";
+import { RoleAlreadyExistsError } from "../../../domain/errors/roleAlreadyExists.error";
 
 
 @Injectable()
-export class RoleRepository {
+export class MongoRoleRepository implements RoleRepository {
     constructor(
         @InjectModel('Role') private roleModel: Model<Role>,
     ) {}
 
     async create(role: Role): Promise<Role> {
-        const createdRole = new this.roleModel(role);
-        return createdRole.save();
+        try {
+            const createdRole = new this.roleModel(role);
+            return await createdRole.save();
+        } catch (error: any) {
+            if (error instanceof MongoServerError && error.code === 11000) {
+                throw new RoleAlreadyExistsError();
+            }
+            throw error;
+        }
     }
 
     async findAll(): Promise<Role[]> {

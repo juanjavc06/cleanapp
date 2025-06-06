@@ -1,7 +1,8 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { RoleService } from '../role.service';
-import { RoleRepository } from '../../../infrastructure/database/repositories/role.repository';
-import { NotFoundException } from '@nestjs/common';
+import { RoleRepository } from '../../../domain/repositories/role.repository';
+import { NotFoundException, ConflictException } from '@nestjs/common';
+import { RoleAlreadyExistsError } from '../../../domain/errors/roleAlreadyExists.error';
 import { Role } from 'src/modules/roles/domain/entities/role.entity';
 import { CreateRoleDto } from '../../dto/createRole.dto';
 import { PaginationQueryDto, SortOrder } from 'src/shared/application/dtos/pagination-query.dto';
@@ -49,6 +50,18 @@ describe('RoleService', () => {
     );
 
     expect(result).toEqual({ name: 'Admin' });
+  });
+
+  it('debe lanzar error si el rol ya existe', async () => {
+    const error = new RoleAlreadyExistsError();
+    mockRepo.create.mockRejectedValue(error);
+
+    await expect(service.createRole({
+      name: 'Admin',
+      description: 'Admin',
+      editable: true,
+      permissions: []
+    })).rejects.toThrow(ConflictException);
   });
 
   it('debe lanzar error si no encuentra el rol por ID', async () => {

@@ -1,5 +1,6 @@
-import { Injectable, NotFoundException } from "@nestjs/common";
-import { RoleRepository } from "../../infrastructure/database/repositories/role.repository";
+import { Injectable, NotFoundException, ConflictException } from "@nestjs/common";
+import { RoleRepository } from "../../domain/repositories/role.repository";
+import { RoleAlreadyExistsError } from "../../domain/errors/roleAlreadyExists.error";
 import { Role } from "../../domain/entities/role.entity";
 import { CreateRoleDto } from "../dto/createRole.dto";
 import { mapUpdateRoleDtoToRole, mapCreateRoleDtoToRole } from "../mappers/role.mapper";
@@ -15,7 +16,14 @@ export class RoleService {
     ) {}
 
     async createRole(role: CreateRoleDto): Promise<Role> {
-        return this.roleRepository.create(mapCreateRoleDtoToRole(role));
+        try {
+            return await this.roleRepository.create(mapCreateRoleDtoToRole(role));
+        } catch (error) {
+            if (error instanceof RoleAlreadyExistsError) {
+                throw new ConflictException(error.message);
+            }
+            throw error;
+        }
     }
 
     async findAllRoles(): Promise<Role[]> {
