@@ -21,6 +21,7 @@ const mockFileService = {
     uploadFile: jest.fn(),
     updateFile: jest.fn(),
     deleteFile: jest.fn(),
+    getFile: jest.fn(),
 };
 
 describe('UserService', () => {
@@ -151,6 +152,24 @@ describe('UserService', () => {
         const result = await service.deleteAvatar('1');
         expect(mockFileService.deleteFile).toHaveBeenCalledWith('f');
         expect(result).toEqual({ _id: '1', avatar: undefined });
+    });
+
+    it('debe obtener avatar', async () => {
+        mockRepo.findById.mockResolvedValue({ _id: '1', avatar: { _id: 'f' } });
+        mockFileService.getFile.mockResolvedValue({ _id: 'f', bucket: 'b' });
+        const result = await service.getAvatar('1');
+        expect(mockFileService.getFile).toHaveBeenCalledWith('f');
+        expect(result).toEqual({ _id: 'f', bucket: 'b' });
+    });
+
+    it('debe lanzar error si usuario no tiene avatar', async () => {
+        mockRepo.findById.mockResolvedValue({ _id: '1', avatar: undefined });
+        await expect(service.getAvatar('1')).rejects.toThrow(NotFoundException);
+    });
+
+    it('debe lanzar error si usuario no existe al obtener avatar', async () => {
+        mockRepo.findById.mockResolvedValue(null);
+        await expect(service.getAvatar('1')).rejects.toThrow(NotFoundException);
     });
 
     //Debe crear un usuario

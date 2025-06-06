@@ -77,11 +77,19 @@ export class UserService {
 
     async deleteAvatar(id: string): Promise<User | null> {
         const user = await this.findUserById(id);
-        
+
         if (user == null) throw new NotFoundException(`No se encontró el usuario`);
         if (!user.avatar?._id) throw new NotFoundException(`User ${id} sin avatar`);
-        
+
         await this.fileService.deleteFile(String((user.avatar as any)._id));
         return this.userRepository.update(id, { avatar: undefined });
+    }
+
+    async getAvatar(id: string) {
+        const user = await this.findUserById(id);
+
+        if (!user.avatar?._id) throw new NotFoundException(`User ${id} sin avatar`);
+
+        return this.fileService.getFile(String((user.avatar as any)._id));
     }
 }
