@@ -6,5 +6,7 @@ export class Session {
         public keepSession: boolean,
         public status: boolean,
         public ip: string,
+        public refreshToken?: string,
+        public refreshExpiresAt?: Date,
     ) {}
 }

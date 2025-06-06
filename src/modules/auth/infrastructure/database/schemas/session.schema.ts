@@ -17,6 +17,12 @@ export class SessionSchemaClass {
 
     @Prop({ type: String })
     ip: string;
+
+    @Prop({ type: String })
+    refreshToken?: string;
+
+    @Prop({ type: Date })
+    refreshExpiresAt?: Date;
 }
 
 export type SessionDocument = SessionSchemaClass & Document;
