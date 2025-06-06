@@ -125,22 +125,22 @@ describe('UserService', () => {
         expect(mockRepo.findPaginated).toHaveBeenCalledWith(query);
     });
 
-    it('debe agregar avatar', async () => {
+    it('debe establecer avatar si no existe', async () => {
         mockRepo.findById.mockResolvedValue({ _id: '1' });
         mockFileService.uploadFile.mockResolvedValue({ _id: 'f', bucket: 'b', key: 'k', url: 'u' });
         mockRepo.update.mockResolvedValue({ _id: '1', avatar: { _id: 'f' } });
         const file = {} as any;
-        const result = await service.addAvatar('1', file);
+        const result = await service.setAvatar('1', file);
         expect(mockFileService.uploadFile).toHaveBeenCalledWith({ file, bucket: 'avatar-path' });
         expect(result).toEqual({ _id: '1', avatar: { _id: 'f' } });
     });
 
-    it('debe actualizar avatar', async () => {
+    it('debe actualizar avatar existente', async () => {
         mockRepo.findById.mockResolvedValue({ _id: '1', avatar: { _id: 'f', key: 'k' } });
         mockFileService.updateFile.mockResolvedValue({ _id: 'f', bucket: 'b', key: 'k2', url: 'u2' });
         mockRepo.update.mockResolvedValue({ _id: '1', avatar: { _id: 'f', key: 'k2' } });
         const file = {} as any;
-        const result = await service.updateAvatar('1', file);
+        const result = await service.setAvatar('1', file);
         expect(mockFileService.updateFile).toHaveBeenCalledWith({ id: 'f', bucket: 'avatar-path', file });
         expect(result).toEqual({ _id: '1', avatar: { _id: 'f', key: 'k2' } });
     });

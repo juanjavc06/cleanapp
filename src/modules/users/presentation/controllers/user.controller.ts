@@ -42,16 +42,10 @@ export class UserController {
 
 
 
-    @Post(':id/avatar')
-    @UseInterceptors(FileInterceptor('avatar'))
-    addAvatar(@Param('id', ParseObjectIdPipe) id: string, @UploadedFile() file: Express.Multer.File) {
-        return this.userService.addAvatar(id, file);
-    }
-
     @Put(':id/avatar')
     @UseInterceptors(FileInterceptor('avatar'))
-    updateAvatar(@Param('id', ParseObjectIdPipe) id: string, @UploadedFile() file: Express.Multer.File) {
-        return this.userService.updateAvatar(id, file);
+    setAvatar(@Param('id', ParseObjectIdPipe) id: string, @UploadedFile() file: Express.Multer.File) {
+        return this.userService.setAvatar(id, file);
     }
 
     @Delete(':id/avatar')

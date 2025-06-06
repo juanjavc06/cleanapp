@@ -82,7 +82,7 @@ describe('UserService storage avatar', () => {
         });
 
         const file = createMockFile('/public/file.jpg');
-        const updated = await service.addAvatar(String(user._id), file);
+        const updated = await service.setAvatar(String(user._id), file);
 
         expect(updated).toBeDefined();
         expect(updated?.avatar).toBeDefined();
