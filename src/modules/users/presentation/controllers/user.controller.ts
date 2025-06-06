@@ -1,4 +1,4 @@
-import { Controller, Post, HttpCode, HttpStatus, Body, Get, Param, Put, Delete, Query, UploadedFile, UseInterceptors } from "@nestjs/common";
+import { Controller, Post, HttpCode, HttpStatus, Body, Get, Param, Put, Delete, Query, UploadedFile, UseInterceptors, Res } from "@nestjs/common";
 import { ParseObjectIdPipe } from "@nestjs/mongoose";
 import { UserService } from "../../application/services/user.service";
 import { CreateUserDto } from "../../application/dto/create-user.dto";
@@ -7,6 +7,7 @@ import { PaginationQueryDto } from "src/shared/application/dtos/pagination-query
 import { PaginatedResult } from "src/shared/application/dtos/paginationMeta.dto";
 import { User } from "../../domain/entities/user.entity";
 import { FileInterceptor } from "@nestjs/platform-express";
+import { Response } from 'express';
 
 @Controller('users')
 export class UserController {
@@ -44,8 +45,13 @@ export class UserController {
 
 
     @Get(":id/avatar")
-    getAvatar(@Param("id", ParseObjectIdPipe) id: string) {
-        return this.userService.getAvatar(id);
+    async getAvatar(
+        @Param("id", ParseObjectIdPipe) id: string,
+        @Res() res: Response,
+    ) {
+        const file = await this.userService.getAvatar(id);
+        res.setHeader('Content-Type', 'application/octet-stream');
+        return res.send(file);
     }
 
     @Put(':id/avatar')

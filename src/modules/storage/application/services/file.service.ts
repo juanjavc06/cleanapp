@@ -46,4 +46,10 @@ export class FileService {
     async getFile(id: string): Promise<File | null> {
         return this.repository.findById(id);
     }
+
+    async downloadFile(id: string): Promise<Buffer> {
+        const existing = await this.repository.findById(id);
+        if (!existing) throw new NotFoundException(`File ${id} not found`);
+        return this.storage.getFile(existing.bucket, existing.key);
+    }
 }
