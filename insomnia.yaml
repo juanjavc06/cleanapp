@@ -6,361 +6,163 @@ meta:
   modified: 1748547283086
 collection:
   - name: Roles
-    meta:
-      id: fld_019813dd539d4b18bbe4f7bb9a6ae5ae
-      created: 1748273257779
-      modified: 1748538870687
-      sortKey: -1748273257779
     children:
-      - url: "{{base_url}}/roles"
-        name: AGREGAR
-        meta:
-          id: req_1757b2018b4b45c6bc053f89e0670647
-          created: 1748273224551
-          modified: 1748654510257
-          isPrivate: false
-          sortKey: -1748273268929
+      - name: Create Role
         method: POST
+        url: "{{base_url}}/roles"
         body:
           mimeType: application/json
-          text: |-
+          text: |
             {
-            	"name": "Administrador",
-            	"title": "admin",
-            	"description": "Rol administrativo",
-            	"required": "admin|admin",
-            	"permissions": 
-            	[
-            		"dashboard",
-            		"dashboard|access"
-            	]
+              "name": "",
+              "description": "",
+              "permissions": []
             }
-        headers:
-          - name: Content-Type
-            value: application/json
-          - name: User-Agent
-            value: insomnia/11.1.0
-            id: pair_894dcc35343b4cb0abe45fda6718614a
-        settings:
-          renderRequestBody: true
-          encodeUrl: true
-          followRedirects: global
-          cookies:
-            send: true
-            store: true
-          rebuildPath: true
-      - url: "{{base_url}}/roles/683e21e05156f3e13d574465"
-        name: ACTUALIZAR
-        meta:
-          id: req_fecee3a1281d4281bc5f162755280813
-          created: 1748278233424
-          modified: 1748902387576
-          isPrivate: false
-          sortKey: -1748273268879
-        method: PUT
-        body:
-          mimeType: application/json
-          text: |-
-            {
-            	"name": "Administrador2",
-            	"title": "admin2",
-            	"description": "Rol admiffnistrativo2",
-            	"required": "admin|admin22",
-            	"permissions": 
-            	[
-            		"dashboard",
-            		"dashboard|access",
-            		"dashboard|edit"
-            	]
-            }
-        headers:
-          - name: Content-Type
-            value: application/json
-          - name: User-Agent
-            value: insomnia/11.1.0
-            id: pair_894dcc35343b4cb0abe45fda6718614a
-        settings:
-          renderRequestBody: true
-          encodeUrl: true
-          followRedirects: global
-          cookies:
-            send: true
-            store: true
-          rebuildPath: true
-      - url: "{{base_url}}/roles/683e21e05156f3e13d574465"
-        name: ELIMINAR
-        meta:
-          id: req_b026deaf057947de9af882934021c3e5
-          created: 1748278525893
-          modified: 1748902391393
-          isPrivate: false
-          sortKey: -1748273268829
-        method: DELETE
-        body:
-          mimeType: application/json
-        headers:
-          - name: Content-Type
-            value: application/json
-          - name: User-Agent
-            value: insomnia/11.1.0
-            id: pair_894dcc35343b4cb0abe45fda6718614a
-        settings:
-          renderRequestBody: true
-          encodeUrl: true
-          followRedirects: global
-          cookies:
-            send: true
-            store: true
-          rebuildPath: true
-      - url: "{{base_url}}/roles/683e21e05156f3e13d574465"
-        name: OBTENER
-        meta:
-          id: req_2374873844fb4310924263fd8f95e6a2
-          created: 1748278600187
-          modified: 1748902375598
-          isPrivate: false
-          sortKey: -1748273268904
+      - name: List Roles
         method: GET
-        body:
-          mimeType: application/json
-        headers:
-          - name: Content-Type
-            value: application/json
-          - name: User-Agent
-            value: insomnia/11.1.0
-            id: pair_894dcc35343b4cb0abe45fda6718614a
-        settings:
-          renderRequestBody: true
-          encodeUrl: true
-          followRedirects: global
-          cookies:
-            send: true
-            store: true
-          rebuildPath: true
-      - url: "{{base_url}}/roles"
-        name: PAGINAR
-        meta:
-          id: req_b24ad32e6cfa483ea0a6246374f8f20f
-          created: 1748278675904
-          modified: 1748278799092
-          isPrivate: false
-          sortKey: -1748273268891.5
+        url: "{{base_url}}/roles"
+      - name: List Roles Paginated
         method: GET
-        body:
-          mimeType: application/json
+        url: "{{base_url}}/roles"
         parameters:
-          - id: pair_c59294cc83a34afba04e2b7c27756679
-            name: page
+          - name: page
             value: "1"
-            disabled: false
-          - id: pair_8456b280b56c425d9e352daaf82f9162
-            name: limit
-            value: "100"
-            disabled: false
-        headers:
-          - name: Content-Type
-            value: application/json
-          - name: User-Agent
-            value: insomnia/11.1.0
-            id: pair_894dcc35343b4cb0abe45fda6718614a
-        settings:
-          renderRequestBody: true
-          encodeUrl: true
-          followRedirects: global
-          cookies:
-            send: true
-            store: true
-          rebuildPath: true
-      - url: "{{base_url}}/roles/permissions"
-        name: OBTENER PERMISOS
-        meta:
-          id: req_eefc0a1541274699b4625cb822045413
-          created: 1748647882580
-          modified: 1748648137499
-          isPrivate: false
-          sortKey: -1748273268897.75
+          - name: limit
+            value: "10"
+      - name: Get Role
         method: GET
+        url: "{{base_url}}/roles/:id"
+      - name: Update Role
+        method: PUT
+        url: "{{base_url}}/roles/:id"
         body:
           mimeType: application/json
-        headers:
-          - name: Content-Type
-            value: application/json
-          - name: User-Agent
-            value: insomnia/11.1.0
-            id: pair_894dcc35343b4cb0abe45fda6718614a
-        settings:
-          renderRequestBody: true
-          encodeUrl: true
-          followRedirects: global
-          cookies:
-            send: true
-            store: true
-          rebuildPath: true
+          text: |
+            {
+              "name": "",
+              "description": "",
+              "permissions": []
+            }
+      - name: Delete Role
+        method: DELETE
+        url: "{{base_url}}/roles/:id"
+      - name: Get Permissions
+        method: GET
+        url: "{{base_url}}/roles/permissions"
   - name: Users
-    meta:
-      id: fld_a77910eff7dc467ea1b5e92c08131a39
-      created: 1748538877935
-      modified: 1748538877935
-      sortKey: -1748273257729
     children:
-      - url: "{{base_url}}/roles"
-        name: AGREGAR
-        meta:
-          id: req_4aee4cb74df149abb4505b6f08557204
-          created: 1748538877937
-          modified: 1748538877937
-          isPrivate: false
-          sortKey: -1748273268929
+      - name: Create User
         method: POST
+        url: "{{base_url}}/users"
         body:
           mimeType: application/json
-          text: |-
+          text: |
             {
-            	"name": "Administrador",
-            	"title": "admin",
-            	"description": "Rol administrativo",
-            	"required": "admin|admin",
-            	"permissions": [
-            		        {
-                        "name": "Permiso Test",
-                        "title": "permiso-test",
-                        "description": "Este es un permiso de test",
-                        "required": [],
-                        "permissions": [
-                            {
-                                "name": "Permiso Test1",
-                                "title": "ermiso-test1",
-                                "description": "Este es un permiso de test1",
-                                "required": [],
-                                "permissions": []
-                            }
-                        ]
-                    }
-            	]
+              "name": "",
+              "familyName": "",
+              "email": "user@example.com",
+              "password": "pass",
+              "color": "",
+              "rolId": ""
             }
-        headers:
-          - name: Content-Type
-            value: application/json
-          - name: User-Agent
-            value: insomnia/11.1.0
-            id: pair_894dcc35343b4cb0abe45fda6718614a
-        settings:
-          renderRequestBody: true
-          encodeUrl: true
-          followRedirects: global
-          cookies:
-            send: true
-            store: true
-          rebuildPath: true
-      - url: "{{base_url}}/roles/683893b38be9fb1aaac7a8f9"
-        name: ACTUALIZAR
-        meta:
-          id: req_2d334e86596f4698a6f697f79c21f189
-          created: 1748538877938
-          modified: 1748538877938
-          isPrivate: false
-          sortKey: -1748273268879
-        method: PUT
-        body:
-          mimeType: application/json
-        headers:
-          - name: Content-Type
-            value: application/json
-          - name: User-Agent
-            value: insomnia/11.1.0
-            id: pair_894dcc35343b4cb0abe45fda6718614a
-        settings:
-          renderRequestBody: true
-          encodeUrl: true
-          followRedirects: global
-          cookies:
-            send: true
-            store: true
-          rebuildPath: true
-      - url: "{{base_url}}/roles/683893b38be9fb1aaac7a8f9"
-        name: OBTENER
-        meta:
-          id: req_74fe9627f2f24e65b46d48a7e5180605
-          created: 1748538877938
-          modified: 1748538877938
-          isPrivate: false
-          sortKey: -1748273268904
+      - name: List Users
         method: GET
-        body:
-          mimeType: application/json
-        headers:
-          - name: Content-Type
-            value: application/json
-          - name: User-Agent
-            value: insomnia/11.1.0
-            id: pair_894dcc35343b4cb0abe45fda6718614a
-        settings:
-          renderRequestBody: true
-          encodeUrl: true
-          followRedirects: global
-          cookies:
-            send: true
-            store: true
-          rebuildPath: true
-      - url: "{{base_url}}/role/68349d56274e49c068e0eb66"
-        name: ELIMINAR
-        meta:
-          id: req_d11164134bf74fa1ac9c0b81c0f483ad
-          created: 1748538877938
-          modified: 1748538877938
-          isPrivate: false
-          sortKey: -1748273268829
-        method: DELETE
-        body:
-          mimeType: application/json
-        headers:
-          - name: Content-Type
-            value: application/json
-          - name: User-Agent
-            value: insomnia/11.1.0
-            id: pair_894dcc35343b4cb0abe45fda6718614a
-        settings:
-          renderRequestBody: true
-          encodeUrl: true
-          followRedirects: global
-          cookies:
-            send: true
-            store: true
-          rebuildPath: true
-      - url: "{{base_url}}/roles"
-        name: PAGINAR
-        meta:
-          id: req_9e10eadb88064c9e9753cbcf23897047
-          created: 1748538877939
-          modified: 1748538877939
-          isPrivate: false
-          sortKey: -1748273268891.5
+        url: "{{base_url}}/users"
+      - name: Get Users Paginated
         method: GET
-        body:
-          mimeType: application/json
+        url: "{{base_url}}/users"
         parameters:
-          - id: pair_c59294cc83a34afba04e2b7c27756679
-            name: page
+          - name: page
             value: "1"
-            disabled: false
-          - id: pair_8456b280b56c425d9e352daaf82f9162
-            name: limit
-            value: "100"
-            disabled: false
-        headers:
-          - name: Content-Type
-            value: application/json
-          - name: User-Agent
-            value: insomnia/11.1.0
-            id: pair_894dcc35343b4cb0abe45fda6718614a
-        settings:
-          renderRequestBody: true
-          encodeUrl: true
-          followRedirects: global
-          cookies:
-            send: true
-            store: true
-          rebuildPath: true
+          - name: limit
+            value: "10"
+      - name: Get User
+        method: GET
+        url: "{{base_url}}/users/:id"
+      - name: Update User
+        method: PUT
+        url: "{{base_url}}/users/:id"
+        body:
+          mimeType: application/json
+          text: |
+            {
+              "name": "",
+              "familyName": "",
+              "color": "",
+              "rolId": ""
+            }
+      - name: Delete User
+        method: DELETE
+        url: "{{base_url}}/users/:id"
+      - name: Add Avatar
+        method: POST
+        url: "{{base_url}}/users/:id/avatar"
+        body:
+          mimeType: multipart/form-data
+      - name: Update Avatar
+        method: PUT
+        url: "{{base_url}}/users/:id/avatar"
+        body:
+          mimeType: multipart/form-data
+      - name: Delete Avatar
+        method: DELETE
+        url: "{{base_url}}/users/:id/avatar"
+  - name: Auth
+    children:
+      - name: Login
+        method: POST
+        url: "{{base_url}}/auth/login"
+        body:
+          mimeType: application/json
+          text: |
+            {
+              "email": "user@example.com",
+              "password": "password"
+            }
+      - name: Logout
+        method: POST
+        url: "{{base_url}}/auth/logout"
+        body:
+          mimeType: application/json
+          text: |
+            {
+              "sessionId": ""
+            }
+      - name: Recovery Password
+        method: POST
+        url: "{{base_url}}/auth/recovery"
+        body:
+          mimeType: application/json
+          text: |
+            {
+              "email": "user@example.com"
+            }
+      - name: Reset Password
+        method: POST
+        url: "{{base_url}}/auth/reset"
+        body:
+          mimeType: application/json
+          text: |
+            {
+              "email": "user@example.com",
+              "password": "newPassword",
+              "token": ""
+            }
+  - name: Storage
+    children:
+      - name: Upload File
+        method: POST
+        url: "{{base_url}}/storage/:bucket"
+        body:
+          mimeType: multipart/form-data
+      - name: Update File
+        method: PUT
+        url: "{{base_url}}/storage/:id"
+        body:
+          mimeType: multipart/form-data
+      - name: Delete File
+        method: DELETE
+        url: "{{base_url}}/storage/:id"
 cookieJar:
   name: Default Jar
   meta:
