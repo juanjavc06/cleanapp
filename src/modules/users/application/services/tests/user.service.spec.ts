@@ -22,6 +22,7 @@ const mockFileService = {
     updateFile: jest.fn(),
     deleteFile: jest.fn(),
     downloadFile: jest.fn(),
+    getFile: jest.fn(),
 };
 
 describe('UserService', () => {
@@ -157,9 +158,11 @@ describe('UserService', () => {
     it('debe obtener avatar', async () => {
         mockRepo.findById.mockResolvedValue({ _id: '1', avatar: { _id: 'f' } });
         mockFileService.downloadFile.mockResolvedValue(Buffer.from('data'));
+        mockFileService.getFile.mockResolvedValue({ extension: 'png' });
         const result = await service.getAvatar('1');
+        expect(mockFileService.getFile).toHaveBeenCalledWith('f');
         expect(mockFileService.downloadFile).toHaveBeenCalledWith('f');
-        expect(result).toEqual(Buffer.from('data'));
+        expect(result).toEqual({ buffer: Buffer.from('data'), extension: 'png' });
     });
 
     it('debe lanzar error si usuario no tiene avatar', async () => {

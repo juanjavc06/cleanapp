@@ -90,6 +90,11 @@ export class UserService {
 
         if (!user.avatar?._id) throw new NotFoundException(`User ${id} sin avatar`);
 
-        return this.fileService.downloadFile(String((user.avatar as any)._id));
+        const fileId = String((user.avatar as any)._id);
+        const meta = await this.fileService.getFile(fileId);
+        if (!meta) throw new NotFoundException(`File ${fileId} not found`);
+        const buffer = await this.fileService.downloadFile(fileId);
+
+        return { buffer, extension: meta.extension };
     }
 }
