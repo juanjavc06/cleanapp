@@ -18,6 +18,6 @@ export class MongoSessionRepository implements SessionRepository {
     }
 
     async invalidate(id: string): Promise<void> {
-        await this.sessionModel.findByIdAndUpdate(id, { status: false });
+        await this.sessionModel.findByIdAndUpdate(id, { status: false, refreshToken: null, refreshExpiresAt: null });
     }
 }
