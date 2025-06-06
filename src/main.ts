@@ -5,6 +5,8 @@ import { ExpressAdapter } from '@nestjs/platform-express';
 
 import * as dotenv from 'dotenv';
 import { ValidationPipe } from '@nestjs/common';
+import { FileStorageInterface } from './modules/storage/application/interfaces/file-storage.interface';
+import { Express } from 'express';
 
 
 dotenv.config();
@@ -18,6 +20,28 @@ async function bootstrap() {
       transform: true, // convierte tipos usando class-transformer
     }),
   );
+
+  // Test storage adapter on startup
+  const storage = app.get<FileStorageInterface>('FileStorageInterface');
+  try {
+    await storage.uploadFile(
+      {
+        fieldname: 'file',
+        originalname: 'test.txt',
+        encoding: '7bit',
+        mimetype: 'text/plain',
+        size: 0,
+        buffer: Buffer.from(''),
+        destination: '',
+        filename: '',
+        path: '',
+        stream: undefined as any,
+      } as Express.Multer.File,
+      'test'
+    );
+  } catch (err) {
+    console.error('Storage test failed:', err);
+  }
 
   await app.listen(process.env.PORT ?? 3000);
 }
