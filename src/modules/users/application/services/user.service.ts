@@ -55,27 +55,23 @@ export class UserService {
         return deleted;
     }
 
-    async addAvatar(id: string, file: Express.Multer.File): Promise<User | null> {
+    async setAvatar(id: string, file: Express.Multer.File): Promise<User | null> {
         const user = await this.findUserById(id);
+        if (user.avatar?._id) {
+            const updatedFile = await this.fileService.updateFile({
+                id: String((user.avatar as any)._id),
+                bucket: this.avatarLocation,
+                file,
+            });
+            const { createdAt, updatedAt, ...copy } = updatedFile as any;
+            return this.userRepository.update(id, { avatar: copy });
+        }
+
         const stored = await this.fileService.uploadFile({
             file,
             bucket: this.avatarLocation,
         });
         const { createdAt, updatedAt, ...copy } = stored as any;
-        return this.userRepository.update(id, { avatar: copy });
-    }
-
-    async updateAvatar(id: string, file: Express.Multer.File): Promise<User | null> {
-        const user = await this.findUserById(id);
-        if (user == null) throw new NotFoundException(`User no existe`);
-        if (!user.avatar?._id) throw new NotFoundException(`User ${id} sin avatar`);
-        
-        const updatedFile = await this.fileService.updateFile({
-            id: String((user.avatar as any)._id),
-            bucket: this.avatarLocation,
-            file,
-        });
-        const { createdAt, updatedAt, ...copy } = updatedFile as any;
         return this.userRepository.update(id, { avatar: copy });
     }
 
