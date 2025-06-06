@@ -1,6 +1,6 @@
 import { Body, Controller, HttpCode, HttpStatus, Ip, Post, Res } from '@nestjs/common';
 import { Response } from 'express';
-import { parseDuration } from '../../../shared/utils/parse-duration';
+import { parseDuration } from '../../../../shared/utils/parse-duration';
 import { AuthService } from '../../application/services/auth.service';
 import { LoginDto } from '../../application/dto/login.dto';
 import { RecoveryPasswordDto } from '../../application/dto/recovery-password.dto';

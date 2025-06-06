@@ -95,6 +95,7 @@ export class UserService {
     async getAvatar(id: string) {
         const user = await this.findUserById(id);
 
+        if (user == null) throw new ConflictException("El usuario no existe")
         if (!user.avatar?._id) throw new NotFoundException(`User ${id} sin avatar`);
 
         return this.fileService.getFile(String((user.avatar as any)._id));

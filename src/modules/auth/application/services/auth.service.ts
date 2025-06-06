@@ -11,7 +11,7 @@ import { PasswordForgot } from '../../domain/entities/password-forgot.entity';
 import { SessionAttempt } from '../../domain/entities/session-attempt.entity';
 import * as crypto from 'crypto';
 import * as jwt from 'jsonwebtoken';
-import { parseDuration } from '../../../shared/utils/parse-duration';
+import { parseDuration } from '../../../../shared/utils/parse-duration';
 
 @Injectable()
 export class AuthService {
@@ -86,15 +86,21 @@ export class AuthService {
         );
         await this.sessionAttemptRepository.create(attempt);
     }
-
     private getRefreshToken() {
-        const refreshExpiresIn = process.env.SECRET_REFRESH_TIME_VALID ?? '90d';
+        const refreshExpiresIn: string = process.env.SECRET_REFRESH_TIME_VALID ?? '90d';
+        const secret: string | undefined = process.env.SECRET_REFRESH || process.env.SECRET;
+
+        if (!secret) {
+            throw new Error('No JWT secret provided');
+        }
+
         const expiresAt = new Date(Date.now() + parseDuration(refreshExpiresIn));
-        const token = jwt.sign(
-            { token: crypto.randomBytes(32).toString('hex') },
-            (process.env.SECRET_REFRESH || process.env.SECRET) as string,
-            { expiresIn: refreshExpiresIn },
-        );
+
+        const payload = { token: crypto.randomBytes(32).toString('hex') };
+        const options: jwt.SignOptions = { expiresIn: parseDuration(refreshExpiresIn) };
+
+        const token = jwt.sign(payload, secret, options);
+
         return { token, expiresAt };
     }
 
@@ -104,9 +110,18 @@ export class AuthService {
         );
     }
 
+
     private token(payload: any, expiresIn: string) {
-        return jwt.sign(payload, process.env.SECRET as string, { expiresIn });
+        const options: jwt.SignOptions = { expiresIn: parseDuration(expiresIn) }; // <-- esto aclara todo
+        const secret = process.env.SECRET;
+
+        if (!secret) {
+            throw new Error('JWT secret not defined in environment');
+        }
+
+        return jwt.sign(payload, secret, options);
     }
+
 
     async logout(sessionId: string) {
         await this.sessionRepository.invalidate(sessionId);

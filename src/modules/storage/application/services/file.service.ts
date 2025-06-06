@@ -32,7 +32,6 @@ export class FileService {
         existing.url = meta.url;
         existing.extension = meta.extension;
         existing.size = meta.size;
-        existing.addHistory('update');
         return this.repository.update(dto.id, existing);
     }
 
@@ -40,7 +39,6 @@ export class FileService {
         const existing = await this.repository.findById(id);
         if (!existing) throw new NotFoundException(`File ${id} not found`);
         await this.storage.deleteFile(existing.bucket, existing.key);
-        existing.addHistory('delete');
         await this.repository.update(id, { history: existing.history });
         return this.repository.delete(id);
     }

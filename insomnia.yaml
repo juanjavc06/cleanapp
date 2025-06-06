@@ -1,170 +1,531 @@
 type: collection.insomnia.rest/5.0
 name: LeadConnect
 meta:
-  id: wrk_bf432ed3e46d4b028ff1c49643551a08
-  created: 1747981986234
-  modified: 1748547283086
+  id: wrk_768de2be0de2404f9a8cc1b8510226a8
+  created: 1749178779370
+  modified: 1749178779370
 collection:
   - name: Roles
+    meta:
+      id: fld_97f89635b4ca4d15ac1905bdd81acb15
+      created: 1749178778364
+      modified: 1749178778364
+      sortKey: 0
     children:
-      - name: Create Role
+      - url: "{{base_url}}/roles"
+        name: Create Role
+        meta:
+          id: req_fb9c3647ef784d0faed6c2910afb9df0
+          created: 1749178778364
+          modified: 1749182948821
+          isPrivate: false
+          sortKey: 0
         method: POST
-        url: "{{base_url}}/roles"
         body:
           mimeType: application/json
-          text:
-            "{\n  \"name\": \"\",\n  \"description\": \"\",\n  \"permissions\": []\n\
-            }\n"
-      - name: List Roles
+          text: |
+            {
+              "name": "FERMIN",
+              "description": "",
+              "permissions": [
+            "sSS"]
+            }
+        headers:
+          - id: pair_af8375283b074e70af498a4337b058db
+            name: Authorization
+            value: Bearer {{token}}
+            disabled: false
+          - id: pair_de1426cef01444928175213cf2685765
+            name: Content-Type
+            value: application/json
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{base_url}}/roles/684269e5540a95aeaf29fa38"
+        name: Update Role
+        meta:
+          id: req_cd5d3e77950b495c8e244d6a973e1db8
+          created: 1749183023767
+          modified: 1749183042413
+          isPrivate: false
+          sortKey: 50
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |
+            {
+              "name": "FERMIN2",
+              "description": "2",
+              "permissions": [
+            "sSS2"]
+            }
+        headers:
+          - id: pair_af8375283b074e70af498a4337b058db
+            name: Authorization
+            value: Bearer {{token}}
+            disabled: false
+          - id: pair_de1426cef01444928175213cf2685765
+            name: Content-Type
+            value: application/json
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{base_url}}/roles/684269e5540a95aeaf29fa38"
+        name: Delete Role
+        meta:
+          id: req_d28a305928ac47798a65d72b28c1d8ab
+          created: 1749183068201
+          modified: 1749183072916
+          isPrivate: false
+          sortKey: 100
+        method: DELETE
+        body:
+          mimeType: application/json
+        headers:
+          - id: pair_af8375283b074e70af498a4337b058db
+            name: Authorization
+            value: Bearer {{token}}
+            disabled: false
+          - id: pair_de1426cef01444928175213cf2685765
+            name: Content-Type
+            value: application/json
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{base_url}}/roles/permissions"
+        name: Permissions
+        meta:
+          id: req_4a7ee4e735744e36bd20192f2506ab58
+          created: 1749183104775
+          modified: 1749183147387
+          isPrivate: false
+          sortKey: 25
         method: GET
-        url: "{{base_url}}/roles"
-        id: req_0ac411336d8c490f93cf579cb7267ed2
-      - name: List Roles Paginated
+        body:
+          mimeType: application/json
+        headers:
+          - id: pair_af8375283b074e70af498a4337b058db
+            name: Authorization
+            value: Bearer {{token}}
+            disabled: false
+          - id: pair_de1426cef01444928175213cf2685765
+            name: Content-Type
+            value: application/json
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{base_url}}/roles/68426abdf91888489aa4850b"
+        name: Get Role
+        meta:
+          id: req_1045dea192ee40d69bb7aa3dbb2571db
+          created: 1749183161660
+          modified: 1749183174051
+          isPrivate: false
+          sortKey: 12.5
         method: GET
-        url: "{{base_url}}/roles"
+        body:
+          mimeType: application/json
+        headers:
+          - id: pair_af8375283b074e70af498a4337b058db
+            name: Authorization
+            value: Bearer {{token}}
+            disabled: false
+          - id: pair_de1426cef01444928175213cf2685765
+            name: Content-Type
+            value: application/json
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{base_url}}/roles"
+        name: Get Role Paginated
+        meta:
+          id: req_622c7ea5fa024269b82493156ab365d7
+          created: 1749183200556
+          modified: 1749183291402
+          isPrivate: false
+          sortKey: 18.75
+        method: GET
+        body:
+          mimeType: application/json
         parameters:
-          - name: page
+          - id: pair_238fd67dd6954a9a97e1bb460a5a9cf4
+            name: page
             value: "1"
-          - name: limit
-            value: "10"
-      - name: Get Role
-        method: GET
-        url: "{{base_url}}/roles/:id"
-      - name: Update Role
-        method: PUT
-        url: "{{base_url}}/roles/:id"
-        body:
-          mimeType: application/json
-          text:
-            "{\n  \"name\": \"\",\n  \"description\": \"\",\n  \"permissions\": []\n\
-            }\n"
-      - name: Delete Role
-        method: DELETE
-        url: "{{base_url}}/roles/:id"
-      - name: Get Permissions
-        method: GET
-        url: "{{base_url}}/roles/permissions"
-  - name: Users
-    children:
-      - name: Create User
-        method: POST
-        url: "{{base_url}}/users"
-        body:
-          mimeType: application/json
-          text:
-            "{\n  \"name\": \"\",\n  \"familyName\": \"\",\n  \"email\": \"user@example.com\"\
-            ,\n  \"password\": \"pass\",\n  \"color\": \"\",\n  \"rolId\": \"\"\n}\n"
-        id: req_ab1200fdcc534669acbad0a206f7adec
-      - name: List Users
-        method: GET
-        url: "{{base_url}}/users"
-        id: req_15cf23a32ff84f61889b8cb90bb5f8b9
-      - name: Get Users Paginated
-        method: GET
-        url: "{{base_url}}/users"
-        parameters:
-          - name: page
-            value: "1"
-          - name: limit
-            value: "10"
-        id: req_ac676eb07fd64beabbb3dcc4a9cd5508
-      - name: Get User
-        method: GET
-        url: "{{base_url}}/users/:id"
-        id: req_aea83a3d580b491e99eded4da594825a
-      - name: Update User
-        method: PUT
-        url: "{{base_url}}/users/:id"
-        body:
-          mimeType: application/json
-          text:
-            "{\n  \"name\": \"\",\n  \"familyName\": \"\",\n  \"color\": \"\",\n \
-            \ \"rolId\": \"\"\n}\n"
-        id: req_99e5beb813e94822b6e00d274ff221cc
-      - name: Delete User
-        method: DELETE
-        url: "{{base_url}}/users/:id"
-        id: req_d299b6712b9043348eb143a49bfd51f7
-      - name: Add Avatar
-        method: POST
-        url: "{{base_url}}/users/:id/avatar"
-        body:
-          mimeType: multipart/form-data
-        id: req_6d886ba6ee4448ca8e356562bdfc6568
-      - name: Update Avatar
-        method: PUT
-        url: "{{base_url}}/users/:id/avatar"
-        body:
-          mimeType: multipart/form-data
-        id: req_92a6748685f74071bc19875eaf969879
-      - name: Delete Avatar
-        method: DELETE
-        url: "{{base_url}}/users/:id/avatar"
-        id: req_205f73aba233479ca2ce7762e66b5c88
+            disabled: false
+          - id: pair_59fe42d9489146f794c842596e82602e
+            name: limit
+            value: "20"
+            disabled: false
+        headers:
+          - id: pair_af8375283b074e70af498a4337b058db
+            name: Authorization
+            value: Bearer {{token}}
+            disabled: false
+          - id: pair_de1426cef01444928175213cf2685765
+            name: Content-Type
+            value: application/json
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
   - name: Auth
+    meta:
+      id: fld_8656eec2428243e5ae941761e4586f57
+      created: 1749178943073
+      modified: 1749184715829
+      sortKey: -1749178943073
     children:
-      - name: Login
+      - url: "{{base_url}}/auth/login"
+        name: Login
+        meta:
+          id: req_0e3d316049c34413bb55973d77f6e8aa
+          created: 1749178946246
+          modified: 1749180758320
+          isPrivate: false
+          sortKey: -1749178946246
         method: POST
-        url: "{{base_url}}/auth/login"
         body:
           mimeType: application/json
-          text:
-            "{\n  \"email\": \"user@example.com\",\n  \"password\": \"password\"\n\
-            }\n"
-        id: req_34238527eb8043c586b2a29b2025e79a
-      - name: Logout
-        method: POST
-        url: "{{base_url}}/auth/logout"
-        body:
-          mimeType: application/json
-          text: "{\n  \"sessionId\": \"\"\n}\n"
-        id: req_3aca54d26d60431cb3f4826c90b7aa23
-      - name: Recovery Password
-        method: POST
-        url: "{{base_url}}/auth/recovery"
-        body:
-          mimeType: application/json
-          text: "{\n  \"email\": \"user@example.com\"\n}\n"
-        id: req_225c3cea8984400b9c7d2e1ad5fbe6fd
-      - name: Reset Password
-        method: POST
-        url: "{{base_url}}/auth/reset"
-        body:
-          mimeType: application/json
-          text:
-            "{\n  \"email\": \"user@example.com\",\n  \"password\": \"newPassword\"\
-            ,\n  \"token\": \"\"\n}\n"
-        id: req_ddd3232e2f2d400a93023d02ef2c8632
-  - name: Storage
+          text: |-
+            {
+            	"email": "admin@example.com",
+            	"password": "admin"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.1.0
+            id: pair_0dcdd9251d9a459c9a0a6766de808b7c
+        scripts:
+          afterResponse: |-
+            
+
+            const responseBody = insomnia.response.json();
+
+
+
+            // const responseBody = JSON.parse(response.getBody());
+            console.log("r", responseBody.token)
+            if (responseBody.token) {
+              const token = responseBody.token;
+            	console.log("TOKEN", token);
+            //   // Guarda el token en el entorno activo
+              insomnia.environment.set('token', token);
+            //   console.log('Token guardado en el entorno:', token);
+            } else {
+              throw new Error('No se encontró el token en la respuesta.');
+            }
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Users
+    meta:
+      id: fld_8b3b0e2d3b7e48a5809280b92887419f
+      created: 1749183310237
+      modified: 1749183331637
+      sortKey: 50
     children:
-      - name: Upload File
+      - url: "{{base_url}}/users"
+        name: Create User
+        meta:
+          id: req_09498fa2a0b342d8b9af04320adf60b0
+          created: 1749183310237
+          modified: 1749183674205
+          isPrivate: false
+          sortKey: 0
         method: POST
-        url: "{{base_url}}/storage/:bucket"
         body:
-          mimeType: multipart/form-data
-        id: req_92f391f441f241e9bb82b286f25e9417
-      - name: Update File
-        method: PUT
-        url: "{{base_url}}/storage/:id"
-        body:
-          mimeType: multipart/form-data
-        id: req_5e2cc8c01c994f4895f43b881897898b
-      - name: Delete File
+          mimeType: application/json
+          text: |
+            {
+            	
+
+            	
+              "name": "FERMIN",
+            	"familyName": "FERMIN",
+            	
+            	"email": "juan.javc05@gmail.com",
+            	"password": "123456",
+            	
+            	"color": "#",
+            	"rolId": "44"	
+            	
+            }
+        headers:
+          - id: pair_af8375283b074e70af498a4337b058db
+            name: Authorization
+            value: Bearer {{token}}
+            disabled: false
+          - id: pair_de1426cef01444928175213cf2685765
+            name: Content-Type
+            value: application/json
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{base_url}}/users/68426cbf5d58f5d6bb736866"
+        name: Delete User
+        meta:
+          id: req_c3c32722f68b4cebb105b9c8b446f64e
+          created: 1749183310238
+          modified: 1749184033059
+          isPrivate: false
+          sortKey: 100
         method: DELETE
-        url: "{{base_url}}/storage/:id"
-        id: req_37dfbed0e3d84792bbd5c9afe5704188
+        body:
+          mimeType: application/json
+        headers:
+          - id: pair_af8375283b074e70af498a4337b058db
+            name: Authorization
+            value: Bearer {{token}}
+            disabled: false
+          - id: pair_de1426cef01444928175213cf2685765
+            name: Content-Type
+            value: application/json
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{base_url}}/users/68426cbf5d58f5d6bb736866"
+        name: Update User
+        meta:
+          id: req_ccdb7f8065c14b54ab15b522e908bc0a
+          created: 1749183310238
+          modified: 1749184643611
+          isPrivate: false
+          sortKey: 50
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |
+            {
+            	
+
+            	
+              "name": "FERMIN2",
+            	"familyName": "FERMIN2",
+            	
+            	"email": "juan.javc05@gmai2l.com",
+            	"password": "12223456",
+            	
+            	"color": "#2",
+            	"rolId": "44"	
+            	
+            }
+        headers:
+          - id: pair_af8375283b074e70af498a4337b058db
+            name: Authorization
+            value: Bearer {{token}}
+            disabled: false
+          - id: pair_de1426cef01444928175213cf2685765
+            name: Content-Type
+            value: application/json
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{base_url}}/users/68426cbf5d58f5d6bb736866"
+        name: Get User
+        meta:
+          id: req_f93f3b5455734449a34a543ff2f6564f
+          created: 1749183310239
+          modified: 1749183865035
+          isPrivate: false
+          sortKey: 12.5
+        method: GET
+        body:
+          mimeType: application/json
+        headers:
+          - id: pair_af8375283b074e70af498a4337b058db
+            name: Authorization
+            value: Bearer {{token}}
+            disabled: false
+          - id: pair_de1426cef01444928175213cf2685765
+            name: Content-Type
+            value: application/json
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{base_url}}/users/68426ec45279f7d8c7761a62/avatar"
+        name: Set Avatar User
+        meta:
+          id: req_28cacdfaec1a4a5981de79aa3f344b2c
+          created: 1749184054198
+          modified: 1749185432617
+          isPrivate: false
+          sortKey: 75
+        method: PUT
+        body:
+          mimeType: multipart/form-data
+          params:
+            - id: pair_1f0b723f4f40411da8dd0bcf09f87970
+              name: avatar
+              disabled: false
+              type: file
+              fileName: /Users/albertovirrey/Downloads/images.jpeg
+        parameters:
+          - id: pair_2519fd20d52c4148859ca9347520db30
+            disabled: false
+        headers:
+          - name: Content-Type
+            value: multipart/form-data
+          - id: pair_af8375283b074e70af498a4337b058db
+            name: Authorization
+            value: Bearer {{token}}
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{base_url}}/users/68426ec45279f7d8c7761a62/avatar"
+        name: Get Avatar User
+        meta:
+          id: req_773c6957ec914843a2ab1f575b9a0825
+          created: 1749185779782
+          modified: 1749185799893
+          isPrivate: false
+          sortKey: 62.5
+        method: GET
+        body:
+          mimeType: multipart/form-data
+          params:
+            - id: pair_1f0b723f4f40411da8dd0bcf09f87970
+              name: avatar
+              disabled: false
+              type: file
+              fileName: /Users/albertovirrey/Downloads/images.jpeg
+        parameters:
+          - id: pair_2519fd20d52c4148859ca9347520db30
+            disabled: false
+        headers:
+          - name: Content-Type
+            value: multipart/form-data
+          - id: pair_af8375283b074e70af498a4337b058db
+            name: Authorization
+            value: Bearer {{token}}
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{base_url}}/users/68426ec45279f7d8c7761a62/avatar"
+        name: Get Avatar User
+        meta:
+          id: req_5c8a41efc2d740b3a7843045b45a9013
+          created: 1749185803370
+          modified: 1749185809231
+          isPrivate: false
+          sortKey: 87.5
+        method: DELETE
+        body:
+          mimeType: multipart/form-data
+          params:
+            - id: pair_1f0b723f4f40411da8dd0bcf09f87970
+              name: avatar
+              disabled: false
+              type: file
+              fileName: /Users/albertovirrey/Downloads/images.jpeg
+        parameters:
+          - id: pair_2519fd20d52c4148859ca9347520db30
+            disabled: false
+        headers:
+          - name: Content-Type
+            value: multipart/form-data
+          - id: pair_af8375283b074e70af498a4337b058db
+            name: Authorization
+            value: Bearer {{token}}
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
 cookieJar:
   name: Default Jar
   meta:
-    id: jar_e6c697b7315949b78b861a7b75267a36
+    id: jar_47610c56a0cc4e1f98deea4870862599
     created: 1748273211918
-    modified: 1748273211918
+    modified: 1749184715828
 environments:
   name: Base Environment
   meta:
-    id: env_88d892ea260b4441a90591d5448f2a09
+    id: env_27a529d4fa254136bd0278e37147f1c5
     created: 1747981986236
-    modified: 1748478095676
+    modified: 1749184715828
     isPrivate: false
   data:
-    base_url: http://localhost:3000
+    base_url: http://localhost:4000
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODQyNWM5Y2UxYzA1NzkwYmMxNTU2NWQiLCJzZXNzaW9uSWQiOiI2ODQyNzBjYmQ0NTM1ZTMxMzAxOTEwODAiLCJpYXQiOjE3NDkxODQ3MTUsImV4cCI6MTc0OTE4ODMxNX0.HkyzmemC1HtNdCygam_9bU4UfpW0ys2yIoc6yiLxTJc
