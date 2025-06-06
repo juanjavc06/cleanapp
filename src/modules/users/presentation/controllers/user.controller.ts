@@ -37,7 +37,6 @@ export class UserController {
     }
 
     @Delete(':id')
-
     remove(@Param('id', ParseObjectIdPipe) id: string) {
         return this.userService.deleteUser(id);
     }
