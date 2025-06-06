@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException, Inject } from "@nestjs/common";
+import { Injectable, NotFoundException, Inject, ConflictException } from "@nestjs/common";
 import { User } from "../../domain/entities/user.entity";
 import { UserProps } from "../../domain/interfaces/user-props.interface";
 import { UserRepository } from "../../domain/repositories/user.repository";
@@ -8,6 +8,7 @@ import { FileService } from "src/modules/storage/application/services/file.servi
 
 @Injectable()
 export class UserService {
+
     constructor(
         private readonly userRepository: UserRepository,
         private readonly fileService: FileService,
@@ -35,6 +36,7 @@ export class UserService {
         return user;
     }
 
+
     async updateUser(id: string, data: Partial<UserProps>): Promise<User | null> {
         const existingUser = await this.userRepository.findById(id);
         if (!existingUser) {
@@ -47,6 +49,7 @@ export class UserService {
         return updated;
     }
 
+
     async deleteUser(id: string): Promise<User | null> {
         const deleted = await this.userRepository.delete(id);
         if (!deleted) {
@@ -55,8 +58,12 @@ export class UserService {
         return deleted;
     }
 
+
     async setAvatar(id: string, file: Express.Multer.File): Promise<User | null> {
         const user = await this.findUserById(id);
+
+        if (user == null) throw new ConflictException("No existe el usuaior");
+
         if (user.avatar?._id) {
             const updatedFile = await this.fileService.updateFile({
                 id: String((user.avatar as any)._id),
