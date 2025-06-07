@@ -32,6 +32,8 @@ export class File {
     static buildUrl(bucket: string, key: string): string {
         const base =
             process.env.BASE_STORAGE_URL || process.env.MINIO_PUBLIC_URL || '';
-        return `${base.replace(/\/$/, '')}/${bucket}/${key}`;
+        const bucketName = process.env.STORAGE_BUCKET || 'files';
+        const path = bucket ? `${bucketName}/${bucket}` : bucketName;
+        return `${base.replace(/\/$/, '')}/${path}/${key}`;
     }
 }
