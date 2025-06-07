@@ -34,4 +34,26 @@ describe('MinioStorageAdapter', () => {
         expect(putObject).toHaveBeenCalled();
         expect(result.bucket).toBe('b');
     });
+
+    it('should handle bucket path', async () => {
+        const adapter = new MinioStorageAdapter();
+        await adapter.uploadFile({
+            originalname: 't.txt',
+            buffer: Buffer.from(''),
+            size: 0,
+        } as any, 'bucket/prefix', 'key');
+        expect(putObject).toHaveBeenCalledWith('bucket', 'prefix/key', expect.any(Buffer));
+    });
+
+    it('should delete file with bucket path', async () => {
+        const adapter = new MinioStorageAdapter();
+        await adapter.deleteFile('bucket/prefix', 'key');
+        expect(removeObject).toHaveBeenCalledWith('bucket', 'prefix/key');
+    });
+
+    it('should get file with bucket path', async () => {
+        const adapter = new MinioStorageAdapter();
+        await adapter.getFile('bucket/prefix', 'key');
+        expect(getObject).toHaveBeenCalledWith('bucket', 'prefix/key');
+    });
 });
