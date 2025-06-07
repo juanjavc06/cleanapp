@@ -17,16 +17,24 @@ export class MinioStorageAdapter implements FileStorageInterface {
         });
     }
 
+    private parseBucket(bucket: string) {
+        const [bucketName, ...prefixParts] = bucket.split('/');
+        return { bucketName, prefix: prefixParts.join('/') };
+    }
+
     private async ensureBucket(bucket: string) {
-        const exists = await this.client.bucketExists(bucket);
-        if (!exists) await this.client.makeBucket(bucket, '');
+        const { bucketName } = this.parseBucket(bucket);
+        const exists = await this.client.bucketExists(bucketName);
+        if (!exists) await this.client.makeBucket(bucketName, '');
     }
 
     async uploadFile(file: Express.Multer.File, bucket: string, key?: string): Promise<FileMetaVO> {
         const storedKey = key ?? randomUUID();
+        const { bucketName, prefix } = this.parseBucket(bucket);
+        const finalKey = prefix ? `${prefix}/${storedKey}` : storedKey;
         try {
             await this.ensureBucket(bucket);
-            await this.client.putObject(bucket, storedKey, file.buffer);
+            await this.client.putObject(bucketName, finalKey, file.buffer);
             return {
                 bucket,
                 key: storedKey,
@@ -42,8 +50,10 @@ export class MinioStorageAdapter implements FileStorageInterface {
     }
 
     async deleteFile(bucket: string, key: string): Promise<void> {
+        const { bucketName, prefix } = this.parseBucket(bucket);
+        const finalKey = prefix ? `${prefix}/${key}` : key;
         try {
-            await this.client.removeObject(bucket, key);
+            await this.client.removeObject(bucketName, finalKey);
         } catch (error) {
             console.error('Minio delete error', error);
             throw error;
@@ -51,8 +61,10 @@ export class MinioStorageAdapter implements FileStorageInterface {
     }
 
     async getFile(bucket: string, key: string): Promise<Buffer> {
+        const { bucketName, prefix } = this.parseBucket(bucket);
+        const finalKey = prefix ? `${prefix}/${key}` : key;
         try {
-            const stream = await this.client.getObject(bucket, key);
+            const stream = await this.client.getObject(bucketName, finalKey);
             const chunks: Buffer[] = [];
             return await new Promise<Buffer>((resolve, reject) => {
                 stream.on('data', (chunk) => chunks.push(chunk));
