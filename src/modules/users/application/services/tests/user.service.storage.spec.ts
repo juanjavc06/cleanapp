@@ -39,6 +39,7 @@ describe('UserService storage avatar', () => {
     beforeAll(async () => {
         mongod = await MongoMemoryServer.create();
         const uri = mongod.getUri();
+        process.env.STORAGE_BUCKET = 'app';
 
         const module: TestingModule = await Test.createTestingModule({
             imports: [

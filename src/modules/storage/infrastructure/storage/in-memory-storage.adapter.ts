@@ -5,10 +5,12 @@ import { File } from '../../domain/entities/file.entity';
 
 export class InMemoryStorageAdapter implements FileStorageInterface {
     private store = new Map<string, Buffer>();
+    private readonly bucketName = process.env.STORAGE_BUCKET || 'files';
 
     async uploadFile(file: Express.Multer.File, bucket: string, key?: string): Promise<FileMetaVO> {
         const storedKey = key ?? randomUUID();
-        this.store.set(`${bucket}:${storedKey}`, file.buffer);
+        const finalKey = bucket ? `${bucket}/${storedKey}` : storedKey;
+        this.store.set(`${this.bucketName}:${finalKey}`, file.buffer);
         return {
             bucket,
             key: storedKey,
@@ -20,11 +22,13 @@ export class InMemoryStorageAdapter implements FileStorageInterface {
     }
 
     async deleteFile(bucket: string, key: string): Promise<void> {
-        this.store.delete(`${bucket}:${key}`);
+        const finalKey = bucket ? `${bucket}/${key}` : key;
+        this.store.delete(`${this.bucketName}:${finalKey}`);
         return;
     }
 
     async getFile(bucket: string, key: string): Promise<Buffer> {
-        return this.store.get(`${bucket}:${key}`) ?? Buffer.from('');
+        const finalKey = bucket ? `${bucket}/${key}` : key;
+        return this.store.get(`${this.bucketName}:${finalKey}`) ?? Buffer.from('');
     }
 }

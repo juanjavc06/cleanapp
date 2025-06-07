@@ -6,6 +6,7 @@ import { File } from '../../domain/entities/file.entity';
 
 export class MinioStorageAdapter implements FileStorageInterface {
     private client: Client;
+    private readonly bucketName: string;
 
     constructor() {
         this.client = new Client({
@@ -15,26 +16,20 @@ export class MinioStorageAdapter implements FileStorageInterface {
             accessKey: process.env.MINIO_ACCESS_KEY || 'minio',
             secretKey: process.env.MINIO_SECRET_KEY || 'minio123',
         });
+        this.bucketName = process.env.STORAGE_BUCKET || 'files';
     }
 
-    private parseBucket(bucket: string) {
-        const [bucketName, ...prefixParts] = bucket.split('/');
-        return { bucketName, prefix: prefixParts.join('/') };
-    }
-
-    private async ensureBucket(bucket: string) {
-        const { bucketName } = this.parseBucket(bucket);
-        const exists = await this.client.bucketExists(bucketName);
-        if (!exists) await this.client.makeBucket(bucketName, '');
+    private async ensureBucket() {
+        const exists = await this.client.bucketExists(this.bucketName);
+        if (!exists) await this.client.makeBucket(this.bucketName, '');
     }
 
     async uploadFile(file: Express.Multer.File, bucket: string, key?: string): Promise<FileMetaVO> {
         const storedKey = key ?? randomUUID();
-        const { bucketName, prefix } = this.parseBucket(bucket);
-        const finalKey = prefix ? `${prefix}/${storedKey}` : storedKey;
+        const finalKey = bucket ? `${bucket}/${storedKey}` : storedKey;
         try {
-            await this.ensureBucket(bucket);
-            await this.client.putObject(bucketName, finalKey, file.buffer);
+            await this.ensureBucket();
+            await this.client.putObject(this.bucketName, finalKey, file.buffer);
             return {
                 bucket,
                 key: storedKey,
@@ -50,10 +45,9 @@ export class MinioStorageAdapter implements FileStorageInterface {
     }
 
     async deleteFile(bucket: string, key: string): Promise<void> {
-        const { bucketName, prefix } = this.parseBucket(bucket);
-        const finalKey = prefix ? `${prefix}/${key}` : key;
+        const finalKey = bucket ? `${bucket}/${key}` : key;
         try {
-            await this.client.removeObject(bucketName, finalKey);
+            await this.client.removeObject(this.bucketName, finalKey);
         } catch (error) {
             console.error('Minio delete error', error);
             throw error;
@@ -61,10 +55,9 @@ export class MinioStorageAdapter implements FileStorageInterface {
     }
 
     async getFile(bucket: string, key: string): Promise<Buffer> {
-        const { bucketName, prefix } = this.parseBucket(bucket);
-        const finalKey = prefix ? `${prefix}/${key}` : key;
+        const finalKey = bucket ? `${bucket}/${key}` : key;
         try {
-            const stream = await this.client.getObject(bucketName, finalKey);
+            const stream = await this.client.getObject(this.bucketName, finalKey);
             const chunks: Buffer[] = [];
             return await new Promise<Buffer>((resolve, reject) => {
                 stream.on('data', (chunk) => chunks.push(chunk));
