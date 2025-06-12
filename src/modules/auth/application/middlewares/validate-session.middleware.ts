@@ -14,7 +14,7 @@ export class ValidateSessionMiddleware implements NestMiddleware {
   async use(req: Request, _res: Response, next: NextFunction) {
     let token = req.header('Authorization') as string | undefined;
 
-    console.log("TOKEN", token)
+    // console.log("TOKEN", token)
     if (!token) {
       token = (req.query.Authorization as string) || (req.query.authorization as string);
     }

@@ -56,5 +56,38 @@ export const modulosPermisos = <Permission[]>[
             }),
         ]
     }),
+
+    Permission.create({
+        name: "users",
+        title: "Usuarios",
+        description: "Permisos de Usuarios",
+        required: ["users", "access"],
+        permissions: [
+            Permission.create({
+                ...access,
+                description: "Permite acceder al módulo de usuarios",
+                required: ["users", "read"],
+            }),
+            Permission.create({
+                ...read,
+                description: "Permite visualizar los usuarios",
+            }),
+            Permission.create({
+                ...create,
+                description: "Permite crear usuarios",
+                required: ["users", "access"],//Requiere acceso al módulo para crear
+            }),
+            Permission.create({
+                ...edit,
+                description: "Permite editar usuarios",
+                required: ["users", "access"],//Requiere acceso al módulo para editar
+            }),
+            Permission.create({
+                ...delete_,
+                description: "Permite eliminar usuarios",
+                required: ["users", "access"], //Requiere acceso al módulo para eliminar
+            }),
+        ]
+    }),
 ]
 

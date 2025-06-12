@@ -14,7 +14,7 @@ type Permissions = boolean | Map<string, Permissions>;
 
 export class CreateRoleDto {
   @IsString()
-  @MinLength(5, {message: "Debe de ingresar un nombre"})
+  @MinLength(5, {message: "El nombre debe ser mayor a 5 caracteres"})
   name: string;
 
   @IsOptional()
@@ -29,6 +29,6 @@ export class CreateRoleDto {
   @IsNumber()
   type?: number;
 
-  // @IsObject()
+  @IsArray()
   permissions: string[];
 }

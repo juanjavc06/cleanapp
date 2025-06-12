@@ -21,6 +21,14 @@ async function bootstrap() {
     }),
   );
 
+  app.enableCors({
+    // credentials
+    origin: true,
+    credentials: true,
+    methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
+    optionsSuccessStatus: 200
+  });
+
   // Test storage adapter on startup
   const storage = app.get<FileStorageInterface>('FileStorageInterface');
   try {
