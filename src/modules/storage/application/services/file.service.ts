@@ -20,7 +20,7 @@ export class FileService {
             originalName: meta.originalName,
             extension: meta.extension,
             size: meta.size,
-            url: meta.url,
+            url: dto.urlPath ?? meta.url,
         });
         return this.repository.create(file);
     }

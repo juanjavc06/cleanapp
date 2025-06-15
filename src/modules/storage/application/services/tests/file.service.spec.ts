@@ -47,7 +47,7 @@ describe('FileService', () => {
         });
         mockRepo.create.mockResolvedValue({ key: 'k' });
 
-        const result = await service.uploadFile({ file: {} as any, bucket: 'b' });
+        const result = await service.uploadFile({ file: {} as any, bucket: 'b', urlPath: 'p' });
         expect(result).toEqual({ key: 'k' });
     });
 
