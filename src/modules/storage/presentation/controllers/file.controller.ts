@@ -11,7 +11,7 @@ export class FileController {
     @Post(':bucket')
     @UseInterceptors(FileInterceptor('file'))
     upload(@Param('bucket') bucket: string, @UploadedFile() file: Express.Multer.File) {
-        const dto: CreateFileDto = { bucket, file };
+        const dto: CreateFileDto = { bucket, file, path: "" };
         return this.fileService.uploadFile(dto);
     }
 

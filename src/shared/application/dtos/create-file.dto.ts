@@ -9,6 +9,6 @@ export class CreateFileDto {
     bucket: string;
 
     @IsString()
-    @IsOptional()
-    urlPath?: string;
+    @IsNotEmpty()
+    path: string;
 }

@@ -1,4 +1,4 @@
-import { Controller, Post, HttpCode, HttpStatus, Body, Get, Param, Put, Delete, Query, UploadedFile, UseInterceptors, Res } from "@nestjs/common";
+import { Controller, Post, HttpCode, HttpStatus, Body, Get, Param, Put, Delete, Query, UploadedFile, UseInterceptors, Res, ConflictException } from "@nestjs/common";
 import { ParseObjectIdPipe } from "@nestjs/mongoose";
 import { FileInterceptor } from "@nestjs/platform-express";
 import { Response } from 'express';
@@ -14,20 +14,20 @@ import { UpdateUserDto } from "../../application/dto/update-user.dto";
 
 @Controller('users')
 export class UserController {
-    
-    constructor(private readonly userService: UserService) {}
-    
+
+    constructor(private readonly userService: UserService) { }
+
     @Post('')
     @HttpCode(HttpStatus.CREATED)
     createUser(@Body() userProps: CreateUserDto) {
         return this.userService.createUser(userProps);
     }
-    
+
     @Get('')
     getUsers(@Query() query: PaginationQueryDto): Promise<PaginatedResult<User>> {
         return this.userService.getUsers(query);
     }
-    
+
     @Get(':id')
     findOne(@Param('id', ParseObjectIdPipe) id: string) {
         return this.userService.findUserById(id);
@@ -58,9 +58,10 @@ export class UserController {
     @Put(':id/avatar')
     @UseInterceptors(FileInterceptor('avatar'))
     setAvatar(@Param('id', ParseObjectIdPipe) id: string, @UploadedFile() file: Express.Multer.File) {
+        if (!file) throw new ConflictException('Es necesario indicar el avatar');
         return this.userService.setAvatar(id, file);
     }
-    
+
     @Delete(':id/avatar')
     removeAvatar(@Param('id', ParseObjectIdPipe) id: string) {
         return this.userService.deleteAvatar(id);

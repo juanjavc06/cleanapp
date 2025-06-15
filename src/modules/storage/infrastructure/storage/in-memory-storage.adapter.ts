@@ -10,6 +10,9 @@ export class InMemoryStorageAdapter implements FileStorageInterface {
     async uploadFile(file: Express.Multer.File, bucket: string, key?: string): Promise<FileMetaVO> {
         const storedKey = key ?? randomUUID();
         const finalKey = bucket ? `${bucket}/${storedKey}` : storedKey;
+
+
+        console.log("file", file);
         this.store.set(`${this.bucketName}:${finalKey}`, file.buffer);
         return {
             bucket,

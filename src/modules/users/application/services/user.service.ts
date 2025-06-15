@@ -76,8 +76,9 @@ export class UserService {
 
         const stored = await this.fileService.uploadFile({
             file,
+            path: "",
             bucket: this.avatarLocation,
-            urlPath: `users/${id}/avatar`,
+            // urlPath: `users/${id}/avatar`,
         });
         const { createdAt, updatedAt, ...copy } = stored as any;
         return this.userRepository.update(id, { avatar: copy });

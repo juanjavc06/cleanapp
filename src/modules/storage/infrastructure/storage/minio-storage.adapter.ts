@@ -24,7 +24,11 @@ export class MinioStorageAdapter implements FileStorageInterface {
         if (!exists) await this.client.makeBucket(this.bucketName, '');
     }
 
-    async uploadFile(file: Express.Multer.File, bucket: string, key?: string): Promise<FileMetaVO> {
+    async uploadFile(
+        file: Express.Multer.File,
+        bucket: string,
+        key?: string
+    ): Promise<FileMetaVO> {
         const storedKey = key ?? randomUUID();
         const finalKey = bucket ? `${bucket}/${storedKey}` : storedKey;
         try {

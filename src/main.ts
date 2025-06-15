@@ -45,6 +45,7 @@ async function bootstrap() {
         path: '',
         stream: undefined as any,
       } as Express.Multer.File,
+      "",
       'test'
     );
   } catch (err) {
