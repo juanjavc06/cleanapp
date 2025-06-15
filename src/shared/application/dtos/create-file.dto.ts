@@ -7,4 +7,8 @@ export class CreateFileDto {
     @IsString()
     @IsNotEmpty()
     bucket: string;
+
+    @IsString()
+    @IsOptional()
+    urlPath?: string;
 }
