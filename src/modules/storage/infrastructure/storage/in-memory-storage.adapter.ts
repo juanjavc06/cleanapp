@@ -7,7 +7,12 @@ export class InMemoryStorageAdapter implements FileStorageInterface {
     private store = new Map<string, Buffer>();
     private readonly bucketName = process.env.STORAGE_BUCKET || 'files';
 
-    async uploadFile(file: Express.Multer.File, bucket: string, key?: string): Promise<FileMetaVO> {
+    async uploadFile(
+        file: Express.Multer.File,
+        bucket: string,
+        url: string,
+        key?: string,
+    ): Promise<FileMetaVO> {
         const storedKey = key ?? randomUUID();
         const finalKey = bucket ? `${bucket}/${storedKey}` : storedKey;
 
@@ -20,7 +25,7 @@ export class InMemoryStorageAdapter implements FileStorageInterface {
             originalName: file.originalname,
             extension: file.originalname.split('.').pop() || '',
             size: file.size,
-            url: `/file/`///File.buildUrl(bucket, storedKey),
+            url,
         };
     }
 

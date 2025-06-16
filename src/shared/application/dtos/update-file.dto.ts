@@ -15,8 +15,8 @@ export class UpdateFileDto {
     @IsNotEmpty()
     bucket: string;
 
-    // - `bucket` – Bucket en el que se almacenará el nuevo archivo.
+    // - `url` – URL interno o externo para acceder al archivo.
     @IsString()
     @IsNotEmpty()
-    pathUrl: string;
+    url: string;
 }

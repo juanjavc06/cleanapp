@@ -17,7 +17,7 @@ export class FileService {
     async uploadFile(dto: CreateFileDto): Promise<File> {
 
         console.log("dto", dto)
-        const meta = await this.storage.uploadFile(dto.file, dto.path, dto.bucket);
+        const meta = await this.storage.uploadFile(dto.file, dto.bucket, dto.url);
         const file = File.create({
             bucket: meta.bucket,
             key: meta.key,
@@ -35,7 +35,7 @@ export class FileService {
         
         if (!existing) throw new NotFoundException(`File ${dto.id} not found`);
 
-        const meta = await this.storage.uploadFile(dto.file, dto.bucket, existing.key);
+        const meta = await this.storage.uploadFile(dto.file, dto.bucket, dto.url, existing.key);
         
         existing.url = meta.url;
         existing.extension = meta.extension;

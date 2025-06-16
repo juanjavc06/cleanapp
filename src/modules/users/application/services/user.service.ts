@@ -70,7 +70,7 @@ export class UserService {
                 bucket: this.avatarLocation,
                 file,
 
-                pathUrl: `/users/${user._id}/avatar`
+                url: `/users/${user._id}/avatar`
             });
             const { createdAt, updatedAt, ...copy } = updatedFile as any;
             return this.userRepository.update(id, { avatar: copy });
@@ -80,7 +80,7 @@ export class UserService {
             file,
             bucket: this.avatarLocation,
             path: "",
-            pathUrl: `/users/${user._id}/avatar`
+            url: `/users/${user._id}/avatar`
         });
 
         const { createdAt, updatedAt, ...copy } = stored as any;

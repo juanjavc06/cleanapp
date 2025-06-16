@@ -27,7 +27,7 @@ export class MinioStorageAdapter implements FileStorageInterface {
     async uploadFile(
         file: Express.Multer.File,
         bucket: string,
-        pathUrl: string,
+        url: string,
         key?: string,
     ): Promise<FileMetaVO> {
         const storedKey = key ?? randomUUID();
@@ -41,7 +41,7 @@ export class MinioStorageAdapter implements FileStorageInterface {
                 originalName: file.originalname,
                 extension: file.originalname.split('.').pop() || '',
                 size: file.size,
-                url: pathUrl,
+                url,
             };
         } catch (error) {
             console.error('Minio upload error', error);
