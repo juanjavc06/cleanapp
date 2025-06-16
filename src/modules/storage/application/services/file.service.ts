@@ -7,12 +7,16 @@ import { UpdateFileDto } from 'src/shared/application/dtos/update-file.dto';
 
 @Injectable()
 export class FileService {
+    
     constructor(
         private readonly repository: FileRepository,
         @Inject('FileStorageInterface') private readonly storage: FileStorageInterface,
     ) {}
 
+
     async uploadFile(dto: CreateFileDto): Promise<File> {
+
+        console.log("dto", dto)
         const meta = await this.storage.uploadFile(dto.file, dto.path, dto.bucket);
         const file = File.create({
             bucket: meta.bucket,
@@ -24,6 +28,7 @@ export class FileService {
         });
         return this.repository.create(file);
     }
+
 
     async updateFile(dto: UpdateFileDto): Promise<File | null> {
         const existing = await this.repository.findById(dto.id);

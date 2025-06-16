@@ -69,6 +69,8 @@ export class UserService {
                 id: String((user.avatar as any)._id),
                 bucket: this.avatarLocation,
                 file,
+
+                pathUrl: `/users/${user._id}/avatar`
             });
             const { createdAt, updatedAt, ...copy } = updatedFile as any;
             return this.userRepository.update(id, { avatar: copy });
@@ -76,10 +78,11 @@ export class UserService {
 
         const stored = await this.fileService.uploadFile({
             file,
-            path: "",
             bucket: this.avatarLocation,
-            // urlPath: `users/${id}/avatar`,
+            path: "",
+            pathUrl: `/users/${user._id}/avatar`
         });
+
         const { createdAt, updatedAt, ...copy } = stored as any;
         return this.userRepository.update(id, { avatar: copy });
     }

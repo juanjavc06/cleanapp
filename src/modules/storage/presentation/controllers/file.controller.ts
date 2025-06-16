@@ -8,22 +8,22 @@ import { UpdateFileDto } from 'src/shared/application/dtos/update-file.dto';
 export class FileController {
     constructor(private readonly fileService: FileService) {}
 
-    @Post(':bucket')
-    @UseInterceptors(FileInterceptor('file'))
-    upload(@Param('bucket') bucket: string, @UploadedFile() file: Express.Multer.File) {
-        const dto: CreateFileDto = { bucket, file, path: "" };
-        return this.fileService.uploadFile(dto);
-    }
+    // @Post(':bucket')
+    // @UseInterceptors(FileInterceptor('file'))
+    // upload(@Param('bucket') bucket: string, @UploadedFile() file: Express.Multer.File) {
+    //     const dto: CreateFileDto = { bucket, file, path: "" };
+    //     return this.fileService.uploadFile(dto);
+    // }
 
-    @Put(':id')
-    @UseInterceptors(FileInterceptor('file'))
-    update(@Param('id') id: string, @Body('bucket') bucket: string, @UploadedFile() file: Express.Multer.File) {
-        const dto: UpdateFileDto = { id, bucket, file };
-        return this.fileService.updateFile(dto);
-    }
+    // @Put(':id')
+    // @UseInterceptors(FileInterceptor('file'))
+    // update(@Param('id') id: string, @Body('bucket') bucket: string, @UploadedFile() file: Express.Multer.File) {
+    //     const dto: UpdateFileDto = { id, bucket, file };
+    //     return this.fileService.updateFile(dto);
+    // }
 
-    @Delete(':id')
-    remove(@Param('id') id: string) {
-        return this.fileService.deleteFile(id);
-    }
+    // @Delete(':id')
+    // remove(@Param('id') id: string) {
+    //     return this.fileService.deleteFile(id);
+    // }
 }

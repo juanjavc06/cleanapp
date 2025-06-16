@@ -11,4 +11,8 @@ export class CreateFileDto {
     @IsString()
     @IsNotEmpty()
     path: string;
+
+    @IsString()
+    @IsNotEmpty()
+    pathUrl: string;
 }
