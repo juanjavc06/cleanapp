@@ -47,13 +47,13 @@ describe('FileService', () => {
         });
         mockRepo.create.mockResolvedValue({ key: 'k' });
 
-        const result = await service.uploadFile({ file: {} as any, bucket: 'b', urlPath: 'p' });
+        const result = await service.uploadFile({ file: {} as any, bucket: 'b', url: 'p', path: '' });
         expect(result).toEqual({ key: 'k' });
     });
 
     it('should throw if file not found when updating', async () => {
         mockRepo.findById.mockResolvedValue(null);
-        await expect(service.updateFile({ id: '1', bucket: 'b', file: {} as any })).rejects.toThrow(NotFoundException);
+        await expect(service.updateFile({ id: '1', bucket: 'b', file: {} as any, url: 'path' })).rejects.toThrow(NotFoundException);
     });
 
     it('should delete a file', async () => {

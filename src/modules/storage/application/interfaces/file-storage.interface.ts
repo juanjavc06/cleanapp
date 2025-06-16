@@ -4,7 +4,7 @@ export interface FileStorageInterface {
     uploadFile(
         file: Express.Multer.File,
         bucket: string,
-        pathUrl: string,
+        url: string,
         key?: string,
     ): Promise<FileMetaVO>;
     deleteFile(bucket: string, key: string): Promise<void>;

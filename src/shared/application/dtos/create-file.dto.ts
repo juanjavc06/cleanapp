@@ -1,4 +1,4 @@
-import { IsString, IsNotEmpty, IsOptional } from 'class-validator';
+import { IsString, IsNotEmpty } from 'class-validator';
 
 export class CreateFileDto {
     // The uploaded file will be processed by the controller using Multer
@@ -14,5 +14,5 @@ export class CreateFileDto {
 
     @IsString()
     @IsNotEmpty()
-    pathUrl: string;
+    url: string;
 }
