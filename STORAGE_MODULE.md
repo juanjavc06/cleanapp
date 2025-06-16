@@ -70,3 +70,48 @@ export const StorageLocations = {
 ```
 
 Estas rutas pueden utilizarse al momento de subir archivos para mantener un orden consistente.
+
+## Repositorio `FileRepository`
+
+El repositorio principal del módulo se encuentra en
+`src/modules/storage/infrastructure/database/repositories/file.repository.ts` y
+es la implementación de `FileRepositoryInterface`. Está basado en Mongoose y se
+encarga de las operaciones de persistencia sobre la entidad `File`.
+
+Sus métodos más importantes son:
+
+- `create(file: File)` – Guarda un nuevo archivo en la base de datos.
+- `findById(id: string)` – Recupera un archivo por su identificador.
+- `update(id: string, data: Partial<File>)` – Actualiza la información de un
+  archivo existente.
+- `delete(id: string)` – Elimina un registro de la base de datos.
+
+```ts
+@Injectable()
+export class FileRepository implements FileRepositoryInterface {
+    constructor(@InjectModel('File') private fileModel: Model<FileDocument>) {}
+
+    async create(file: File): Promise<File> {
+        const created = new this.fileModel(file);
+        return created.save();
+    }
+
+    // ...otros métodos
+}
+```
+
+## Controlador `FileController`
+
+El controlador expone las rutas HTTP para interactuar con el servicio de
+almacenamiento. Se ubica en
+`src/modules/storage/presentation/controllers/file.controller.ts` y utiliza
+`FileService` para ejecutar la lógica de negocio.
+
+Los endpoints principales son:
+
+- `POST /storage/:bucket` – Sube un archivo al bucket indicado.
+- `PUT /storage/:id` – Reemplaza el archivo existente por uno nuevo.
+- `DELETE /storage/:id` – Elimina un archivo guardado.
+
+Cada ruta utiliza `FileInterceptor` para procesar el archivo recibido y luego
+llama a los métodos del servicio correspondiente.
