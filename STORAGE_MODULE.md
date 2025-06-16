@@ -115,3 +115,24 @@ Los endpoints principales son:
 
 Cada ruta utiliza `FileInterceptor` para procesar el archivo recibido y luego
 llama a los métodos del servicio correspondiente.
+
+## Servicio `FileService`
+
+El servicio principal se encuentra en `src/modules/storage/application/services/file.service.ts`.
+Se encarga de coordinar el repositorio y el `FileStorageInterface` para realizar las acciones de subida, actualización y eliminación de archivos.
+
+### Métodos
+- `uploadFile(dto: CreateFileDto)` – Sube el archivo usando el almacenamiento configurado y guarda la metadata.
+- `updateFile(dto: UpdateFileDto)` – Reemplaza un archivo existente. Necesita el identificador y el nuevo `file`.
+- `deleteFile(id: string)` – Elimina el archivo de la base de datos y del almacenamiento.
+- `getFile(id: string)` – Obtiene la informaci\xC3\xB3n del archivo almacenada en la base de datos.
+- `downloadFile(id: string)` – Devuelve un `Buffer` con el contenido del archivo.
+
+El servicio depende de la abstracción `FileStorageInterface`, la cual ofrece tres operaciones básicas:
+- `uploadFile(file, bucket, path?, key?)` – Guarda el archivo y retorna su metadata.
+- `deleteFile(bucket, key)` – Borra el archivo de su ubicaci\xC3\xB3n final.
+- `getFile(bucket, key)` – Recupera el archivo como `Buffer`.
+
+La implementación real se elige en `StorageModule` mediante la variable de entorno `STORAGE_DRIVER` (por ejemplo `memory` o `minio`).
+
+De esta manera, los controladores o servicios de otros módulos solo interactún con `FileService`, sin importar dónde se almacenen físicamente los archivos.
