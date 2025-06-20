@@ -9,10 +9,10 @@ import { register as registerUser } from "../services/auth.service";
 import type { RegisterDto } from "../dtos/register.dto";
 
 const schema = z.object({
-  name: z.string().min(1),
+  name: z.string().min(1, { message: "Nombre requerido" }),
   familyName: z.string().optional(),
-  email: z.string().email(),
-  password: z.string().min(6),
+  email: z.string().email({ message: "Correo inválido" }),
+  password: z.string().min(6, { message: "Mínimo 6 caracteres" }),
 });
 
 type FormData = z.infer<typeof schema>;
@@ -33,29 +33,67 @@ export function RegisterForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-      <Input {...registerInput("name")}
-        placeholder="Nombre" />
-      {errors.name && (
-        <span className="text-xs text-red-500">{errors.name.message}</span>
-      )}
-      <Input {...registerInput("familyName")}
-        placeholder="Apellido" />
-      {errors.familyName && (
-        <span className="text-xs text-red-500">{errors.familyName.message}</span>
-      )}
-      <Input {...registerInput("email")}
-        type="email" placeholder="correo@ejemplo.com" />
-      {errors.email && (
-        <span className="text-xs text-red-500">{errors.email.message}</span>
-      )}
-      <Input {...registerInput("password")}
-        type="password" placeholder="Contraseña" />
-      {errors.password && (
-        <span className="text-xs text-red-500">{errors.password.message}</span>
-      )}
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 max-w-sm mx-auto">
+      <div className="flex justify-center">
+        <img
+          src="/logo.svg"
+          alt="Logo de la aplicación"
+          className="h-16 w-auto mb-6"
+        />
+      </div>
+
+      <div className="grid gap-2">
+        <label htmlFor="name" className="text-sm font-medium">Nombre</label>
+        <Input
+          id="name"
+          {...registerInput("name")}
+          placeholder="Nombre"
+        />
+        {errors.name && (
+          <span className="text-xs text-red-500">{errors.name.message}</span>
+        )}
+      </div>
+
+      <div className="grid gap-2">
+        <label htmlFor="familyName" className="text-sm font-medium">Apellido</label>
+        <Input
+          id="familyName"
+          {...registerInput("familyName")}
+          placeholder="Apellido"
+        />
+        {errors.familyName && (
+          <span className="text-xs text-red-500">{errors.familyName.message}</span>
+        )}
+      </div>
+
+      <div className="grid gap-2">
+        <label htmlFor="email" className="text-sm font-medium">Correo electrónico</label>
+        <Input
+          id="email"
+          {...registerInput("email")}
+          type="email"
+          placeholder="correo@ejemplo.com"
+        />
+        {errors.email && (
+          <span className="text-xs text-red-500">{errors.email.message}</span>
+        )}
+      </div>
+
+      <div className="grid gap-2">
+        <label htmlFor="password" className="text-sm font-medium">Contraseña</label>
+        <Input
+          id="password"
+          {...registerInput("password")}
+          type="password"
+          placeholder="••••••••"
+        />
+        {errors.password && (
+          <span className="text-xs text-red-500">{errors.password.message}</span>
+        )}
+      </div>
+
       <Button type="submit" disabled={isSubmitting} className="w-full">
-        Registrarse
+        {isSubmitting ? "Registrando..." : "Registrarse"}
       </Button>
     </form>
   );
