@@ -5,12 +5,15 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { login } from "../services/auth.service";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
 import type { LoginDto } from "../dtos/login.dto";
+import { useAuth } from "../providers/auth.provider";
 
 const schema = z.object({
   email: z.string().email({ message: "Correo inválido" }),
   password: z.string().min(6, { message: "Mínimo 6 caracteres" }),
+  keepSession: z.boolean().optional(),
 });
 
 type FormData = z.infer<typeof schema>;
@@ -21,6 +24,7 @@ export function LoginForm() {
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<FormData>({ resolver: zodResolver(schema) });
+  const { login } = useAuth();
 
   const onSubmit = async (data: FormData) => {
     try {
@@ -66,6 +70,10 @@ export function LoginForm() {
         {errors.password && (
           <span className="text-xs text-red-500">{errors.password.message}</span>
         )}
+      </div>
+      <div className="flex items-center space-x-2">
+        <Checkbox id="keepSession" {...registerInput("keepSession")} />
+        <Label htmlFor="keepSession">Mantener la sesión iniciada</Label>
       </div>
 
       <Button type="submit" disabled={isSubmitting} className="w-full">
