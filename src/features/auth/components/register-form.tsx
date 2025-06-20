@@ -5,8 +5,8 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { register as registerUser } from "../services/auth.service";
 import type { RegisterDto } from "../dtos/register.dto";
+import { useAuth } from "../providers/auth.provider";
 
 const schema = z.object({
   name: z.string().min(1, { message: "Nombre requerido" }),
@@ -23,6 +23,7 @@ export function RegisterForm() {
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<FormData>({ resolver: zodResolver(schema) });
+  const { register: registerUser } = useAuth();
 
   const onSubmit = async (data: FormData) => {
     try {
