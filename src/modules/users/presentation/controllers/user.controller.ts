@@ -6,6 +6,7 @@ import { lookup as lookupMimeType } from 'mime-types';
 
 import { PaginationQueryDto } from "src/shared/application/dtos/pagination-query.dto";
 import { PaginatedResult } from "src/shared/application/dtos/paginationMeta.dto";
+import { UserFiltersDto } from "../../application/dto/user-filters.dto";
 
 import { User } from "../../domain/entities/user.entity";
 import { UserService } from "../../application/services/user.service";
@@ -24,7 +25,9 @@ export class UserController {
     }
 
     @Get('')
-    getUsers(@Query() query: PaginationQueryDto): Promise<PaginatedResult<User>> {
+    getUsers(
+        @Query() query: PaginationQueryDto<UserFiltersDto>,
+    ): Promise<PaginatedResult<User>> {
         return this.userService.getUsers(query);
     }
 

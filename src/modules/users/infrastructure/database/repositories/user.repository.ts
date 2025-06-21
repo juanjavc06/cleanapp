@@ -5,6 +5,7 @@ import { User } from "../../../domain/entities/user.entity";
 import { UserRepository } from "../../../domain/repositories/user.repository";
 import { PaginationQueryDto } from "src/shared/application/dtos/pagination-query.dto";
 import { PaginatedResult } from "src/shared/application/dtos/paginationMeta.dto";
+import { UserFiltersDto } from "../../../application/dto/user-filters.dto";
 
 
 
@@ -25,16 +26,29 @@ export class MongoUserRepository implements UserRepository {
         return this.userModel.find();
     }
 
-    async findPaginated(query: PaginationQueryDto): Promise<PaginatedResult<User>> {
+    async findPaginated(
+        query: PaginationQueryDto<UserFiltersDto>,
+    ): Promise<PaginatedResult<User>> {
         const { page = 1, limit = 10, sortBy, sortOrder, filters = {} } = query;
+
+        const { search, ...rest } = filters as UserFiltersDto;
+        const mongoFilters: any = { ...rest };
+        if (search) {
+            const regex = new RegExp(search, 'i');
+            mongoFilters.$or = [
+                { name: regex },
+                { familyName: regex },
+                { email: regex },
+            ];
+        }
 
         const [data, total = 0] = await Promise.all([
             this.userModel
-                .find(filters)
+                .find(mongoFilters)
                 .sort({ [sortBy!]: sortOrder === 'asc' ? 1 : -1 })
                 .skip((page! - 1) * limit)
                 .limit(limit),
-            this.userModel.countDocuments(filters),
+            this.userModel.countDocuments(mongoFilters),
         ]);
 
         return {

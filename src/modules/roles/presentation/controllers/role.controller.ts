@@ -20,13 +20,16 @@ import { ParseObjectIdPipe } from '@nestjs/mongoose';
 import { PaginationQueryDto } from 'src/shared/application/dtos/pagination-query.dto';
 import { PaginatedResult } from 'src/shared/application/dtos/paginationMeta.dto';
 import { Role } from '../../domain/entities/role.entity';
+import { RoleFiltersDto } from '../../application/dto/role-filters.dto';
 
 @Controller('roles')
 export class RoleController {
   constructor(private readonly roleService: RoleService) { }
 
   @Get()
-  async getRoles(@Query() query: PaginationQueryDto): Promise<PaginatedResult<Role>> {
+  async getRoles(
+    @Query() query: PaginationQueryDto<RoleFiltersDto>,
+  ): Promise<PaginatedResult<Role>> {
     return this.roleService.getRoles(query);
   }
 

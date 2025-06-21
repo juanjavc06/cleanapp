@@ -7,6 +7,7 @@ import { mapUpdateRoleDtoToRole, mapCreateRoleDtoToRole } from "../mappers/role.
 import { UpdateRoleDto } from "../dto/updateRole.dto";
 import { PaginationQueryDto } from "src/shared/application/dtos/pagination-query.dto";
 import { PaginatedResult } from "src/shared/application/dtos/paginationMeta.dto";
+import { RoleFiltersDto } from "../dto/role-filters.dto";
 
 
 @Injectable()  
@@ -68,7 +69,9 @@ export class RoleService {
     }
 
 
-    async getRoles(query: PaginationQueryDto): Promise<PaginatedResult<Role>> {
+    async getRoles(
+        query: PaginationQueryDto<RoleFiltersDto>,
+    ): Promise<PaginatedResult<Role>> {
         // Aquí puedes añadir lógica de negocio, como añadir filtros por rol del usuario
         return this.roleRepository.findPaginated(query);
       }

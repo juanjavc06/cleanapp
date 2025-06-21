@@ -6,7 +6,7 @@ export enum SortOrder {
   DESC = 'desc',
 }
 
-export class PaginationQueryDto {
+export class PaginationQueryDto<TFilters = Record<string, any>> {
   @Type(() => Number)
   @IsOptional()
   @IsNumber()
@@ -26,5 +26,5 @@ export class PaginationQueryDto {
   sortOrder?: SortOrder = SortOrder.DESC;
 
   @IsOptional()
-  filters?: Record<string, any>;
+  filters?: TFilters;
 }

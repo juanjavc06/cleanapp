@@ -4,6 +4,7 @@ import { UserProps } from "../../domain/interfaces/user-props.interface";
 import { UserRepository } from "../../domain/repositories/user.repository";
 import { PaginationQueryDto } from "src/shared/application/dtos/pagination-query.dto";
 import { PaginatedResult } from "src/shared/application/dtos/paginationMeta.dto";
+import { UserFiltersDto } from "../dto/user-filters.dto";
 import { FileService } from "src/modules/storage/application/services/file.service";
 
 @Injectable()
@@ -24,7 +25,9 @@ export class UserService {
         return this.userRepository.findAll();
     }
 
-    async getUsers(query: PaginationQueryDto): Promise<PaginatedResult<User>> {
+    async getUsers(
+        query: PaginationQueryDto<UserFiltersDto>,
+    ): Promise<PaginatedResult<User>> {
         return this.userRepository.findPaginated(query);
     }
 
