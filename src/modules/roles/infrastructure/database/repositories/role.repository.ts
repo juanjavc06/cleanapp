@@ -5,6 +5,7 @@ import { MongoServerError } from "mongodb";
 import { Role } from "../../../domain/entities/role.entity";
 import { PaginationQueryDto } from "src/shared/application/dtos/pagination-query.dto";
 import { PaginatedResult } from "src/shared/application/dtos/paginationMeta.dto";
+import { RoleFiltersDto } from "../../../application/dto/role-filters.dto";
 import { RoleRepository } from "../../../domain/repositories/role.repository";
 import { RoleAlreadyExistsError } from "../../../domain/errors/roleAlreadyExists.error";
 
@@ -35,16 +36,25 @@ export class MongoRoleRepository implements RoleRepository {
         return this.roleModel.findById(id);
     }
 
-    async findPaginated(query: PaginationQueryDto): Promise<PaginatedResult<Role>> {
+    async findPaginated(
+        query: PaginationQueryDto<RoleFiltersDto>,
+    ): Promise<PaginatedResult<Role>> {
         const { page = 1, limit = 10, sortBy, sortOrder, filters = {} } = query;
+
+        const { search, ...rest } = filters as RoleFiltersDto;
+        const mongoFilters: any = { ...rest };
+        if (search) {
+            const regex = new RegExp(search, 'i');
+            mongoFilters.name = regex;
+        }
     
         const [data, total = 0] = await Promise.all([
           this.roleModel
-            .find(filters)
+            .find(mongoFilters)
             .sort({ [sortBy!]: sortOrder === 'asc' ? 1 : -1 })
             .skip((page! - 1) * limit)
             .limit(limit),
-          this.roleModel.countDocuments(filters),
+          this.roleModel.countDocuments(mongoFilters),
         ]);
     
         return {
