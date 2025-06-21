@@ -35,13 +35,13 @@ export function RegisterForm() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 max-w-sm mx-auto">
-      <div className="flex justify-center">
+      {/* <div className="flex justify-center">
         <img
           src="/logo.svg"
           alt="Logo de la aplicación"
           className="h-16 w-auto mb-6"
         />
-      </div>
+      </div> */}
 
       <div className="grid gap-2">
         <label htmlFor="name" className="text-sm font-medium">Nombre</label>

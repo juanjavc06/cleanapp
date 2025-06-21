@@ -33,9 +33,9 @@ export function ResetForm() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 max-w-sm mx-auto">
-      <div className="flex justify-center">
+      {/* <div className="flex justify-center">
         <img src="/logo.svg" alt="Logo" className="w-40 w-auto mb-6" />
-      </div>
+      </div> */}
       <div className="grid gap-2">
         <label htmlFor="email" className="text-sm font-medium">
           Correo electrónico

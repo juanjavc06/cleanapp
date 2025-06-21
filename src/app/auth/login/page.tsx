@@ -12,6 +12,13 @@ export default function AuthLoginForm() {
       {/* Columna izquierda */}
       <div className="w-full md:w-1/2 flex items-center justify-center p-6">
         <div className="w-full max-w-sm space-y-5">
+          
+          <div className="space-y-4 max-w-sm mx-auto">
+            <div className="flex justify-center">
+              <img src="/logo.svg" alt="Logo" className="w-40 w-auto mb-6" />
+            </div>
+          </div>
+          
           <h1 className="text-2xl font-semibold">Inicia Sesión en tu cuenta</h1>
           <p className="text-sm text-muted-foreground">Libera el potencial de tu negocio</p>
 

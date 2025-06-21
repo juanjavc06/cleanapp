@@ -9,10 +9,13 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import type { LoginDto } from "../dtos/login.dto";
 import { useAuth } from "../providers/auth.provider";
+import { useState } from "react";
+
+import { toast } from "sonner"
 
 const schema = z.object({
   email: z.string().email({ message: "Correo inválido" }),
-  password: z.string().min(6, { message: "Mínimo 6 caracteres" }),
+  password: z.string().min(4, { message: "Mínimo 4 caracteres" }),
   keepSession: z.boolean().optional(),
 });
 
@@ -23,26 +26,34 @@ export function LoginForm() {
     register: registerInput,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<FormData>({ resolver: zodResolver(schema) });
+    setValue,
+    watch,
+  } = useForm<FormData>({
+    resolver: zodResolver(schema),
+    defaultValues: {
+      keepSession: false,
+    },
+  });
+
+  const [loading, setLoading] = useState<Boolean>(false)
   const { login } = useAuth();
 
   const onSubmit = async (data: FormData) => {
     try {
+      setLoading(true)
       await login(data as LoginDto);
+      toast.success("Sesión Iniciada.", {position: "top-center"});
     } catch (e) {
       console.error(e);
+      toast.error(e.message, {position: "top-center"});
+    } finally {
+      
+      setLoading(false)
     }
   };
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 max-w-sm mx-auto">
-      <div className="flex justify-center">
-        <img
-          src="/logo.svg"
-          alt="Logo de la aplicación"
-          className="w-40 w-auto mb-6"
-        />
-      </div>
       <div className="grid gap-2">
         <label htmlFor="email" className="text-sm font-medium">
           Correo electrónico
@@ -72,11 +83,23 @@ export function LoginForm() {
         )}
       </div>
       <div className="flex items-center space-x-2">
-        <Checkbox id="keepSession" {...registerInput("keepSession")} />
+        <Checkbox
+          id="keepSession"
+          checked={watch("keepSession")}
+          onCheckedChange={(value) => setValue("keepSession", Boolean(value))}
+        />
         <Label htmlFor="keepSession">Mantener la sesión iniciada</Label>
+        {errors.keepSession && (
+          <span className="text-xs text-red-500">{errors.keepSession.message}</span>
+        )}
       </div>
 
-      <Button type="submit" disabled={isSubmitting} className="w-full">
+      <Button
+        type="submit"
+        disabled={isSubmitting}
+        className="w-full"
+        color="red"
+      >
         {isSubmitting ? "Iniciando..." : "Iniciar Sesión"}
       </Button>
     </form>

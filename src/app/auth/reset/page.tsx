@@ -9,6 +9,12 @@ export default function ResetPage() {
         <div className="w-full max-w-sm space-y-5">
           <h1 className="text-2xl font-semibold">Restablecer Contraseña</h1>
           <div className="space-y-4">
+
+            <div className="space-y-4 max-w-sm mx-auto">
+              <div className="flex justify-center">
+                <img src="/logo.svg" alt="Logo" className="w-40 w-auto mb-6" />
+              </div>
+            </div>
             <ResetForm />
           </div>
         </div>
