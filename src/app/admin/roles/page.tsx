@@ -59,6 +59,7 @@ export default function RolesPage() {
               </TableCell>
             </TableRow>
           ))
+        }
         </TableBody>
       </Table>
     </div>

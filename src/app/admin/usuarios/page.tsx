@@ -62,6 +62,7 @@ export default function UsuariosPage() {
               </TableCell>
             </TableRow>
           ))
+        }
         </TableBody>
       </Table>
     </div>

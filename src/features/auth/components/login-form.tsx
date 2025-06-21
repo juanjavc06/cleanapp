@@ -12,6 +12,8 @@ import { useAuth } from "../providers/auth.provider";
 import { useState } from "react";
 
 import { toast } from "sonner"
+import { useRouter } from 'next/navigation';
+
 
 const schema = z.object({
   email: z.string().email({ message: "Correo inválido" }),
@@ -35,6 +37,8 @@ export function LoginForm() {
     },
   });
 
+  const router = useRouter();
+
   const [loading, setLoading] = useState<Boolean>(false)
   const { login } = useAuth();
 
@@ -42,12 +46,12 @@ export function LoginForm() {
     try {
       setLoading(true)
       await login(data as LoginDto);
-      toast.success("Sesión Iniciada.", {position: "top-center"});
+      router.push('/admin/usuarios');
+      toast.success("Sesión Iniciada.", { position: "top-center", });
     } catch (e) {
       console.error(e);
-      toast.error(e.message, {position: "top-center"});
+      toast.error(e.message, { position: "top-center" });
     } finally {
-      
       setLoading(false)
     }
   };
@@ -74,9 +78,9 @@ export function LoginForm() {
         </label>
         <Input
           id="password"
-          {...registerInput("password")}
           type="password"
           placeholder="••••••••"
+          {...registerInput("password")}
         />
         {errors.password && (
           <span className="text-xs text-red-500">{errors.password.message}</span>
@@ -93,7 +97,6 @@ export function LoginForm() {
           <span className="text-xs text-red-500">{errors.keepSession.message}</span>
         )}
       </div>
-
       <Button
         type="submit"
         disabled={isSubmitting}
