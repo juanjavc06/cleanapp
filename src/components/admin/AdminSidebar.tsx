@@ -41,9 +41,8 @@ export default function AdminSidebar() {
 
   return (
     <aside
-      className={`${
-        collapsed ? "w-16" : "w-60"
-      } border-r min-h-screen p-4 transition-all`}
+      className={`${collapsed ? "w-16" : "w-60"} border-r min-h-screen p-4 transition-all `}
+      style={{ backgroundColor: "#F7F7F7"}}
     >
       <div className="flex justify-end mb-4">
         <Button

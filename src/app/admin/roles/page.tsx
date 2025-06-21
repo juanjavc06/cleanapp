@@ -1,3 +1,4 @@
+"use client";
 import {
   Table,
   TableHeader,
@@ -15,6 +16,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
+import { Tree } from "@/components/ui/tree"
 
 const roles = [
   { id: 1, name: "Administrador" },
@@ -49,6 +51,28 @@ export default function RolesPage() {
                     </DialogHeader>
                     <div className="space-y-2">
                       <Input placeholder="Nombre" defaultValue={role.name} />
+                      <Tree 
+                      
+                        treeData={[
+                          {
+                            title: "Padre 1",
+                            value: "1",
+                            children: [
+                              { title: "Hijo 1-1", value: "1-1" },
+                              { title: "Hijo 1-2", value: "1-2" },
+                            ],
+                          },
+                          {
+                            title: "Padre 2",
+                            value: "2",
+                            children: [
+                              { title: "Hijo 2-1", value: "2-1" },
+                              { title: "Hijo 2-2", value: "2-2" },
+                            ],
+                          },
+                        ]} value={[]} onChange={function (value: string[]): void {
+                          throw new Error("Function not implemented.")
+                        } } />
                       <Button>Guardar</Button>
                     </div>
                   </DialogContent>
@@ -59,7 +83,7 @@ export default function RolesPage() {
               </TableCell>
             </TableRow>
           ))
-        }
+          }
         </TableBody>
       </Table>
     </div>
