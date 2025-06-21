@@ -7,6 +7,7 @@ import { Pagination, PaginationMeta } from '@/models/pagination'
 export async function getRoles(params: PaginationMeta): Promise<Pagination<Role>> {
   delete params.pages;
   delete params.total;
+
   return await fetcher('/roles', {
     method: 'GET',
     params: params

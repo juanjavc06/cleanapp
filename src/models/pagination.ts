@@ -5,6 +5,8 @@ export interface PaginationMeta{
 
   pages?: number;
   total?: number;
+
+  search?: string | undefined;
   
   sort?: Record<string, any>;
   filters?: Record<string, any>;

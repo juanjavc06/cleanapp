@@ -25,6 +25,7 @@ import {
   FiDownload,
   FiEdit,
   FiTrash2,
+  FiDelete,
 } from "react-icons/fi"
 
 export default function RolesPage() {
@@ -35,11 +36,12 @@ export default function RolesPage() {
       limit: 10,
       total: 0,
       pages: 0,
+      search: undefined,
       filters: {},
     },
   })
 
-  const [search, setSearch] = useState("")
+  const [search, setSearch] = useState<string | undefined>()
   const [loading, setLoading] = useState(false)
   const [dialogOpen, setDialogOpen] = useState(false)
   const [currentId, setCurrentId] = useState<string | undefined>()
@@ -51,7 +53,7 @@ export default function RolesPage() {
       if (!_search) setLoading(true)
       const data = await getRoles({
         ...roles.meta,
-        filters: search ? { search } : {},
+        search
       })
       setRoles(data)
     } catch (e) {
@@ -97,9 +99,6 @@ export default function RolesPage() {
     }))
   }
 
-  const totalPages =
-    roles.meta.pages || Math.ceil((roles.meta.total || 0) / roles.meta.limit)
-
   return (
     <Spin spinning={loading} fullscreen>
       <div className="space-y-4">
@@ -109,7 +108,35 @@ export default function RolesPage() {
           <div className="flex items-center gap-2 w-full sm:w-auto">
             <Input
               placeholder="Buscar roles..."
-              value={search}
+              value={search ?? ""}
+              onChange={(e) => setSearch(e.target.value)}
+              className="w-full sm:w-64"
+            />
+            <Button
+              variant="outline"
+              onClick={() => {
+                setSearch("")
+                setRoles((prev) => ({
+                  ...prev,
+                  meta: { ...prev.meta, page: 1 }
+                }))
+              }}
+            >
+              <FiTrash2 />
+            </Button>
+            <Button variant="outline" onClick={() => console.log("Filtrar")}>
+              <FiFilter className="mr-2" />
+              Filtros
+            </Button>
+            <Button variant="outline" onClick={() => console.log("Exportar CSV")}>
+              <FiDownload className="mr-2" />
+              Exportar
+            </Button>
+          </div>
+          {/* <div className="flex items-center gap-2 w-full sm:w-auto">
+            <Input
+              placeholder="Buscar roles..."
+              value={search ?? ""}
               onChange={(e) => setSearch(e.target.value)}
               className="w-full sm:w-64"
             />
@@ -121,7 +148,7 @@ export default function RolesPage() {
               <FiDownload className="mr-2" />
               Exportar
             </Button>
-          </div>
+          </div> */}
 
           <Button onClick={() => handleEdit(undefined)}>
             <FiPlus className="mr-2" />
