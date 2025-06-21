@@ -9,6 +9,16 @@ async function seed() {
   const Role = mongoose.model('Role', RoleSchema);
   const User = mongoose.model('User', UserSchema);
 
+  let x= []
+  for (let index = 0; index < 50; index++) {
+    x.push(
+      { name: 'User ' + index, description: 'Usuario ' + index, editable: true, type: 0 },
+    );
+  }
+  await Role.insertMany(x)
+
+  return;
+
   await Role.deleteMany({});
   const roles = await Role.insertMany([
     { name: 'Admin', description: 'Administrador', editable: false, type: 1 },

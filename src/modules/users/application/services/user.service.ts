@@ -72,7 +72,6 @@ export class UserService {
                 id: String((user.avatar as any)._id),
                 bucket: this.avatarLocation,
                 file,
-
                 url: `/users/${user._id}/avatar`
             });
             const { createdAt, updatedAt, ...copy } = updatedFile as any;
