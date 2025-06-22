@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
-import { Model } from "mongoose";
+import { Model, SortOrder } from "mongoose";
 import { MongoServerError } from "mongodb";
 import { Role } from "../../../domain/entities/role.entity";
 import { PaginationQueryDto } from "src/shared/application/dtos/pagination-query.dto";
@@ -14,7 +14,7 @@ import { RoleAlreadyExistsError } from "../../../domain/errors/roleAlreadyExists
 export class MongoRoleRepository implements RoleRepository {
     constructor(
         @InjectModel('Role') private roleModel: Model<Role>,
-    ) {}
+    ) { }
 
     async create(role: Role): Promise<Role> {
         try {
@@ -36,37 +36,37 @@ export class MongoRoleRepository implements RoleRepository {
         return this.roleModel.findById(id);
     }
 
-    async findPaginated(
-        query: PaginationQueryDto<RoleFiltersDto>,
-    ): Promise<PaginatedResult<Role>> {
-        const { page = 1, limit = 10, sortBy, sortOrder, filters = {} } = query;
+    async findPaginated(query: PaginationQueryDto<RoleFiltersDto>,): Promise<PaginatedResult<Role>> {
+        const { page = 1, limit = 10, search, sorts, filters = {} } = query;
 
-        const { search, ...rest } = filters as RoleFiltersDto;
+        const { ...rest } = filters as RoleFiltersDto;
+
         const mongoFilters: any = { ...rest };
+
         if (search) {
             const regex = new RegExp(search, 'i');
             mongoFilters.name = regex;
         }
-    
+
         const [data, total = 0] = await Promise.all([
-          this.roleModel
-            .find(mongoFilters)
-            .sort({ [sortBy!]: sortOrder === 'asc' ? 1 : -1 })
-            .skip((page! - 1) * limit)
-            .limit(limit),
-          this.roleModel.countDocuments(mongoFilters),
+            this.roleModel
+                .find(mongoFilters)
+                .sort(sorts)
+                .skip((page! - 1) * limit)
+                .limit(limit),
+            this.roleModel.countDocuments(mongoFilters),
         ]);
-    
+
         return {
-          data,
-          meta: {
-            total,
-            limit: limit,
-            pages: Math.ceil(total / limit),
-            page: page,
-          },
+            data,
+            meta: {
+                total,
+                limit: limit,
+                pages: Math.ceil(total / limit),
+                page: page,
+            },
         };
-      }
+    }
 
     async update(id: string, data: Partial<Role>): Promise<Role | null> {
         return this.roleModel.findByIdAndUpdate(id, data, { new: true });
@@ -77,5 +77,5 @@ export class MongoRoleRepository implements RoleRepository {
     }
 
 
-    
+
 }

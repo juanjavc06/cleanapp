@@ -5,4 +5,8 @@ export class RoleFiltersDto extends BaseFilterDto {
   @IsOptional()
   @IsString()
   type?: string;
+
+  // @IsOptional()
+  // @IsString()
+  // search?: string;
 }

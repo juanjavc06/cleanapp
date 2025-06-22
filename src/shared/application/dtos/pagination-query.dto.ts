@@ -1,12 +1,10 @@
-import { IsOptional, IsNumber, IsString, IsEnum } from 'class-validator';
+import { IsOptional, IsNumber, IsString, IsEnum, ValidateNested, IsObject, IsArray } from 'class-validator';
 import { Type } from 'class-transformer';
+import { SortOrder } from 'mongoose';
 
-export enum SortOrder {
-  ASC = 'asc',
-  DESC = 'desc',
-}
 
-export class PaginationQueryDto<TFilters = Record<string, any>> {
+
+export class PaginationQueryDto<TFilters = Record<string, any>, TSort = Record<string, number>,> {
   @Type(() => Number)
   @IsOptional()
   @IsNumber()
@@ -19,12 +17,15 @@ export class PaginationQueryDto<TFilters = Record<string, any>> {
 
   @IsOptional()
   @IsString()
-  sortBy?: string = 'createdAt';
+  search?: string;
 
   @IsOptional()
-  @IsEnum(SortOrder)
-  sortOrder?: SortOrder = SortOrder.DESC;
+  @IsArray()
+  sorts: Record<string, SortOrder>[] | [string, SortOrder][] ;
 
+  @Type(() => Object)
   @IsOptional()
+  @ValidateNested()
+
   filters?: TFilters;
 }

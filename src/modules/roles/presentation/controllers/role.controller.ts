@@ -21,17 +21,12 @@ import { PaginationQueryDto } from 'src/shared/application/dtos/pagination-query
 import { PaginatedResult } from 'src/shared/application/dtos/paginationMeta.dto';
 import { Role } from '../../domain/entities/role.entity';
 import { RoleFiltersDto } from '../../application/dto/role-filters.dto';
+import { convertSortArrayToTuples } from 'src/shared/utils/convert-sort-array';
 
 @Controller('roles')
 export class RoleController {
   constructor(private readonly roleService: RoleService) { }
 
-  @Get()
-  async getRoles(
-    @Query() query: PaginationQueryDto<RoleFiltersDto>,
-  ): Promise<PaginatedResult<Role>> {
-    return this.roleService.getRoles(query);
-  }
 
   @Get("/permissions")
   getPermissions() {
@@ -39,6 +34,15 @@ export class RoleController {
   }
 
   @Post("")
+  async getRoles(@Body() query: PaginationQueryDto<RoleFiltersDto>): Promise<PaginatedResult<Role>> {
+
+    // console.log("query", query)
+    // const mongoSorts: [string, 1 | -1][] = convertSortArrayToTuples(query.sorts)
+
+    return this.roleService.getRoles(query);
+  }
+
+  @Post("/create")
   @HttpCode(HttpStatus.CREATED)
   async create(@Body() createRoleDto: CreateRoleDto) {
     const x = await this.roleService.createRole(createRoleDto);
@@ -65,7 +69,4 @@ export class RoleController {
   remove(@Param('id', ParseObjectIdPipe) id: string) {
     return this.roleService.deleteRole(id);
   }
-
-
-
 }

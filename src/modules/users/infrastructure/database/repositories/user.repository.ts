@@ -29,9 +29,11 @@ export class MongoUserRepository implements UserRepository {
     async findPaginated(
         query: PaginationQueryDto<UserFiltersDto>,
     ): Promise<PaginatedResult<User>> {
-        const { page = 1, limit = 10, sortBy, sortOrder, filters = {} } = query;
+        const { page = 1, limit = 10, search, 
+            // sortBy, sortOrder,
+            filters = {} } = query;
 
-        const { search, ...rest } = filters as UserFiltersDto;
+        const { ...rest } = filters as UserFiltersDto;
         const mongoFilters: any = { ...rest };
         if (search) {
             const regex = new RegExp(search, 'i');
@@ -45,7 +47,7 @@ export class MongoUserRepository implements UserRepository {
         const [data, total = 0] = await Promise.all([
             this.userModel
                 .find(mongoFilters)
-                .sort({ [sortBy!]: sortOrder === 'asc' ? 1 : -1 })
+                // .sort({ [sortBy!]: sortOrder === 'asc' ? 1 : -1 })
                 .skip((page! - 1) * limit)
                 .limit(limit),
             this.userModel.countDocuments(mongoFilters),

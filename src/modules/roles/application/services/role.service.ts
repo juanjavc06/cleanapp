@@ -65,7 +65,6 @@ export class RoleService {
           throw new NotFoundException(`Role ${id} no encontrado`);
         }
         return deleted;
-        // return this.roleRepository.delete(id);
     }
 
 
