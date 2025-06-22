@@ -1,10 +1,15 @@
 // features/users/services/user.service.ts
 import { fetcher } from "@/lib/fetcher"
 import type { User } from "@/features/users/models/user.model"
+import type { Pagination, PaginationMeta } from "@/models/pagination"
 
-export async function getUsers(): Promise<User[]> {
-  const res = await fetcher("/users", { method: "GET" })
-  return res.data || res
+export async function getUsers(meta: PaginationMeta): Promise<Pagination<User>> {
+  delete meta.pages
+  delete meta.total
+  return await fetcher('/users', {
+    method: 'POST',
+    body: meta,
+  })
 }
 
 export async function getUserById(id: string): Promise<User> {
@@ -52,4 +57,25 @@ export async function sendRecoveryEmail(email: string): Promise<any> {
     method: "PUT",
     body: JSON.stringify({ email }),
   })
+}
+
+export async function exportUsers(
+  format: 'csv' | 'xls' | 'pdf',
+  meta: PaginationMeta,
+): Promise<Blob> {
+  const token = typeof window !== 'undefined' ? sessionStorage.getItem('token') : null
+
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/users/export/${format}`,
+    {
+      method: 'POST',
+      credentials: 'include',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: JSON.stringify(meta),
+    })
+
+  if (!res.ok) throw new Error('Error al exportar usuarios')
+  return await res.blob()
 }
