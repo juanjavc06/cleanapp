@@ -39,6 +39,8 @@ import type {
   FilterDefinition,
   FilterComponentProps,
 } from "@/models/filter-definition"
+import { Checkbox } from "@/components/ui/checkbox"
+import { Label } from "@radix-ui/react-label"
 
 export default function RolesPage() {
 
@@ -67,33 +69,40 @@ export default function RolesPage() {
   })
 
   const filterDefinitions: FilterDefinition[] = useMemo(() => [
-      {
-        key: "editableCheckbox",
-        label: "Editable",
-        value: Boolean(pagination.meta.filters?.editableCheckbox),
-        Component: (p: FilterComponentProps<boolean>) => (
-          <FilterCheckbox {...p} label="Rol editable" />
-        ),
-      },
-      {
-        key: "editableSelect",
-        label: "Editable (select)",
-        value:
-          (pagination.meta.filters?.editableSelect as boolean | undefined) ??
-          false,
-        Component: (p: FilterComponentProps<boolean>) => (
-          <FilterSelect<boolean>
-            {...p}
-            placeholder="Seleccione"
-            options={[
-              { label: "Editable", value: true },
-              { label: "No editable", value: false },
-            ]}
+    {
+      key: "editableCheckbox",
+      label: "Editable",
+      value: Boolean(pagination.meta.filters?.editableCheckbox),
+      Component: (props: FilterComponentProps<boolean>) => (
+        <div className="flex items-center space-x-2">
+          <Checkbox
+            id={"checkboxid"}
+            checked={props.value ?? false}
+            onCheckedChange={(checked) => props.onChange((checked == true) ? true : undefined)}
           />
-        ),
-      },
-    ],
-    // [pagination.meta.filters]
+          <Label htmlFor={"checkboxid"}>{"Checkvox"}</Label>
+        </div>
+      ),
+    },
+    {
+      key: "editableSelect",
+      label: "Editable (select)",
+      value:
+        (pagination.meta.filters?.editableSelect as boolean | undefined) ??
+        false,
+      Component: (p: FilterComponentProps<boolean>) => (
+        <FilterSelect<boolean>
+          {...p}
+          placeholder="Seleccione"
+          options={[
+            { label: "Editable", value: true },
+            { label: "No editable", value: false },
+          ]}
+        />
+      ),
+    },
+  ],
+    [pagination.meta.filters]
   )
 
 
