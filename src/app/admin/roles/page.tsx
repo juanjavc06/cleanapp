@@ -60,8 +60,7 @@ export default function RolesPage() {
   const [currentId, setCurrentId] = useState<string | undefined>()
   const [drawerOpen, setDrawerOpen] = useState(false)
 
-  const filterDefinitions: FilterDefinition[] = useMemo(
-    () => [
+  const filterDefinitions: FilterDefinition[] = useMemo(() => [
       {
         key: "editableCheckbox",
         label: "Editable",
@@ -234,12 +233,14 @@ export default function RolesPage() {
           onSaved={handleSaved}
         />
         <FilterDrawer
+          title="Filtros"
+
           open={drawerOpen}
           onOpenChange={setDrawerOpen}
+
           filters={filterDefinitions}
           onChange={handleFilterChange}
           onClear={handleClear}
-          title="Filtros"
         />
       </div>
     </Spin>

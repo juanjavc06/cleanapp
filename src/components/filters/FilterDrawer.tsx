@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button"
 import {
   Sheet,
   SheetContent,
+  SheetDescription,
   SheetFooter,
   SheetHeader,
   SheetTitle,
@@ -35,19 +36,21 @@ export function FilterDrawer({
         <SheetHeader>
           <SheetTitle>{title}</SheetTitle>
         </SheetHeader>
-        <div className="flex-1 overflow-y-auto space-y-4">
-          {filters.map((f) => {
-            const Component = f.Component
-            return (
-              <div key={f.key} className="space-y-2">
-                <Component
-                  value={f.value}
-                  onChange={(val) => onChange(f.key, val)}
-                />
-              </div>
-            )
-          })}
-        </div>
+        <SheetDescription>
+          <div className="flex-1 overflow-y-auto space-y-4">
+            {filters.map((f) => {
+              const Component = f.Component
+              return (
+                <div key={f.key} className="space-y-2">
+                  <Component
+                    value={f.value}
+                    onChange={(val) => onChange(f.key, val)}
+                  />
+                </div>
+              )
+            })}
+          </div>
+        </SheetDescription>
         <SheetFooter>
           <Button variant="outline" onClick={onClear}>
             Limpiar filtros
