@@ -34,6 +34,7 @@ import {
   FilterSelect,
   FilterCheckbox,
 } from "@/components/filters"
+import { z } from "zod"
 import type {
   FilterDefinition,
   FilterComponentProps,
@@ -59,6 +60,11 @@ export default function RolesPage() {
   const [dialogOpen, setDialogOpen] = useState(false)
   const [currentId, setCurrentId] = useState<string | undefined>()
   const [drawerOpen, setDrawerOpen] = useState(false)
+
+  const filterSchema = z.object({
+    editableCheckbox: z.boolean().optional(),
+    editableSelect: z.boolean().optional(),
+  })
 
   const filterDefinitions: FilterDefinition[] = useMemo(() => [
       {
@@ -239,6 +245,7 @@ export default function RolesPage() {
           onOpenChange={setDrawerOpen}
 
           filters={filterDefinitions}
+          schema={filterSchema}
           onChange={handleFilterChange}
           onClear={handleClear}
         />

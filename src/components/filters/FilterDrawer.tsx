@@ -10,8 +10,18 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet"
 import type { FilterDefinition } from "@/models/filter-definition"
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormMessage,
+} from "@/components/ui/form"
+import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { z, type ZodTypeAny } from "zod"
 
-interface FilterDrawerProps {
+interface FilterDrawerProps<TSchema extends ZodTypeAny> {
   open: boolean
   onOpenChange: (open: boolean) => void
   filters: FilterDefinition[]
@@ -19,9 +29,11 @@ interface FilterDrawerProps {
   onClear: () => void
   title?: string
   side?: "left" | "right"
+  schema: TSchema
+  onSubmit?: (data: z.infer<TSchema>) => void
 }
 
-export function FilterDrawer({
+export function FilterDrawer<TSchema extends ZodTypeAny>({
   open,
   onOpenChange,
   filters,
@@ -29,7 +41,24 @@ export function FilterDrawer({
   onClear,
   title = "Filtros",
   side = "right",
-}: FilterDrawerProps) {
+  schema,
+  onSubmit,
+}: FilterDrawerProps<TSchema>) {
+  const defaultValues = filters.reduce<Record<string, any>>(
+    (acc, f) => ({ ...acc, [f.key]: f.value }),
+    {}
+  )
+
+  const form = useForm<z.infer<TSchema>>({
+    resolver: zodResolver(schema),
+    defaultValues: defaultValues as z.infer<TSchema>,
+  })
+
+  const handleApply = form.handleSubmit((data) => {
+    Object.entries(data).forEach(([k, v]) => onChange(k, v))
+    onSubmit?.(data)
+  })
+
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side={side} className="flex flex-col gap-4 w-72 sm:w-80">
@@ -37,22 +66,42 @@ export function FilterDrawer({
           <SheetTitle>{title}</SheetTitle>
         </SheetHeader>
         <SheetDescription>
-          <div className="flex-1 overflow-y-auto space-y-4">
-            {filters.map((f) => {
-              const Component = f.Component
-              return (
-                <div key={f.key} className="space-y-2">
-                  <Component
-                    value={f.value}
-                    onChange={(val) => onChange(f.key, val)}
+          <Form {...form}>
+            <form onSubmit={handleApply} className="flex-1 overflow-y-auto space-y-4">
+              {filters.map((f) => {
+                const Component = f.Component
+                return (
+                  <FormField
+                    key={f.key}
+                    control={form.control}
+                    name={f.key as any}
+                    render={({ field }) => (
+                      <FormItem className="space-y-2">
+                        <FormControl>
+                          <Component
+                            value={field.value}
+                            onChange={(val) => {
+                              field.onChange(val)
+                              if (!onSubmit) onChange(f.key, val)
+                            }}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
                   />
-                </div>
-              )
-            })}
-          </div>
+                )
+              })}
+              {onSubmit && (
+                <Button type="submit" className="mt-4 w-full">
+                  Aplicar filtros
+                </Button>
+              )}
+            </form>
+          </Form>
         </SheetDescription>
         <SheetFooter>
-          <Button variant="outline" onClick={onClear}>
+          <Button variant="outline" onClick={() => { form.reset(); onClear() }}>
             Limpiar filtros
           </Button>
         </SheetFooter>
