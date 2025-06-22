@@ -8,7 +8,10 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import type { FilterComponentProps } from "@/models/filter-definition"
+import * as SelectPrimitive from "@radix-ui/react-select"
+import { ChevronDownIcon } from "lucide-react";
 
+import { IoClose } from "react-icons/io5";
 interface Option<T> {
   label: string
   value: T
@@ -25,7 +28,8 @@ export function FilterSelect<T extends string | number | boolean>({
   options,
   placeholder,
 }: FilterSelectProps<T>) {
-  const handleChange = (val: string) => {
+
+  const handleChange = (val?: string) => {
     let parsed: any = val
     if (typeof value === "boolean") parsed = val === "true"
     else if (typeof value === "number") parsed = Number(val)
@@ -33,8 +37,21 @@ export function FilterSelect<T extends string | number | boolean>({
   }
   return (
     <Select value={String(value)} onValueChange={handleChange}>
-      <SelectTrigger>
+      <SelectTrigger className="w-full">
         <SelectValue placeholder={placeholder} />
+        {/* {(value != undefined) ?
+          <SelectPrimitive.Icon onClick={(e) => {
+            e.stopPropagation();
+            e.preventDefault();
+            handleChange(undefined);
+          }} className="size-4 opacity-50 cursor-pointer" >
+            <IoClose />
+          </SelectPrimitive.Icon>
+          :
+        } */}
+          <SelectPrimitive.Icon asChild>
+            <ChevronDownIcon className="size-4 opacity-50" />
+          </SelectPrimitive.Icon>
       </SelectTrigger>
       <SelectContent>
         {options.map((o) => (
@@ -43,6 +60,7 @@ export function FilterSelect<T extends string | number | boolean>({
           </SelectItem>
         ))}
       </SelectContent>
+
     </Select>
   )
 }

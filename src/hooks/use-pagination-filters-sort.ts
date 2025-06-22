@@ -42,7 +42,6 @@ export function usePaginationFiltersSort<T>({
       setPagination((prev) => {
         const newFilters = { ...(prev.meta.filters || {}) }
         delete newFilters[key]
-
         return {
           ...prev,
           meta: {
@@ -52,11 +51,7 @@ export function usePaginationFiltersSort<T>({
           },
         }
       })
-
-      setControls((prev) =>
-        prev.filter((c) => !(c.key === key && c.type === "filter"))
-      )
-
+      setControls((prev) => prev.filter((c) => !(c.key === key && c.type === "filter")))
       toggleUpdate()
       return
     }

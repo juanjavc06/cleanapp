@@ -64,44 +64,28 @@ export default function RolesPage() {
   const [drawerOpen, setDrawerOpen] = useState(false)
 
   const filterSchema = z.object({
-    editableCheckbox: z.boolean().optional(),
-    editableSelect: z.boolean().optional(),
+    // editableCheckbox: z.boolean().optional(),
+    editable: z.boolean().optional(),
   })
 
-  const filterDefinitions: FilterDefinition[] = useMemo(() => [
-    {
-      key: "editableCheckbox",
-      label: "Editable",
-      value: Boolean(pagination.meta.filters?.editableCheckbox),
-      Component: (props: FilterComponentProps<boolean>) => (
-        <div className="flex items-center space-x-2">
-          <Checkbox
-            id={"checkboxid"}
-            checked={props.value ?? false}
-            onCheckedChange={(checked) => props.onChange((checked == true) ? true : undefined)}
+  const filterDefinitions: FilterDefinition[] = useMemo(
+    () => [
+      {
+        key: "editable",
+        label: "¿Se puede editar el rol?",
+        value: pagination.meta.filters?.editable,//( as boolean | undefined) ?? false,
+        Component: (p: FilterComponentProps<boolean>) => (
+          <FilterSelect<boolean>
+            {...p}
+            placeholder="Seleccione"
+            options={[
+              { label: "Editable", value: true },
+              { label: "No editable", value: false },
+            ]}
           />
-          <Label htmlFor={"checkboxid"}>{"Checkvox"}</Label>
-        </div>
-      ),
-    },
-    {
-      key: "editableSelect",
-      label: "Editable (select)",
-      value:
-        (pagination.meta.filters?.editableSelect as boolean | undefined) ??
-        false,
-      Component: (p: FilterComponentProps<boolean>) => (
-        <FilterSelect<boolean>
-          {...p}
-          placeholder="Seleccione"
-          options={[
-            { label: "Editable", value: true },
-            { label: "No editable", value: false },
-          ]}
-        />
-      ),
-    },
-  ],
+        ),
+      },
+    ],
     [pagination.meta.filters]
   )
 

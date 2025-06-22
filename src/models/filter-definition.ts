@@ -8,4 +8,5 @@ export interface FilterDefinition<T = any> {
   label: string
   value: T
   Component: React.ComponentType<FilterComponentProps<T>>
+  cleanValueCondition?: (value: T) => boolean
 }
