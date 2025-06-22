@@ -20,13 +20,15 @@ interface Option<T> {
 interface FilterSelectProps<T> extends FilterComponentProps<T> {
   options: Option<T>[]
   placeholder?: string
+  allowClear?: boolean
 }
 
-export function FilterSelect<T extends string | number | boolean>({
+export function FilterSelect<T extends string | number | boolean | undefined>({
   value,
   onChange,
   options,
   placeholder,
+  allowClear = false,
 }: FilterSelectProps<T>) {
 
   const handleChange = (val?: string) => {
@@ -36,22 +38,19 @@ export function FilterSelect<T extends string | number | boolean>({
     onChange(parsed as T)
   }
   return (
-    <Select value={String(value)} onValueChange={handleChange}>
-      <SelectTrigger className="w-full">
+    <Select
+      value={value !== undefined ? String(value) : undefined}
+      onValueChange={handleChange}
+    >
+      <SelectTrigger
+        className="w-full"
+        allowClear={allowClear && value !== undefined}
+        onClear={() => handleChange(undefined)}
+      >
         <SelectValue placeholder={placeholder} />
-        {/* {(value != undefined) ?
-          <SelectPrimitive.Icon onClick={(e) => {
-            e.stopPropagation();
-            e.preventDefault();
-            handleChange(undefined);
-          }} className="size-4 opacity-50 cursor-pointer" >
-            <IoClose />
-          </SelectPrimitive.Icon>
-          :
-        } */}
-          <SelectPrimitive.Icon asChild>
-            <ChevronDownIcon className="size-4 opacity-50" />
-          </SelectPrimitive.Icon>
+        <SelectPrimitive.Icon asChild>
+          <ChevronDownIcon className="size-4 opacity-50" />
+        </SelectPrimitive.Icon>
       </SelectTrigger>
       <SelectContent>
         {options.map((o) => (

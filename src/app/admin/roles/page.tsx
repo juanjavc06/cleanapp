@@ -78,6 +78,7 @@ export default function RolesPage() {
           <FilterSelect<boolean>
             {...p}
             placeholder="Seleccione"
+            allowClear
             options={[
               { label: "Editable", value: true },
               { label: "No editable", value: false },
