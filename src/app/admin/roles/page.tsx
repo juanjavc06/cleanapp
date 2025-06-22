@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import {
   Table,
   TableHeader,
@@ -29,6 +29,15 @@ import {
 
 import { usePaginationFiltersSort } from "@/hooks/use-pagination-filters-sort"
 import { FilterSortBadgeList } from "@/components/FiltersBadgeList"
+import {
+  FilterDrawer,
+  FilterSelect,
+  FilterCheckbox,
+} from "@/components/filters"
+import type {
+  FilterDefinition,
+  FilterComponentProps,
+} from "@/models/filter-definition"
 
 export default function RolesPage() {
 
@@ -49,6 +58,38 @@ export default function RolesPage() {
   const [loading, setLoading] = useState(false)
   const [dialogOpen, setDialogOpen] = useState(false)
   const [currentId, setCurrentId] = useState<string | undefined>()
+  const [drawerOpen, setDrawerOpen] = useState(false)
+
+  const filterDefinitions: FilterDefinition[] = useMemo(
+    () => [
+      {
+        key: "editableCheckbox",
+        label: "Editable",
+        value: Boolean(pagination.meta.filters?.editableCheckbox),
+        Component: (p: FilterComponentProps<boolean>) => (
+          <FilterCheckbox {...p} label="Rol editable" />
+        ),
+      },
+      {
+        key: "editableSelect",
+        label: "Editable (select)",
+        value:
+          (pagination.meta.filters?.editableSelect as boolean | undefined) ??
+          false,
+        Component: (p: FilterComponentProps<boolean>) => (
+          <FilterSelect<boolean>
+            {...p}
+            placeholder="Seleccione"
+            options={[
+              { label: "Editable", value: true },
+              { label: "No editable", value: false },
+            ]}
+          />
+        ),
+      },
+    ],
+    [pagination.meta.filters]
+  )
 
 
   const loadRoles = async ({ _search = false } = {}) => {
@@ -92,6 +133,15 @@ export default function RolesPage() {
     setSort(key, direction, "Nombre")
   }
 
+  const handleFilterChange = (key: string, value: any) => {
+    setFilter(key, value, key)
+  }
+
+  const handleClear = () => {
+    filterDefinitions.forEach((f) => removeControl(f.key, "filter"))
+    setDrawerOpen(false)
+  }
+
   return (
     <Spin spinning={loading} fullscreen>
       <div className="space-y-4">
@@ -105,7 +155,7 @@ export default function RolesPage() {
               onChange={(e) => setFilter("search", e.target.value, "Búsqueda")}
               className="w-full sm:w-64"
             />
-            <Button variant="outline" onClick={() => console.log("Filtrar")}>
+            <Button variant="outline" onClick={() => setDrawerOpen(true)}>
               <FiFilter className="mr-2" />
               Filtros
             </Button>
@@ -182,6 +232,14 @@ export default function RolesPage() {
           }}
           roleId={currentId}
           onSaved={handleSaved}
+        />
+        <FilterDrawer
+          open={drawerOpen}
+          onOpenChange={setDrawerOpen}
+          filters={filterDefinitions}
+          onChange={handleFilterChange}
+          onClear={handleClear}
+          title="Filtros"
         />
       </div>
     </Spin>
