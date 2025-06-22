@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
-import { Model, SortOrder } from "mongoose";
+import { Model } from "mongoose";
 import { MongoServerError } from "mongodb";
 import { Role } from "../../../domain/entities/role.entity";
 import { PaginationQueryDto } from "src/shared/application/dtos/pagination-query.dto";
@@ -8,6 +8,7 @@ import { PaginatedResult } from "src/shared/application/dtos/paginationMeta.dto"
 import { RoleFiltersDto } from "../../../application/dto/role-filters.dto";
 import { RoleRepository } from "../../../domain/repositories/role.repository";
 import { RoleAlreadyExistsError } from "../../../domain/errors/roleAlreadyExists.error";
+import { prepareSortArgument } from "src/shared/utils/convert-sort-array";
 
 
 @Injectable()
@@ -48,10 +49,12 @@ export class MongoRoleRepository implements RoleRepository {
             mongoFilters.name = regex;
         }
 
+        const sortArg = prepareSortArgument(sorts);
+
         const [data, total = 0] = await Promise.all([
             this.roleModel
                 .find(mongoFilters)
-                .sort(sorts)
+                .sort(sortArg)
                 .skip((page! - 1) * limit)
                 .limit(limit),
             this.roleModel.countDocuments(mongoFilters),
