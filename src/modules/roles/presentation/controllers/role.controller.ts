@@ -36,9 +36,6 @@ export class RoleController {
   @Post("")
   async getRoles(@Body() query: PaginationQueryDto<RoleFiltersDto>): Promise<PaginatedResult<Role>> {
 
-    // console.log("query", query)
-    // const mongoSorts: [string, 1 | -1][] = convertSortArrayToTuples(query.sorts)
-
     return this.roleService.getRoles(query);
   }
 
