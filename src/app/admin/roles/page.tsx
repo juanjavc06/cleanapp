@@ -87,7 +87,7 @@ export default function RolesPage() {
         ),
       },
     ],
-    [pagination.meta.filters]
+    // [pagination.meta.filters]
   )
 
 
