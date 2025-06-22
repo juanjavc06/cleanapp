@@ -42,7 +42,8 @@ export class MongoRoleRepository implements RoleRepository {
 
         const { ...rest } = filters as RoleFiltersDto;
 
-        const mongoFilters: any = { ...rest };
+
+        const mongoFilters: { [key: string]: unknown } = { ...rest };
 
         if (search) {
             const regex = new RegExp(search, 'i');
@@ -50,6 +51,8 @@ export class MongoRoleRepository implements RoleRepository {
         }
 
         const sortArg = prepareSortArgument(sorts);
+
+        console.log("mongoFilters", mongoFilters)
 
         const [data, total = 0] = await Promise.all([
             this.roleModel

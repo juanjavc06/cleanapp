@@ -24,7 +24,7 @@ export class UserController {
         return this.userService.createUser(userProps);
     }
 
-    @Get('')
+    @Post('/create')
     getUsers(
         @Query() query: PaginationQueryDto<UserFiltersDto>,
     ): Promise<PaginatedResult<User>> {

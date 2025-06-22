@@ -4,7 +4,7 @@ import { SortOrder } from 'mongoose';
 
 
 
-export class PaginationQueryDto<TFilters = Record<string, any>, TSort = Record<string, number>,> {
+export class PaginationQueryDto<TFilters = Record<string, any>, TSort = Record<string, SortOrder>[] | [string, SortOrder][]> {
   @Type(() => Number)
   @IsOptional()
   @IsNumber()
@@ -21,10 +21,8 @@ export class PaginationQueryDto<TFilters = Record<string, any>, TSort = Record<s
 
   @IsOptional()
   @IsArray()
-  sorts: Record<string, SortOrder>[] | [string, SortOrder][] ;
+  sorts: TSort;
 
-  @Type(() => Object)
   @IsOptional()
-  @ValidateNested()
-  filters?: TFilters;
+  filters?: TFilters[];
 }

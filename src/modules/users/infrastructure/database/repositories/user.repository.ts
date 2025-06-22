@@ -29,9 +29,7 @@ export class MongoUserRepository implements UserRepository {
     async findPaginated(
         query: PaginationQueryDto<UserFiltersDto>,
     ): Promise<PaginatedResult<User>> {
-        const { page = 1, limit = 10, search, 
-            // sortBy, sortOrder,
-            filters = {} } = query;
+        const { page = 1, limit = 10, search, filters = {} } = query;
 
         const { ...rest } = filters as UserFiltersDto;
         const mongoFilters: any = { ...rest };

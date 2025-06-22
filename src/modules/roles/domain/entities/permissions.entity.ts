@@ -83,9 +83,41 @@ export const modulosPermisos = <Permission[]>[
                 required: ["users", "access"],//Requiere acceso al módulo para editar
             }),
             Permission.create({
-                ...delete_,
+                name: "TITLE",
+                title: "Title",
                 description: "Permite eliminar usuarios",
-                required: ["users", "access"], //Requiere acceso al módulo para eliminar
+                permissions: [
+                    Permission.create({
+                        ...access,
+                        description: "Permite acceder al módulo de roles",
+                        // required: ["roles", "read"],
+                    }),
+                    Permission.create({
+                        ...read,
+                        description: "Permite visualizar los roles de usuario",
+                    }),
+                    Permission.create({
+                        ...create,
+                        description: "Permite crear roles de usuario",
+                        // required: ["roles", "access"],//Requiere acceso al módulo para crear
+                    }),
+                    Permission.create({
+                        ...edit,
+                        description: "Permite editar roles de usuario",
+                        // required: ["roles", "access"],//Requiere acceso al módulo para editar
+                    }),
+                    Permission.create({
+                        ...delete_,
+                        description: "Permite eliminar roles de usuario",
+                        // required: ["roles", "access"], //Requiere acceso al módulo para eliminar
+                    }),
+                    Permission.create({
+                        ...delete_,
+                        description: "Solcitude",
+                        // required: ["roles", "access"], //Requiere acceso al módulo para eliminar
+                    }),
+                ]
+                // required: ["users", "access"], //Requiere acceso al módulo para eliminar
             }),
         ]
     }),
