@@ -19,16 +19,16 @@ export class UserController {
     constructor(private readonly userService: UserService) { }
 
     @Post('')
-    @HttpCode(HttpStatus.CREATED)
-    createUser(@Body() userProps: CreateUserDto) {
-        return this.userService.createUser(userProps);
+    getUsers(
+        @Body() query: PaginationQueryDto<UserFiltersDto>,
+    ): Promise<PaginatedResult<User>> {
+        return this.userService.getUsers(query);
     }
 
     @Post('/create')
-    getUsers(
-        @Query() query: PaginationQueryDto<UserFiltersDto>,
-    ): Promise<PaginatedResult<User>> {
-        return this.userService.getUsers(query);
+    @HttpCode(HttpStatus.CREATED)
+    createUser(@Body() userProps: CreateUserDto) {
+        return this.userService.createUser(userProps);
     }
 
     @Get(':id')
