@@ -37,7 +37,7 @@ export function RoleDialog({ open, onOpenChange, roleId, onSaved }: RoleDialogPr
       }
       onSaved?.(saved)
       onOpenChange(false)
-    } catch (e) {
+    } catch (e) { 
       console.error(e)
     } finally {
       setLoading(false)
@@ -45,7 +45,7 @@ export function RoleDialog({ open, onOpenChange, roleId, onSaved }: RoleDialogPr
   }
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={onOpenChange} >
       <DialogContent>
         <DialogHeader>
           <DialogTitle>{roleId ? 'Editar rol' : 'Crear rol'}</DialogTitle>

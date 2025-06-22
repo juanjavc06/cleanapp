@@ -48,9 +48,6 @@ export function FilterSelect<T extends string | number | boolean | undefined>({
         onClear={() => handleChange(undefined)}
       >
         <SelectValue placeholder={placeholder} />
-        <SelectPrimitive.Icon asChild>
-          <ChevronDownIcon className="size-4 opacity-50" />
-        </SelectPrimitive.Icon>
       </SelectTrigger>
       <SelectContent>
         {options.map((o) => (
@@ -59,7 +56,6 @@ export function FilterSelect<T extends string | number | boolean | undefined>({
           </SelectItem>
         ))}
       </SelectContent>
-
     </Select>
   )
 }

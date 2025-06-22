@@ -1,46 +1,24 @@
 "use client"
 
 import { useEffect, useMemo, useState } from "react"
-import {
-  Table,
-  TableHeader,
-  TableBody,
-  TableRow,
-  TableHead,
-  TableCell,
-} from "@/components/ui/table"
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell, } from "@/components/ui/table"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { RoleDialog } from "@/features/roles/components"
 import type { Role } from "@/features/roles/models/role.model"
 import { getRoles, deleteRole } from "@/features/roles/services/role.service"
-import { Pagination } from "@/models/pagination"
 import { PaginationLimitSelector, Paginator } from "@/components/ui/paginator"
 import { Spin } from "@/components/spin"
 
-import {
-  FiPlus,
-  FiSearch,
-  FiFilter,
-  FiDownload,
-  FiEdit,
-  FiTrash2,
-} from "react-icons/fi"
+import { FiPlus, FiFilter, FiDownload, FiEdit, FiTrash2, } from "react-icons/fi"
 
 import { usePaginationFiltersSort } from "@/hooks/use-pagination-filters-sort"
+
 import { FilterSortBadgeList } from "@/components/FiltersBadgeList"
-import {
-  FilterDrawer,
-  FilterSelect,
-  FilterCheckbox,
-} from "@/components/filters"
+import { FilterDrawer, FilterSelect, } from "@/components/filters"
+import type { FilterDefinition, FilterComponentProps, } from "@/models/filter-definition"
+
 import { z } from "zod"
-import type {
-  FilterDefinition,
-  FilterComponentProps,
-} from "@/models/filter-definition"
-import { Checkbox } from "@/components/ui/checkbox"
-import { Label } from "@radix-ui/react-label"
 
 export default function RolesPage() {
 

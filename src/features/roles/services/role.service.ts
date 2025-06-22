@@ -36,6 +36,8 @@ export async function deleteRole(id: string): Promise<Role> {
   return await fetcher(`/roles/${id}`, { method: 'DELETE' })
 }
 
+      // const { data } = await api.get('/roles/permissions');
+
 export async function getPermissions(): Promise<any> {
   return await fetcher('/roles/permissions', { method: 'GET' })
 }
