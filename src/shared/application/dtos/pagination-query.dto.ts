@@ -26,6 +26,5 @@ export class PaginationQueryDto<TFilters = Record<string, any>, TSort = Record<s
   @Type(() => Object)
   @IsOptional()
   @ValidateNested()
-
   filters?: TFilters;
 }

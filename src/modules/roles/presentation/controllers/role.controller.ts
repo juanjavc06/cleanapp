@@ -35,7 +35,6 @@ export class RoleController {
 
   @Post("")
   async getRoles(@Body() query: PaginationQueryDto<RoleFiltersDto>): Promise<PaginatedResult<Role>> {
-
     return this.roleService.getRoles(query);
   }
 
