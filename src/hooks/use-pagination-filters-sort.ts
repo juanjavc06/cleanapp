@@ -38,6 +38,29 @@ export function usePaginationFiltersSort<T>({
   const toggleUpdate = () => setValueUpdated((prev) => !prev)
 
   const setFilter = useCallback((key: string, value: any, label?: string) => {
+    if (value === undefined) {
+      setPagination((prev) => {
+        const newFilters = { ...(prev.meta.filters || {}) }
+        delete newFilters[key]
+
+        return {
+          ...prev,
+          meta: {
+            ...prev.meta,
+            page: 1,
+            filters: newFilters,
+          },
+        }
+      })
+
+      setControls((prev) =>
+        prev.filter((c) => !(c.key === key && c.type === "filter"))
+      )
+
+      toggleUpdate()
+      return
+    }
+
     setPagination((prev) => ({
       ...prev,
       meta: {
