@@ -66,11 +66,13 @@ export default function RolesPage() {
     editableSelect: z.boolean().optional(),
   })
 
-  const filterDefinitions: FilterDefinition[] = useMemo(() => [
+  const filterDefinitions: FilterDefinition[] = useMemo(
+    () => [
       {
         key: "editableCheckbox",
         label: "Editable",
         value: Boolean(pagination.meta.filters?.editableCheckbox),
+        cleanValueCondition: (val: boolean) => !val,
         Component: (p: FilterComponentProps<boolean>) => (
           <FilterCheckbox {...p} label="Rol editable" />
         ),
@@ -81,6 +83,7 @@ export default function RolesPage() {
         value:
           (pagination.meta.filters?.editableSelect as boolean | undefined) ??
           false,
+        cleanValueCondition: (val: boolean) => !val,
         Component: (p: FilterComponentProps<boolean>) => (
           <FilterSelect<boolean>
             {...p}
