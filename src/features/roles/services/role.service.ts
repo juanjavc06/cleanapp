@@ -4,13 +4,13 @@ import type { CreateRoleDto, UpdateRoleDto } from '../dtos'
 import { Pagination, PaginationMeta } from '@/models/pagination'
 
 
-export async function getRoles(params: PaginationMeta): Promise<Pagination<Role>> {
-  delete params.pages;
-  delete params.total;
+export async function getRoles(body: PaginationMeta): Promise<Pagination<Role>> {
+  delete body.pages;
+  delete body.total;
 
   return await fetcher('/roles', {
-    method: 'GET',
-    params: params
+    method: 'POST',
+    body: body
   });
 }
 

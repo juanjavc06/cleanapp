@@ -8,7 +8,7 @@ export interface PaginationMeta{
 
   search?: string | undefined;
   
-  sort?: Record<string, any>;
+  sorts?: Record<string, any>[];
   filters?: Record<string, any>;
 }
 
