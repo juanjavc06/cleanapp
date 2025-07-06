@@ -55,7 +55,7 @@ describe('UserService', () => {
             name: 'Admin',
             familyName: 'Admin',
             email: 'admin@admin.com',
-            password: 'admin',
+            password: 'hashed',
             avatar: { _id: 'f' },
             color: 'admin',
             rolId: '6840752eb89ff36c4853013e',
@@ -75,7 +75,7 @@ describe('UserService', () => {
         expect(result.name).toBe('Admin');
         expect(result.familyName).toBe('Admin');
         expect(result.email).toBe('admin@admin.com');
-        expect(result.password).toBe('admin');
+        expect(result.password).not.toBe('admin');
         expect(result.avatar).toEqual({ _id: 'f' });
     });
 

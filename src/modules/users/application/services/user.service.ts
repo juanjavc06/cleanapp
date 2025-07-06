@@ -6,6 +6,7 @@ import { PaginationQueryDto } from "src/shared/application/dtos/pagination-query
 import { PaginatedResult } from "src/shared/application/dtos/paginationMeta.dto";
 import { UserFiltersDto } from "../dto/user-filters.dto";
 import { FileService } from "src/modules/storage/application/services/file.service";
+import { hashPassword } from "src/shared/utils/password-hash";
 
 @Injectable()
 export class UserService {
@@ -18,7 +19,10 @@ export class UserService {
     ) {}
 
     async createUser(userProps: UserProps): Promise<User> {
-        return this.userRepository.create(User.create(userProps));
+        const hashed = await hashPassword(userProps.password);
+        return this.userRepository.create(
+            User.create({ ...userProps, password: hashed }),
+        );
     }
 
     async findAllUsers(): Promise<User[]> {
@@ -44,6 +48,9 @@ export class UserService {
         const existingUser = await this.userRepository.findById(id);
         if (!existingUser) {
             throw new NotFoundException(`User ${id} no encontrado`);
+        }
+        if (data.password) {
+            data.password = await hashPassword(data.password);
         }
         const updated = await this.userRepository.update(id, data);
         if (!updated) {

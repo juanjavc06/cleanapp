@@ -50,7 +50,7 @@ describe('AuthService', () => {
   });
 
   it('should login a user', async () => {
-    mockUserRepo.findByEmail.mockResolvedValue({ _id: '1', email: 'a@a.com', password: 'pass', active: true });
+    mockUserRepo.findByEmail.mockResolvedValue({ _id: '1', email: 'a@a.com', password: 'hashed', active: true });
     mockAttemptRepo.findRecentFailed.mockResolvedValue([]);
     mockSessionRepo.create.mockResolvedValue(new Session('s1', '1', new Date(), false, true, 'ip'));
     mockAttemptRepo.create.mockResolvedValue({});
@@ -61,7 +61,7 @@ describe('AuthService', () => {
   });
 
   it('should throw on invalid credentials', async () => {
-    mockUserRepo.findByEmail.mockResolvedValue({ _id: '1', email: 'a@a.com', password: 'pass', active: true });
+    mockUserRepo.findByEmail.mockResolvedValue({ _id: '1', email: 'a@a.com', password: 'hashed', active: true });
     mockAttemptRepo.findRecentFailed.mockResolvedValue([]);
     await expect(service.login({ email: 'a@a.com', password: 'bad' }, 'ip')).rejects.toThrow(UnauthorizedException);
     expect(mockAttemptRepo.create).toHaveBeenCalled();
@@ -87,7 +87,7 @@ describe('AuthService', () => {
 
     const res = await service.updatePassword({ email: 'a@a.com', password: 'new', token: 'h' });
     expect(res).toBe(true);
-    expect(mockUserRepo.update).toHaveBeenCalledWith('1', { password: 'new' });
+    expect(mockUserRepo.update).toHaveBeenCalledWith('1', { password: expect.any(String) });
     expect(mockPasswordRepo.invalidate).toHaveBeenCalled();
   });
 

@@ -12,6 +12,7 @@ import { SessionAttempt } from '../../domain/entities/session-attempt.entity';
 import * as crypto from 'crypto';
 import * as jwt from 'jsonwebtoken';
 import { parseDuration } from '../../../../shared/utils/parse-duration';
+import { comparePassword, hashPassword } from '../../../../shared/utils/password-hash';
 
 @Injectable()
 export class AuthService {
@@ -27,7 +28,8 @@ export class AuthService {
 
         await this.validateAttempts(user?._id ?? null, dto.email, ip);
 
-        if (!user || user.password !== dto.password || user.active === false) {
+        const passwordMatch = user ? await comparePassword(dto.password, user.password) : false;
+        if (!user || !passwordMatch || user.active === false) {
             await this.recordAttempt(user ? String(user._id) : null, dto.email, ip, false);
             throw new UnauthorizedException('Credenciales inválidas');
         }
@@ -154,8 +156,9 @@ export class AuthService {
         const record = await this.passwordForgotRepository.findValidByHash(dto.token);
         if (!record) throw new UnauthorizedException('Token inválido');
 
-        user.password = dto.password;
-        await this.userRepository.update(String(user._id), { password: dto.password });
+        const hashed = await hashPassword(dto.password);
+        user.password = hashed;
+        await this.userRepository.update(String(user._id), { password: hashed });
         await this.passwordForgotRepository.invalidate(String(record._id));
         return true;
     }
