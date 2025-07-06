@@ -68,7 +68,7 @@ describe('UserRepository', () => {
         expect(user.name).toBe('Admin');
         expect(user.familyName).toBe('Admin');
         expect(user.email).toBe('admin@admin.com');
-        expect(user.password).toBe('admin');
+        expect(user.password).not.toBe('admin');
     })
 
     it('Debe encontrar todos los usuarios', async () => {

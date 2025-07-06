@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 import { RoleSchema } from '../modules/roles/infrastructure/database/schemas/role.schema';
 import { UserSchema } from '../modules/users/infrastructure/database/schemas/user.schema';
+import { hashPassword } from '../shared/utils/password-hash';
 
 async function seed() {
   const uri = process.env.MONGO_URI ?? 'mongodb://localhost/leadconnect';
@@ -34,7 +35,7 @@ async function seed() {
       name: 'Admin',
       familyName: 'Root',
       email: 'juan.javc06@gmail.com',
-      password: '123456',
+      password: await hashPassword('123456'),
       color: 'red',
       rolId: admin?._id,
     },
@@ -42,7 +43,7 @@ async function seed() {
       name: 'John',
       familyName: 'Doe',
       email: 'juan.javc06@gmail.com',
-      password: '123456',
+      password: await hashPassword('123456'),
       color: 'blue',
       rolId: userRole?._id,
     },
