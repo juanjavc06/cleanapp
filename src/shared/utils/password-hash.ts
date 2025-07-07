@@ -1,5 +1,6 @@
-import bcrypt from 'bcryptjs';
+// import bcrypt from 'bcryptjs';
 
+import * as bcrypt from 'bcrypt';
 const rounds = parseInt(process.env.PASSWORD_SALT_ROUNDS ?? '10', 10);
 const pepper = process.env.PASSWORD_PEPPER ?? '';
 

@@ -8,6 +8,10 @@ SECRET_TIME_VALID = '168h'
 SECRET_REFRESH_TIME_VALID = '168h'
 SECRET = 'b7h+=c.tGdx5FT[km%({Njz#6*_-@E'
 
+
+PASSWORD_PEPPER='b7h+=c.tGdx5FT[km%({Njz#6*_-@E'
+PASSWORD_SALT_ROUNDS=14
+
 HOST = 'http://localhost:4000'
 URL = 'http://localhost:5173'
 
@@ -25,6 +29,3 @@ MINIO_ACCESS_KEY=minio
 MINIO_SECRET_KEY=minio123
 MINIO_PUBLIC_URL=http://localhost:9000
 BASE_STORAGE_URL=http://localhost:9000
-
-PASSWORD_PEPPER=change_me
-PASSWORD_SALT_ROUNDS=10
