@@ -28,7 +28,7 @@ export function usePaginationFiltersSort<T>({
     meta: {
       page: initialPage,
       limit: initialLimit,
-      sorts: [], // ahora es un arreglo
+      sorts: [],
       filters: {},
     },
   })
@@ -73,12 +73,10 @@ export function usePaginationFiltersSort<T>({
     toggleUpdate()
   }, [])
 
-
   const setSort = useCallback((key: string, direction: 1 | -1 | undefined, label?: string) => {
     setPagination((prevPag) => {
       let newSorts: SortEntry[] = [...(prevPag.meta.sorts || [])]
 
-      // elimina si es undefined
       newSorts = newSorts.filter((s) => !s.hasOwnProperty(key))
 
       if (direction !== undefined) newSorts.push({ [key]: direction })
@@ -105,7 +103,6 @@ export function usePaginationFiltersSort<T>({
     toggleUpdate()
   }, [])
 
-
   const removeControl = useCallback((key: string, type: ControlType) => {
     setPagination((prev) => {
       const newFilters = { ...(prev.meta.filters || {}) }
@@ -128,21 +125,16 @@ export function usePaginationFiltersSort<T>({
     toggleUpdate()
   }, [])
 
-  const changePage = (page: number) => {
+  const updatePagination = useCallback((updates: Partial<Pagination<T>["meta"]>) => {
     setPagination((prev) => ({
       ...prev,
-      meta: { ...prev.meta, page },
+      meta: {
+        ...prev.meta,
+        ...updates,
+      },
     }))
     toggleUpdate()
-  }
-
-  const changeLimit = (limit: number) => {
-    setPagination((prev) => ({
-      ...prev,
-      meta: { ...prev.meta, limit, page: 1 },
-    }))
-    toggleUpdate()
-  }
+  }, [])
 
   return {
     pagination,
@@ -151,8 +143,7 @@ export function usePaginationFiltersSort<T>({
     setFilter,
     setSort,
     removeControl,
-    changePage,
-    changeLimit,
+    updatePagination,
     valueUpdated,
   }
 }

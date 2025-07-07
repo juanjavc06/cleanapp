@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { PaginationLimitSelector, Paginator } from "@/components/ui/paginator"
 import { Spin } from "@/components/spin"
-import { FiFilter, FiDownload } from "react-icons/fi"
+import { FiFilter, FiDownload, FiUserPlus } from "react-icons/fi"
 
 import { usePaginationFiltersSort } from "@/hooks/use-pagination-filters-sort"
 import { FilterSortBadgeList } from "@/components/FiltersBadgeList"
@@ -24,6 +24,8 @@ import type { User } from "@/features/users/models/user.model"
 import { getUsers, exportUsers } from "@/features/users/services/user.service"
 
 import { z } from "zod"
+import { Avatar } from "@radix-ui/react-avatar"
+import { UserDialog } from "@/features/users/components"
 
 export default function UsuariosPage() {
   const {
@@ -34,18 +36,24 @@ export default function UsuariosPage() {
     setFilter,
     setSort,
     removeControl,
-    changePage,
-    changeLimit,
+    // changePage,
+    updatePagination
+    // changeLimit,
   } = usePaginationFiltersSort<User>()
 
   const { sorts, filters } = pagination.meta
 
   const [loading, setLoading] = useState(false)
+  const [userId, setUserId] = useState<string | undefined>()
+
+  const [dialogUserOpen, setDialogUserOpen] = useState(false)
   const [drawerOpen, setDrawerOpen] = useState(false)
 
   const filterSchema = z.object({
     active: z.boolean().optional(),
   })
+
+
 
   const filterDefinitions: FilterDefinition[] = useMemo(
     () => [
@@ -116,6 +124,8 @@ export default function UsuariosPage() {
     }
   }
 
+
+
   return (
     <Spin spinning={loading} fullscreen>
       <div className="space-y-4">
@@ -137,33 +147,95 @@ export default function UsuariosPage() {
               Exportar
             </Button>
           </div>
+          <div className="flex items-center gap-2 w-full sm:w-auto">
+            <Button variant="outline" onClick={() => setDialogUserOpen(true)}>
+              <FiUserPlus className="mr-2" />
+              Agregar Usuario
+            </Button>
+          </div>
         </div>
         <FilterSortBadgeList controls={controls} onRemove={removeControl} />
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className="cursor-pointer select-none" onClick={() => handleSort('name')}>
+              <TableHead
+                className="cursor-pointer select-none"
+                onClick={() => handleSort('name')}
+              >
                 Nombre
                 {sorts ? (sorts['name'] === 'asc' ? ' ▲' : sorts['name'] === 'desc' ? ' ▼' : '') : ''}
               </TableHead>
-              <TableHead className="cursor-pointer select-none" onClick={() => handleSort('email')}>
+              <TableHead
+                className="cursor-pointer select-none"
+                onClick={() => handleSort('familyName')}
+              >
+                Apellido
+                {sorts ? (sorts['familyName'] === 'asc' ? ' ▲' : sorts['familyName'] === 'desc' ? ' ▼' : '') : ''}
+              </TableHead>
+              <TableHead
+                className="cursor-pointer select-none"
+                onClick={() => handleSort('email')}
+              >
                 Email
                 {sorts ? (sorts['email'] === 'asc' ? ' ▲' : sorts['email'] === 'desc' ? ' ▼' : '') : ''}
+              </TableHead>
+              <TableHead
+                className="cursor-pointer select-none"
+                onClick={() => handleSort('active')}
+              >
+                Estatus
+                {sorts ? (sorts['active'] === 'asc' ? ' ▲' : sorts['active'] === 'desc' ? ' ▼' : '') : ''}
+              </TableHead>
+              <TableHead
+                className="cursor-pointer select-none"
+                onClick={() => handleSort('active')}
+              >
+                Acciones
               </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {pagination.data.map((u) => (
               <TableRow key={u._id}>
-                <TableCell>{u.name} {u.familyName}</TableCell>
+                <TableCell>
+                  <Avatar />
+                  {u.name}
+                </TableCell>
+                <TableCell>{u.familyName}</TableCell>
                 <TableCell>{u.email}</TableCell>
+                <TableCell>{u.active ? "Activo" : "Inactivo"}</TableCell>
+                <TableCell className="flex gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="rounded-sm"
+                    onClick={() => {
+                      setDialogUserOpen(true);
+                      setUserId(u._id)
+                    }}
+                    title="Editar usuario"
+                  >
+                    Editar
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="rounded-sm"
+                    onClick={() => handleExport('csv')}
+                    title="Exportar usuario"
+                  >
+                    <FiUserPlus />
+                  </Button>
+                </TableCell>
+
+
               </TableRow>
             ))}
           </TableBody>
         </Table>
         <div className="flex justify-between">
-          <PaginationLimitSelector value={pagination.meta.limit} onChange={changeLimit} />
-          <Paginator className="justify-end" meta={pagination.meta} onChangePage={changePage} />
+          <PaginationLimitSelector value={pagination.meta.limit} onChange={limit => updatePagination({limit: limit})} />
+          <Paginator className="justify-end" meta={pagination.meta} onChangePage={page => updatePagination({page: page})} />
         </div>
         <FilterDrawer
           title="Filtros"
@@ -174,6 +246,18 @@ export default function UsuariosPage() {
           onChange={handleFilterChange}
           onClear={handleClear}
         />
+        <UserDialog
+          open={dialogUserOpen}
+          onOpenChange={() => {
+            setDialogUserOpen(false)
+            setUserId(undefined)
+          }}
+          userId={userId}
+          onSaved={(user: User) => {
+            loadUsers()
+          }}
+        />
+
       </div>
     </Spin>
   )

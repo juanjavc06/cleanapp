@@ -1,13 +1,13 @@
 export interface User {
-  _id: string; // ID generado por MongoDB
+  _id: string;
   name: string;
   familyName?: string;
   email: string;
-  password?: string; // Usualmente no se envía al frontend, pero lo dejamos opcional
+  password?: string;
   avatar?: any;
   color?: string;
   active: boolean;
-  rolId: string; // ID de la referencia al rol
-  createdAt: string; // timestamps de Mongoose
+  rolId: string;
+  createdAt: string;
   updatedAt: string;
 }

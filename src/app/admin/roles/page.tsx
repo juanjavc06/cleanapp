@@ -25,13 +25,13 @@ export default function RolesPage() {
   const {
     valueUpdated,
     pagination,
+
+    updatePagination,
     setPagination,
     controls,
     setFilter,
     setSort,
     removeControl,
-    changePage,
-    changeLimit,
   } = usePaginationFiltersSort<Role>()
 
   const { sorts, filters } = pagination.meta
@@ -192,12 +192,12 @@ export default function RolesPage() {
         <div className="flex justify-between">
           <PaginationLimitSelector
             value={pagination.meta.limit}
-            onChange={changeLimit}
+            onChange={limit => updatePagination({limit: limit})}
           />
           <Paginator
             className="justify-end"
             meta={pagination.meta}
-            onChangePage={changePage}
+            onChangePage={page => updatePagination({page: page})}
           />
         </div>
 
