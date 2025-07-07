@@ -21,6 +21,11 @@ import type { CreateUserDto, UpdateUserDto } from '../dtos'
 import { getRoles } from '@/features/roles/services/role.service' // Asumiendo que tienes este método
 import type { Role } from '@/features/roles/models/role.model'
 
+
+import { toast } from "sonner"
+import { showError } from '@/components/showError'
+
+
 interface UserDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
@@ -50,15 +55,13 @@ export function UserDialog({
     setLoading(true)
     try {
       let saved: User
-      if (userId) {
-        saved = await updateUser(userId, data as UpdateUserDto)
-      } else {
-        saved = await createUser(data as CreateUserDto)
-      }
-      onSaved?.(saved)
-      onOpenChange(false)
+
+      if (userId)  saved = await updateUser(userId, data as UpdateUserDto)
+      else saved = await createUser(data as CreateUserDto)
+
+      if (onSaved) onSaved!(saved);      
     } catch (e) {
-      console.error(e)
+      toast.error(showError(e));
     } finally {
       setLoading(false)
     }

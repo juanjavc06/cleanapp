@@ -63,9 +63,9 @@ export function SelectRol({
         <Button
           variant="outline"
           role="combobox"
-          className="w-full justify-between"
+          className={"w-full justify-between "}
         >
-          {selectedRole?.name ?? "Selecciona un rol"}
+          {selectedRole?.name ?? <div className="opacity-20">Administrador General</div>}
         </Button>
       </PopoverTrigger>
       <PopoverContent
@@ -125,6 +125,7 @@ export function SelectRol({
           </div>
         </Command>
       </PopoverContent>
+      
     </Popover>
   )
 }

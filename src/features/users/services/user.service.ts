@@ -17,11 +17,30 @@ export async function getUserById(id: string): Promise<User> {
 }
 
 export async function createUser(payload: Partial<User>): Promise<User> {
-  return await fetcher("/users", {
+  const formData = new FormData()
+
+  if (payload.name) formData.append("name", payload.name)
+  if (payload.familyName) formData.append("familyName", payload.familyName)
+
+  if (payload.email) formData.append("email", payload.email)
+  if (payload.password) formData.append("password", payload.password)
+  
+  if (payload.color) formData.append("color", payload.color)
+  if (typeof payload.active === "boolean") formData.append("active", String(payload.active))
+  
+  if (payload.rolId) formData.append("rolId", payload.rolId)
+
+  // Subir avatar si existe
+  if (payload.avatar) {
+    formData.append("avatar", payload.avatar)
+  }
+
+  return await fetcher("/users/create", {
     method: "POST",
-    body: JSON.stringify(payload),
+    body: formData,
   })
 }
+
 
 export async function updateUser(id: string, payload: Partial<User>): Promise<User> {
   return await fetcher(`/users/${id}`, {

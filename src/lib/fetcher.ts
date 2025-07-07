@@ -1,5 +1,5 @@
 export interface FetcherOptions extends Omit<RequestInit, 'body' | 'headers'> {
-  body?: Record<string, any> | string
+  body?: BodyInit | Record<string, any>
   params?: Record<string, any>
   headers?: HeadersInit
 }
@@ -12,17 +12,31 @@ export async function fetcher<T = any>(
 
 
   // Preparar headers
+  const isFormData = typeof FormData !== 'undefined' && options.body instanceof FormData
+  const isPlainObject = typeof options.body === 'object' && !(options.body instanceof FormData)
+
+
   const headers: HeadersInit = {
-    "Content-Type": "application/json",
-    ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    ...options.headers,
-  }
+  ...(token ? { Authorization: `Bearer ${token}` } : {}),
+  ...options.headers, // primero el usuario
+
+  // Si NO es FormData, pon Content-Type. Si es FormData, no toques nada.
+  ...(!isFormData && !options.headers?.['Content-Type']
+    ? { 'Content-Type': 'application/json' }
+    : {}),
+}
+
+  
+  // Preparar body
+  const body: BodyInit | undefined =
+    isFormData
+      ? options.body as FormData
+      : isPlainObject
+        ? JSON.stringify(options.body)
+        : options.body as BodyInit | undefined
 
   // Construir query string
   const query = options.params ? '?' + new URLSearchParams(flattenParams(options.params)).toString() : ''
-
-  // Preparar body
-  const body = options.body && typeof options.body !== 'string' ? JSON.stringify(options.body) : options.body
 
   const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}${url}${query}`, {
     ...options,
@@ -63,4 +77,3 @@ export function flattenParams(obj: Record<string, any>, prefix = ''): Record<str
 
   return result
 }
- 

@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { PaginationLimitSelector, Paginator } from "@/components/ui/paginator"
 import { Spin } from "@/components/spin"
-import { FiFilter, FiDownload, FiUserPlus } from "react-icons/fi"
+import { FiFilter, FiDownload, FiUserPlus, FiEdit, FiTrash } from "react-icons/fi"
 
 import { usePaginationFiltersSort } from "@/hooks/use-pagination-filters-sort"
 import { FilterSortBadgeList } from "@/components/FiltersBadgeList"
@@ -26,6 +26,14 @@ import { getUsers, exportUsers } from "@/features/users/services/user.service"
 import { z } from "zod"
 import { Avatar } from "@radix-ui/react-avatar"
 import { UserDialog } from "@/features/users/components"
+
+import { MdOutlinePassword } from "react-icons/md";
+
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 
 export default function UsuariosPage() {
   const {
@@ -128,6 +136,7 @@ export default function UsuariosPage() {
 
   return (
     <Spin spinning={loading} fullscreen>
+      { }
       <div className="space-y-4">
         <h1 className="text-xl font-semibold">Usuarios</h1>
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
@@ -187,7 +196,7 @@ export default function UsuariosPage() {
                 {sorts ? (sorts['active'] === 'asc' ? ' ▲' : sorts['active'] === 'desc' ? ' ▼' : '') : ''}
               </TableHead>
               <TableHead
-                className="cursor-pointer select-none"
+                className="cursor-pointer select-none text-end"
                 onClick={() => handleSort('active')}
               >
                 Acciones
@@ -204,15 +213,50 @@ export default function UsuariosPage() {
                 <TableCell>{u.familyName}</TableCell>
                 <TableCell>{u.email}</TableCell>
                 <TableCell>{u.active ? "Activo" : "Inactivo"}</TableCell>
-                <TableCell className="flex gap-2">
-                  <Button
+                <TableCell className="flex gap-2 justify-end">
+                  <Tooltip >
+                    <TooltipContent >
+                      Editar el Usuario
+                    </TooltipContent>
+                    <TooltipTrigger>
+                      <Button
+                        onClick={() => {
+                          setDialogUserOpen(true);
+                          setUserId(u._id)
+                        }}
+                        variant="outline" size="icon" className="size-8">
+                        <FiEdit />
+                      </Button></TooltipTrigger>
+                  </Tooltip>
+
+                  <Tooltip >
+                    <TooltipTrigger>
+                      <Button variant="outline" size="icon" className="size-8">
+                        <MdOutlinePassword />
+                      </Button></TooltipTrigger>
+                    <TooltipContent >
+                      Recuperar la Contraseña
+                    </TooltipContent>
+                  </Tooltip>
+                  <Tooltip >
+                    <TooltipTrigger>
+                      <Button variant="outline" size="icon" className="size-8">
+                        <FiTrash />
+                      </Button></TooltipTrigger>
+                    <TooltipContent >
+                      Eliminar el Usuario
+                    </TooltipContent>
+                  </Tooltip>
+                  {/* 
+                  <Button variant="outline" size="icon" className="size-8">
+                    <FiEdit />
+                  </Button> */}
+
+                  {/* <Button
                     variant="outline"
                     size="sm"
                     className="rounded-sm"
-                    onClick={() => {
-                      setDialogUserOpen(true);
-                      setUserId(u._id)
-                    }}
+
                     title="Editar usuario"
                   >
                     Editar
@@ -225,7 +269,7 @@ export default function UsuariosPage() {
                     title="Exportar usuario"
                   >
                     <FiUserPlus />
-                  </Button>
+                  </Button> */}
                 </TableCell>
 
 
@@ -234,8 +278,8 @@ export default function UsuariosPage() {
           </TableBody>
         </Table>
         <div className="flex justify-between">
-          <PaginationLimitSelector value={pagination.meta.limit} onChange={limit => updatePagination({limit: limit})} />
-          <Paginator className="justify-end" meta={pagination.meta} onChangePage={page => updatePagination({page: page})} />
+          <PaginationLimitSelector value={pagination.meta.limit} onChange={limit => updatePagination({ limit: limit })} />
+          <Paginator className="justify-end" meta={pagination.meta} onChangePage={page => updatePagination({ page: page })} />
         </div>
         <FilterDrawer
           title="Filtros"
@@ -255,6 +299,8 @@ export default function UsuariosPage() {
           userId={userId}
           onSaved={(user: User) => {
             loadUsers()
+            setDialogUserOpen(false)
+
           }}
         />
 

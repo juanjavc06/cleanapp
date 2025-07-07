@@ -1,7 +1,10 @@
 export interface CreateUserDto {
-  name: string
-  description?: string
-  editable?: boolean
-  type?: number
-  permissions: string[]
+  name: string;
+  familyName?: string;
+  email: string;
+  password?: string;
+  avatar?: any;
+  color?: string;
+  active: boolean;
+  rolId: string;
 }

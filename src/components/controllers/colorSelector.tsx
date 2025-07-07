@@ -13,11 +13,13 @@ interface ColorPickerPopoverProps {
 export function ColorPickerPopover({ value = "#000000", onChange }: ColorPickerPopoverProps) {
   const [open, setOpen] = useState(false)
 
+
+  // console.log("value",value);
   return (
     <Popover open={open} onOpenChange={setOpen} >
       <PopoverTrigger asChild >
-        <Avatar className="cursor-pointer border" style={{ backgroundColor: value }}>
-          <AvatarFallback>U</AvatarFallback>
+        <Avatar className="cursor-pointer border" style={{ background: `${value}`}}>
+          {/* <AvatarFallback>U</AvatarFallback> */}
         </Avatar>
       </PopoverTrigger>
       <PopoverContent className="w-auto p-2">
