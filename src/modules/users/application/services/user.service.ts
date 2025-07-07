@@ -20,23 +20,18 @@ export class UserService {
         private readonly avatarLocation: string,
     ) {}
 
-    async createUser(userProps: Omit<UserProps, 'avatar'> & { avatar?: File | FileMetaDto }): Promise<User> {
+    async createUser(userProps: UserProps, file?: Express.Multer.File): Promise<User> {
         const hashed = await hashPassword(userProps.password);
-        let avatar = userProps.avatar as any;
-        if (avatar && !(avatar instanceof File)) {
-            avatar = File.create({
-                _id: (avatar as FileMetaDto).id,
-                bucket: avatar.bucket,
-                key: avatar.key,
-                originalName: avatar.originalName,
-                extension: avatar.extension,
-                size: avatar.size,
-                url: avatar.url,
-            });
-        }
-        return this.userRepository.create(
-            User.create({ ...userProps, password: hashed, avatar }),
+
+        let userCreated = await this.userRepository.create(
+            User.create({ ...userProps, password: hashed, }),
         );
+
+        if (file != null) {
+            const userAvatar = await this.setAvatar(userCreated._id, file);
+            userCreated.avatar = userAvatar?.avatar ?? null
+        }
+        return userCreated;
     }
 
     async findAllUsers(): Promise<User[]> {

@@ -1,4 +1,4 @@
-import { Controller, Post, HttpCode, HttpStatus, Body, Get, Param, Put, Delete, Query, UploadedFile, UseInterceptors, Res, ConflictException } from "@nestjs/common";
+import { Controller, Post, HttpCode, HttpStatus, Body, Get, Param, Put, Delete, Query, UploadedFile, UseInterceptors, Res, ConflictException, BadRequestException } from "@nestjs/common";
 import { ParseObjectIdPipe } from "@nestjs/mongoose";
 import { FileInterceptor } from "@nestjs/platform-express";
 import { Response } from 'express';
@@ -12,6 +12,10 @@ import { User } from "../../domain/entities/user.entity";
 import { UserService } from "../../application/services/user.service";
 import { CreateUserDto } from "../../application/dto/create-user.dto";
 import { UpdateUserDto } from "../../application/dto/update-user.dto";
+// import { plainToInstance } from "class-transformer";
+// import { validate } from "class-validator";
+import { validate } from 'class-validator'
+import { plainToInstance } from 'class-transformer'
 
 @Controller('users')
 export class UserController {
@@ -27,9 +31,12 @@ export class UserController {
 
     @Post('/create')
     @HttpCode(HttpStatus.CREATED)
-    createUser(@Body() userProps: CreateUserDto) {
-        
-        return this.userService.createUser(userProps);
+    @UseInterceptors(FileInterceptor('avatar')) // 👈 importante
+    async createUser(
+        @UploadedFile() avatar: Express.Multer.File,
+        @Body() createdUser: CreateUserDto,
+    ) {
+        return this.userService.createUser(createdUser, avatar);
     }
 
     @Get(':id')
@@ -63,6 +70,8 @@ export class UserController {
     @UseInterceptors(FileInterceptor('avatar'))
     setAvatar(@Param('id', ParseObjectIdPipe) id: string, @UploadedFile() file: Express.Multer.File) {
         if (!file) throw new ConflictException('Es necesario indicar el avatar');
+
+
         return this.userService.setAvatar(id, file);
     }
 
