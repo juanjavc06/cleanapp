@@ -20,7 +20,7 @@ export class UserService {
         private readonly avatarLocation: string,
     ) {}
 
-    async createUser(userProps: UserProps | (UserProps & { avatar?: FileMetaDto })): Promise<User> {
+    async createUser(userProps: Omit<UserProps, 'avatar'> & { avatar?: File | FileMetaDto }): Promise<User> {
         const hashed = await hashPassword(userProps.password);
         let avatar = userProps.avatar as any;
         if (avatar && !(avatar instanceof File)) {
@@ -58,7 +58,7 @@ export class UserService {
     }
 
 
-    async updateUser(id: string, data: Partial<UserProps> | { avatar?: FileMetaDto }): Promise<User | null> {
+    async updateUser(id: string, data: Partial<Omit<UserProps, 'avatar'> & { avatar?: File | FileMetaDto }>): Promise<User | null> {
         const existingUser = await this.userRepository.findById(id);
         if (!existingUser) {
             throw new NotFoundException(`User ${id} no encontrado`);
