@@ -1,6 +1,7 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 
-import { Document, isValidObjectId, SchemaTypes, Types } from 'mongoose';
+import { Document, SchemaTypes, Types } from 'mongoose';
+import { SharedFileSchema, SharedFileSchemaClass } from 'src/shared/schemas/file-meta.schema';
 
 
 // public name: string,
@@ -29,8 +30,8 @@ export class UserSchemaClass {
     password: string;
     
 
-    @Prop({ type: SchemaTypes.Mixed })
-    avatar?: any;
+    @Prop({ type: SharedFileSchema })
+    avatar?: SharedFileSchemaClass;
 
     @Prop({ type: String })
     color?: string;

@@ -8,8 +8,9 @@ import {
   IsObject,
   IsEmail,
   isObject,
-} from 'class-validator';
+  } from 'class-validator';
 import { Type } from 'class-transformer';
+import { FileMetaDto } from 'src/shared/application/dtos/file-meta.dto';
 
 type Permissions = boolean | Map<string, Permissions>;
 
@@ -28,7 +29,9 @@ export class CreateUserDto {
   password: string;
 
   @IsOptional()
-  avatar?: any;
+  @ValidateNested()
+  @Type(() => FileMetaDto)
+  avatar?: FileMetaDto;
 
   @IsString()
   color: string;

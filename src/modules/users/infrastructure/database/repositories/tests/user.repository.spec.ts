@@ -10,6 +10,7 @@ import { getConnectionToken } from "@nestjs/mongoose";
 import { MongoUserRepository } from "../user.repository";
 import { User } from "../../../../domain/entities/user.entity";
 import { UserRepository } from "src/modules/users/domain/repositories/user.repository";
+import { File } from "src/modules/storage/domain/entities/file.entity";
 
 
 describe('UserRepository', () => {
@@ -53,12 +54,20 @@ describe('UserRepository', () => {
 
     //Debe crear un usuario
     it('Debe crear un usuario', async () => {
+        const avatar = File.create({
+            bucket: 'b',
+            key: 'k',
+            originalName: 'a.png',
+            extension: 'png',
+            size: 1,
+            url: '/a.png',
+        });
         const user = await repository.create(User.create({
             name: 'Admin',
             familyName: 'Admin',
             email: 'admin@admin.com',
             password: 'admin',
-            // avatar: 'admin',
+            avatar,
             color: 'admin',
             rolId: '6840752eb89ff36c4853013e',
         }));
@@ -69,6 +78,7 @@ describe('UserRepository', () => {
         expect(user.familyName).toBe('Admin');
         expect(user.email).toBe('admin@admin.com');
         expect(user.password).not.toBe('admin');
+        expect((user.avatar as any).bucket).toBe('b');
     })
 
     it('Debe encontrar todos los usuarios', async () => {
