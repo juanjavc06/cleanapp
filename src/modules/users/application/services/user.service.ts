@@ -9,6 +9,7 @@ import { PaginatedResult } from "src/shared/application/dtos/paginationMeta.dto"
 import { UserFiltersDto } from "../dto/user-filters.dto";
 import { FileService } from "src/modules/storage/application/services/file.service";
 import { hashPassword } from "src/shared/utils/password-hash";
+import { UserAlreadyExistsError } from "../../domain/errors/userAlreadyExists.error";
 
 @Injectable()
 export class UserService {
@@ -21,6 +22,9 @@ export class UserService {
     ) {}
 
     async createUser(userProps: UserProps, file?: Express.Multer.File): Promise<User> {
+        let userExists = await this.userRepository.findByEmail(userProps.email);
+        if (userExists != null) throw new ConflictException(new UserAlreadyExistsError().message)
+        
         const hashed = await hashPassword(userProps.password);
 
         let userCreated = await this.userRepository.create(
@@ -61,6 +65,7 @@ export class UserService {
         if (data.password) {
             data.password = await hashPassword(data.password);
         }
+
         let avatar = (data as any).avatar;
         if (avatar && !(avatar instanceof File)) {
             avatar = File.create({
@@ -79,6 +84,7 @@ export class UserService {
             throw new NotFoundException(`No se pudo actualizar el usuario ${id}`);
         }
         return updated;
+
     }
 
 
