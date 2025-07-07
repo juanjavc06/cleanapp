@@ -28,6 +28,7 @@ export class UserController {
     @Post('/create')
     @HttpCode(HttpStatus.CREATED)
     createUser(@Body() userProps: CreateUserDto) {
+        
         return this.userService.createUser(userProps);
     }
 
