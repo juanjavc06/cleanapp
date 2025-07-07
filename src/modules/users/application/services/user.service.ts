@@ -79,7 +79,7 @@ export class UserService {
             });
             (data as any).avatar = avatar;
         }
-        const updated = await this.userRepository.update(id, data);
+        const updated = await this.userRepository.update(id, data as Partial<User>);
         if (!updated) {
             throw new NotFoundException(`No se pudo actualizar el usuario ${id}`);
         }
