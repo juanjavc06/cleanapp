@@ -1,6 +1,8 @@
 import { Injectable, NotFoundException, Inject, ConflictException } from "@nestjs/common";
 import { User } from "../../domain/entities/user.entity";
 import { UserProps } from "../../domain/interfaces/user-props.interface";
+import { File } from "src/modules/storage/domain/entities/file.entity";
+import { FileMetaDto } from "src/shared/application/dtos/file-meta.dto";
 import { UserRepository } from "../../domain/repositories/user.repository";
 import { PaginationQueryDto } from "src/shared/application/dtos/pagination-query.dto";
 import { PaginatedResult } from "src/shared/application/dtos/paginationMeta.dto";
@@ -18,10 +20,22 @@ export class UserService {
         private readonly avatarLocation: string,
     ) {}
 
-    async createUser(userProps: UserProps): Promise<User> {
+    async createUser(userProps: UserProps | (UserProps & { avatar?: FileMetaDto })): Promise<User> {
         const hashed = await hashPassword(userProps.password);
+        let avatar = userProps.avatar as any;
+        if (avatar && !(avatar instanceof File)) {
+            avatar = File.create({
+                _id: (avatar as FileMetaDto).id,
+                bucket: avatar.bucket,
+                key: avatar.key,
+                originalName: avatar.originalName,
+                extension: avatar.extension,
+                size: avatar.size,
+                url: avatar.url,
+            });
+        }
         return this.userRepository.create(
-            User.create({ ...userProps, password: hashed }),
+            User.create({ ...userProps, password: hashed, avatar }),
         );
     }
 
@@ -44,13 +58,26 @@ export class UserService {
     }
 
 
-    async updateUser(id: string, data: Partial<UserProps>): Promise<User | null> {
+    async updateUser(id: string, data: Partial<UserProps> | { avatar?: FileMetaDto }): Promise<User | null> {
         const existingUser = await this.userRepository.findById(id);
         if (!existingUser) {
             throw new NotFoundException(`User ${id} no encontrado`);
         }
         if (data.password) {
             data.password = await hashPassword(data.password);
+        }
+        let avatar = (data as any).avatar;
+        if (avatar && !(avatar instanceof File)) {
+            avatar = File.create({
+                _id: (avatar as FileMetaDto).id,
+                bucket: avatar.bucket,
+                key: avatar.key,
+                originalName: avatar.originalName,
+                extension: avatar.extension,
+                size: avatar.size,
+                url: avatar.url,
+            });
+            (data as any).avatar = avatar;
         }
         const updated = await this.userRepository.update(id, data);
         if (!updated) {
