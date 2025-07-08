@@ -1,10 +1,12 @@
+import { FileModel } from "@/models/file";
+
 export interface User {
   _id: string;
   name: string;
   familyName?: string;
   email: string;
   password?: string;
-  avatar?: any;
+  avatar?: FileModel;
   color?: string;
   active: boolean;
   rolId: string;

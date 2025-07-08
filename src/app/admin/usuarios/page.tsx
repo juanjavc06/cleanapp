@@ -34,6 +34,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
+import { AvatarUser } from "@/features/users/components/avatar-user"
 
 export default function UsuariosPage() {
   const {
@@ -168,6 +169,11 @@ export default function UsuariosPage() {
           <TableHeader>
             <TableRow>
               <TableHead
+                // className="cursor-pointer select-none"
+                // onClick={() => handleSort('name')}
+              >
+              </TableHead>
+              <TableHead
                 className="cursor-pointer select-none"
                 onClick={() => handleSort('name')}
               >
@@ -207,7 +213,9 @@ export default function UsuariosPage() {
             {pagination.data.map((u) => (
               <TableRow key={u._id}>
                 <TableCell>
-                  <Avatar />
+                  <AvatarUser user={u} />
+                </TableCell>
+                <TableCell>
                   {u.name}
                 </TableCell>
                 <TableCell>{u.familyName}</TableCell>
