@@ -7,11 +7,16 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
-import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select"
+// import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select"
 import type { User } from "../models/user.model"
 import { ColorPickerPopover } from "@/components/controllers/colorSelector"
-import { SelectRol } from "@/features/roles/components/controllers/selectRoles"
+// import { SelectRol } from "@/features/roles/components/controllers/selectRoles"
 import { DialogFooter } from "@/components/ui/dialog"
+
+import {Role} from "@/features/roles/models/role.model"
+import { Select } from "@/components/select"
+import { RoleSelectAdapter } from "@/features/roles/components/controllers/selectRoles"
+
 
 const schema = z.object({
   name: z.string().min(2, { message: "El nombre es obligatorio" }),
@@ -177,16 +182,15 @@ export function UserForm({ user, onSubmit, loading, }: UserFormProps) {
           name="rolId"
           control={control}
           render={({ field }) => (
-            <SelectRol
+            <Select<Role>
+              adapter={RoleSelectAdapter}
               value={field.value}
               onChange={field.onChange}
-              onAddRole={() => {
-                // abrir modal de nuevo rol
-                console.log("Agregar nuevo rol")
+              onAdd={() => {
+                // abrirModal()
               }}
               onOptionClick={(action, id) => {
-                console.log(`Acción: ${action} sobre rol ${id}`)
-                // abrir edición o eliminar
+                // handleAction(action, id)
               }}
             />
           )}
