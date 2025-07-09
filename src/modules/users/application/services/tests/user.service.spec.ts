@@ -58,7 +58,7 @@ describe('UserService', () => {
             password: 'hashed',
             avatar: { _id: 'f' },
             color: 'admin',
-            rolId: '6840752eb89ff36c4853013e',
+            rol_id: '6840752eb89ff36c4853013e',
          });
         const result = await service.createUser(
             <UserProps>{
@@ -68,7 +68,7 @@ describe('UserService', () => {
                 password: 'admin',
                 avatar: { _id: 'f' },
                 color: 'admin',
-                rolId: '6840752eb89ff36c4853013e',
+                rol_id: '6840752eb89ff36c4853013e',
             },
         );
         expect(result._id).toBe('6840752eb89ff36c4853013e');
@@ -184,7 +184,7 @@ describe('UserService', () => {
     //         password: 'admin',
     //         avatar: 'admin',
     //         color: 'admin',
-    //         rolId: '1',
+    //         rol_id: '1',
     //     })))
     //     // .rejects.toThrow(
     //     //     'El usuario ya existe'
@@ -201,7 +201,7 @@ describe('UserService', () => {
     //             password: 'admin',
     //             avatar: 'admin',
     //             color: 'admin',
-    //             rolId: '64d6d6d6d6d6d6d6d6d6d6d6',
+    //             rol_id: '64d6d6d6d6d6d6d6d6d6d6d6',
     //         }
     //     );
 

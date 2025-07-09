@@ -199,7 +199,7 @@ Content-Type: application/json
   "email": "user@example.com",
   "password": "pass",
   "color": "#ff0000",
-  "rolId": "id-rol"
+  "rol_id": "id-rol"
 }
 ```
 **Respuesta exitosa**

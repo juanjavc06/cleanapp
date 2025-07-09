@@ -38,7 +38,7 @@ export class CreateUserDto {
   active: boolean;
 
   @IsString()
-  rolId: string;
+  rol_id: string;
 }
 
 

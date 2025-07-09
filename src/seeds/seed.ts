@@ -28,7 +28,7 @@ async function seed() {
       email: 'alberto.virrey@throwcode.dev',
       password: await hashPassword('123456'),
       color: 'red',
-      rolId: admin?._id,
+      rol_id: admin?._id,
     },
     {
       name: 'John',
@@ -36,7 +36,7 @@ async function seed() {
       email: 'juan.javc06@gmail.com',
       password: await hashPassword('123456'),
       color: 'blue',
-      rolId: userRole?._id,
+      rol_id: userRole?._id,
     },
   ]);
 

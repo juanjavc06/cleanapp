@@ -69,7 +69,7 @@ describe('UserRepository', () => {
             password: 'admin',
             avatar,
             color: 'admin',
-            rolId: '6840752eb89ff36c4853013e',
+            rol_id: '6840752eb89ff36c4853013e',
         }));
 
         expect(user).toBeDefined();
@@ -82,27 +82,27 @@ describe('UserRepository', () => {
     })
 
     it('Debe encontrar todos los usuarios', async () => {
-        await repository.create(User.create({ name: 'A', familyName: 'A', email: 'a@a.com', password: 'a', rolId: '1' }));
-        await repository.create(User.create({ name: 'B', familyName: 'B', email: 'b@b.com', password: 'b', rolId: '1' }));
+        await repository.create(User.create({ name: 'A', familyName: 'A', email: 'a@a.com', password: 'a', rol_id: '1' }));
+        await repository.create(User.create({ name: 'B', familyName: 'B', email: 'b@b.com', password: 'b', rol_id: '1' }));
 
         const result = await repository.findAll();
         expect(result.length).toBe(2);
     });
 
     it('Debe encontrar un usuario por ID', async () => {
-        const created = await repository.create(User.create({ name: 'C', familyName: 'C', email: 'c@c.com', password: 'c', rolId: '1' }));
+        const created = await repository.create(User.create({ name: 'C', familyName: 'C', email: 'c@c.com', password: 'c', rol_id: '1' }));
         const found = await repository.findById(created._id!);
         expect(found?.email).toBe('c@c.com');
     });
 
     it('Debe actualizar un usuario', async () => {
-        const created = await repository.create(User.create({ name: 'D', familyName: 'D', email: 'd@d.com', password: 'd', rolId: '1' }));
+        const created = await repository.create(User.create({ name: 'D', familyName: 'D', email: 'd@d.com', password: 'd', rol_id: '1' }));
         const updated = await repository.update(created._id!, { name: 'DD' });
         expect(updated?.name).toBe('DD');
     });
 
     it('Debe eliminar un usuario', async () => {
-        const created = await repository.create(User.create({ name: 'E', familyName: 'E', email: 'e@e.com', password: 'e', rolId: '1' }));
+        const created = await repository.create(User.create({ name: 'E', familyName: 'E', email: 'e@e.com', password: 'e', rol_id: '1' }));
         const deleted = await repository.delete(created._id!);
         const found = await repository.findById(created._id!);
         expect(deleted).toBeDefined();
@@ -116,7 +116,7 @@ describe('UserRepository', () => {
                 familyName: `User ${i}`,
                 email: `${i}@test.com`,
                 password: 'x',
-                rolId: '1',
+                rol_id: '1',
             }));
         }
 

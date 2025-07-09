@@ -39,8 +39,8 @@ export class UserSchemaClass {
     @Prop({ type: Boolean, default: true })
     active: boolean;
 
-    @Prop({ type: Types.ObjectId, ref: 'Rol' })
-    rolId: Types.ObjectId;
+    @Prop({ type: Types.ObjectId, ref: 'Role' })
+    rol_id: Types.ObjectId;
 }
 
 export type UserDocument = UserSchemaClass & Document;

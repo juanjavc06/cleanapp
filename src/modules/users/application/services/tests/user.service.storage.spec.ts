@@ -79,7 +79,7 @@ describe('UserService storage avatar', () => {
             email: 'user@test.com',
             password: 'pass',
             color: 'blue',
-            rolId: new mongoose.Types.ObjectId().toString(),
+            rol_id: new mongoose.Types.ObjectId().toString(),
         });
 
         const file = createMockFile('/public/file.jpg');

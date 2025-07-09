@@ -4,7 +4,7 @@ import { BaseFilterDto } from 'src/shared/application/dtos/base-filter.dto';
 export class UserFiltersDto extends BaseFilterDto {
   @IsOptional()
   @IsString()
-  rolId?: string;
+  rol_id?: string;
 
   @IsOptional()
   @IsBoolean()

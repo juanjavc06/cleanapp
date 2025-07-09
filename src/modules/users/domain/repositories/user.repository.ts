@@ -9,14 +9,13 @@ export abstract class UserRepository {
 
     abstract findAll(): Promise<User[]>;
 
-    abstract findById(id: string): Promise<User | null>;
+    abstract findById(id: string, options?: { includeRole?: boolean }): Promise<User | null>;
 
     abstract findByEmail(email: string): Promise<User | null>;
 
-    abstract findPaginated(query: PaginationQueryDto<UserFiltersDto>): Promise<PaginatedResult<User>>;
+    abstract findPaginated(query: PaginationQueryDto<UserFiltersDto>, options?: { includeRole?: boolean }): Promise<PaginatedResult<User>>;
 
     abstract update(id: string, data: Partial<User>): Promise<User | null>;
 
     abstract delete(id: string): Promise<User | null>;
 }
-  

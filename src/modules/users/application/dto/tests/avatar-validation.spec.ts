@@ -20,7 +20,7 @@ describe('Avatar validations', () => {
             email: 'a@b.com',
             password: 'pass',
             color: 'blue',
-            rolId: '1',
+            rol_id: '1',
             avatar: validAvatar,
         });
         const errors = await validate(dto);
@@ -34,7 +34,7 @@ describe('Avatar validations', () => {
             email: 'a@b.com',
             password: 'pass',
             color: 'blue',
-            rolId: '1',
+            rol_id: '1',
             avatar: { bucket: 'b' },
         });
         const errors = await validate(dto);

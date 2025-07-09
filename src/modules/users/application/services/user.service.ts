@@ -49,7 +49,7 @@ export class UserService {
     }
 
     async findUserById(id: string): Promise<User | null> {
-        const user = await this.userRepository.findById(id);
+        const user = await this.userRepository.findById(id, {includeRole: true});
         if (!user) {
             throw new NotFoundException(`User ${id} no encontrado`);
         }

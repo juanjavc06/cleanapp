@@ -17,9 +17,8 @@ export class User {
         public color: string,
 
         public active: boolean,
-        // public x: XAuth,
 
-        public readonly rolId: string,
+        public readonly rol_id: string,
     ) {}
 
     static create(userProps: UserProps) : User {
@@ -32,7 +31,7 @@ export class User {
             userProps.avatar ?? null,
             userProps.color!,
             userProps.active ?? true,
-            userProps.rolId,
+            userProps.rol_id,
         );
     }
 }

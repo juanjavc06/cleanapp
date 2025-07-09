@@ -289,7 +289,7 @@ collection:
             	"password": "123456",
             	
             	"color": "#",
-            	"rolId": "44"	
+            	"rol_id": "44"	
             	
             }
         headers:
@@ -360,7 +360,7 @@ collection:
             	"password": "12223456",
             	
             	"color": "#2",
-            	"rolId": "44"	
+            	"rol_id": "44"	
             	
             }
         headers:

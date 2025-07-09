@@ -16,6 +16,6 @@ export type UserProps = {
 
     active?: boolean;
 
-    rolId: string;
+    rol_id: string;
     
 }
