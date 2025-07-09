@@ -9,7 +9,7 @@ export interface User {
   avatar?: FileModel;
   color?: string;
   active: boolean;
-  rolId: string;
+  rol_id: string;
   createdAt: string;
   updatedAt: string;
 }

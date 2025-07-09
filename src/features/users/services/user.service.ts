@@ -28,7 +28,7 @@ export async function createUser(payload: Partial<User>): Promise<User> {
   if (payload.color) formData.append("color", payload.color)
   if (typeof payload.active === "boolean") formData.append("active", String(payload.active))
   
-  if (payload.rolId) formData.append("rolId", payload.rolId)
+  if (payload.rol_id) formData.append("rol_id", payload.rol_id)
 
   // Subir avatar si existe
   if (payload.avatar) {

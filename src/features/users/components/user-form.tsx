@@ -13,7 +13,7 @@ import { ColorPickerPopover } from "@/components/controllers/colorSelector"
 // import { SelectRol } from "@/features/roles/components/controllers/selectRoles"
 import { DialogFooter } from "@/components/ui/dialog"
 
-import {Role} from "@/features/roles/models/role.model"
+import { Role } from "@/features/roles/models/role.model"
 import { Select } from "@/components/select"
 import { RoleSelectAdapter } from "@/features/roles/components/controllers/selectRoles"
 
@@ -26,7 +26,9 @@ const schema = z.object({
   color: z.string().optional(),
   active: z.boolean(),
   avatar: z.any(),
-  rolId: z.string().min(1, "Selecciona un rol"),
+  rol_id: z.any().refine((val) => !!val , {
+    message: "Debes seleccionar una rol",
+  }),
 })
 
 export type UserFormData = z.infer<typeof schema>
@@ -55,7 +57,7 @@ export function UserForm({ user, onSubmit, loading, }: UserFormProps) {
       password: "",
       color: "",
       active: true,
-      rolId: "",
+      rol_id: null,
     },
   })
 
@@ -69,7 +71,7 @@ export function UserForm({ user, onSubmit, loading, }: UserFormProps) {
         password: "",
         color: user.color ?? "",
         active: user.active,
-        rolId: user.rolId,
+        rol_id: user.rol_id,
       })
     }
   }, [user, reset])
@@ -149,7 +151,6 @@ export function UserForm({ user, onSubmit, loading, }: UserFormProps) {
             )}
           />
           {errors.active && <span className="text-xs text-red-500">{errors.active.message}</span>}
-
         </div>
       </div>
       <div className="grid grid-cols-2 gap-4">
@@ -179,7 +180,7 @@ export function UserForm({ user, onSubmit, loading, }: UserFormProps) {
       <div className="grid gap-2">
         <label htmlFor="name" className="text-sm font-medium">Rol del Usuario</label>
         <Controller
-          name="rolId"
+          name="rol_id"
           control={control}
           render={({ field }) => (
             <Select<Role>
@@ -195,7 +196,7 @@ export function UserForm({ user, onSubmit, loading, }: UserFormProps) {
             />
           )}
         />
-        {errors.name && <span className="text-xs text-red-500">{errors.name.message}</span>}
+        {errors.rol_id && <span className="text-xs text-red-500">{errors.rol_id.message?.toString()}</span>}
       </div>
       <DialogFooter>
         <div className="flex justify-end">

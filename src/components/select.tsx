@@ -30,7 +30,7 @@ export interface SelectAdapter<T> {
 }
 
 export interface SelectProps<T> {
-    value?: string
+    value?: T
     onChange: (value: string) => void
     onAdd?: () => void
     onOptionClick?: (action: string, id?: string) => void
@@ -38,13 +38,11 @@ export interface SelectProps<T> {
 }
 
 export function Select<T>({
-
     value,
     onChange,
     onAdd,
     onOptionClick,
     adapter,
-
 }: SelectProps<T>) {
     const [open, setOpen] = useState(false)
     const [search, setSearch] = useState("")

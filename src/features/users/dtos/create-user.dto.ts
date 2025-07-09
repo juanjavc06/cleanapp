@@ -6,5 +6,5 @@ export interface CreateUserDto {
   avatar?: any;
   color?: string;
   active: boolean;
-  rolId: string;
+  rol_id: string;
 }
