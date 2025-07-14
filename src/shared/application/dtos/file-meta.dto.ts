@@ -1,9 +1,9 @@
-import { IsNumber, IsOptional, IsString } from 'class-validator';
+import { IsArray, IsNumber, IsOptional, IsString } from 'class-validator';
 
 export class FileMetaDto {
     @IsOptional()
     @IsString()
-    id?: string;
+    _id?: string;
 
     @IsString()
     bucket: string;
@@ -22,4 +22,16 @@ export class FileMetaDto {
 
     @IsString()
     url: string;
+
+    @IsArray()
+    @IsOptional()
+    history?: [];
+
+    @IsString()
+    @IsOptional()
+    createdAt: string;
+    // @()
+    @IsString()
+    @IsOptional()
+    updatedAt: string;
 }

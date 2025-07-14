@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException, Inject, ConflictException } from "@nestjs/common";
 import { User } from "../../domain/entities/user.entity";
-import { UserProps } from "../../domain/interfaces/user-props.interface";
+import { UserProps, UserUpdateProps } from "../../domain/interfaces/user-props.interface";
 import { File } from "src/modules/storage/domain/entities/file.entity";
 import { FileMetaDto } from "src/shared/application/dtos/file-meta.dto";
 import { UserRepository } from "../../domain/repositories/user.repository";
@@ -19,12 +19,12 @@ export class UserService {
         private readonly fileService: FileService,
         @Inject('AVATAR_STORAGE_LOCATION')
         private readonly avatarLocation: string,
-    ) {}
+    ) { }
 
     async createUser(userProps: UserProps, file?: Express.Multer.File): Promise<User> {
         let userExists = await this.userRepository.findByEmail(userProps.email);
         if (userExists != null) throw new ConflictException(new UserAlreadyExistsError().message)
-        
+
         const hashed = await hashPassword(userProps.password);
 
         let userCreated = await this.userRepository.create(
@@ -49,7 +49,7 @@ export class UserService {
     }
 
     async findUserById(id: string): Promise<User | null> {
-        const user = await this.userRepository.findById(id, {includeRole: true});
+        const user = await this.userRepository.findById(id);
         if (!user) {
             throw new NotFoundException(`User ${id} no encontrado`);
         }
@@ -57,28 +57,33 @@ export class UserService {
     }
 
 
-    async updateUser(id: string, data: Partial<Omit<UserProps, 'avatar'> & { avatar?: File | FileMetaDto }>): Promise<User | null> {
+    async updateUser(id: string, data: UserUpdateProps, avatar?: Express.Multer.File): Promise<User | null> {
         const existingUser = await this.userRepository.findById(id);
         if (!existingUser) {
             throw new NotFoundException(`User ${id} no encontrado`);
         }
+
         if (data.password) {
             data.password = await hashPassword(data.password);
         }
 
-        let avatar = (data as any).avatar;
-        if (avatar && !(avatar instanceof File)) {
-            avatar = File.create({
-                _id: (avatar as FileMetaDto).id,
-                bucket: avatar.bucket,
-                key: avatar.key,
-                originalName: avatar.originalName,
-                extension: avatar.extension,
-                size: avatar.size,
-                url: avatar.url,
-            });
-            (data as any).avatar = avatar;
+        console.log("DATA", data)
+        console.log("avatar", avatar)
+
+        // Si no hay un archivo y el avatar está vacio
+        if ((avatar == undefined || avatar == null) && (data.avatar == undefined || data.avatar == null)) {
+            try {                
+                await this.deleteAvatar(id)
+            } catch (error) {
+                console.log("ERROR", error)
+            }
         }
+        
+        //Si hay un archivo, se sustitye
+        if (avatar != null) {
+            await this.setAvatar(id, avatar);
+        }
+
         const updated = await this.userRepository.update(id, data as Partial<User>);
         if (!updated) {
             throw new NotFoundException(`No se pudo actualizar el usuario ${id}`);
@@ -89,6 +94,11 @@ export class UserService {
 
 
     async deleteUser(id: string): Promise<User | null> {
+        try {
+            await this.deleteAvatar(id);   
+        } catch (error) {
+            
+        }
         const deleted = await this.userRepository.delete(id);
         if (!deleted) {
             throw new NotFoundException(`User ${id} no encontrado`);
@@ -130,8 +140,13 @@ export class UserService {
         if (user == null) throw new NotFoundException(`No se encontró el usuario`);
         if (!user.avatar?._id) throw new NotFoundException(`User ${id} sin avatar`);
 
-        await this.fileService.deleteFile(String((user.avatar as any)._id));
-        return this.userRepository.update(id, { avatar: undefined });
+        try {
+            await this.fileService.deleteFile(String((user.avatar as any)._id));
+
+        } catch (error) {
+            console.log("E", error)
+        }
+        return this.userRepository.update(id, { avatar: null });
     }
 
     async getAvatar(id: string) {

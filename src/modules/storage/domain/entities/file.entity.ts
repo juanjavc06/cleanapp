@@ -10,6 +10,10 @@ export class File {
         public size: number,
         public url: string,
         public history: { action: string; timestamp: Date }[] = [],
+        
+        
+        // public createdAt: string,
+        // public updatedAt: string,
     ) {}
 
     static create(props: FileProps): File {
@@ -22,6 +26,8 @@ export class File {
             props.size,
             props.url,
             props.history ?? [],
+            // props.createdAt,
+            // props.updatedAt,
         );
     }
 

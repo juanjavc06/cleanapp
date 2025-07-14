@@ -65,12 +65,10 @@ export class MongoUserRepository implements UserRepository {
         };
     }
 
-    async findById(id: string, options?: { includeRole?: boolean }): Promise<User | null> {
+    async findById(id: string): Promise<User | null> {
         let promise = this.userModel.findById(id);
 
-        if (options?.includeRole) {
-            promise.populate("rol_id")
-        }
+
         return promise;
     }
 

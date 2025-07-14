@@ -40,6 +40,16 @@ export class RoleService {
     }
 
     async updateRole(id: string, role: UpdateRoleDto): Promise<Role | null> {
+
+            //         if (error instanceof RoleAlreadyExistsError) {
+            //     throw new ConflictException(error.message);
+            // }
+
+        // console.log("role",role)
+
+        // throw new ConflictException("t");
+        // return ;
+
         const existingRole = await this.roleRepository.findById(id);
         if (!existingRole) {
             throw new NotFoundException(`Role ${id} no encontrado`);

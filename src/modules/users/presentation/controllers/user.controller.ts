@@ -45,8 +45,16 @@ export class UserController {
     }
 
     @Put(':id')
-    update(@Param('id', ParseObjectIdPipe) id: string, @Body() dto: UpdateUserDto) {
-        return this.userService.updateUser(id, dto);
+    @UseInterceptors(FileInterceptor('avatar')) // 👈 importante
+    update(
+        @Param('id', ParseObjectIdPipe) id: string, 
+        @UploadedFile() avatar: Express.Multer.File,
+        @Body() dto: UpdateUserDto,
+    ) {
+        // console.log("D", avatar)
+        // console.log("D", dto)
+        // throw new ConflictException("DD")
+        return this.userService.updateUser(id, dto, avatar);
     }
 
     @Delete(':id')
@@ -70,7 +78,6 @@ export class UserController {
     @UseInterceptors(FileInterceptor('avatar'))
     setAvatar(@Param('id', ParseObjectIdPipe) id: string, @UploadedFile() file: Express.Multer.File) {
         if (!file) throw new ConflictException('Es necesario indicar el avatar');
-
 
         return this.userService.setAvatar(id, file);
     }
