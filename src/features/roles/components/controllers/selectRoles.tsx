@@ -1,13 +1,14 @@
 // role-select-adapter.ts
-import { getRoles } from "@/features/roles/services/role.service"
+import { getRoleById, getRoles } from "@/features/roles/services/role.service"
 import {Role} from "@/features/roles/models/role.model"
 import  { SelectAdapter, Select } from "@/components/select"
 
 export const RoleSelectAdapter: SelectAdapter<Role> = {
   fetchData: getRoles,
+  fetchById: getRoleById,
   getLabel: (item) => item.name,
   getValue: (item) => item._id,
-  placeholder: "Administrador General",
+  placeholder: "Admin1",
   emptyText: "No se encontraron roles.",
   addText: "Agregar rol",
 }

@@ -1,6 +1,7 @@
 // features/users/services/user.service.ts
 import { fetcher } from "@/lib/fetcher"
 import type { User } from "@/features/users/models/user.model"
+import type { FileModel } from "@/models/file"
 import type { Pagination, PaginationMeta } from "@/models/pagination"
 
 export async function getUsers(meta: PaginationMeta): Promise<Pagination<User>> {
@@ -24,10 +25,10 @@ export async function createUser(payload: Partial<User>): Promise<User> {
 
   if (payload.email) formData.append("email", payload.email)
   if (payload.password) formData.append("password", payload.password)
-  
+
   if (payload.color) formData.append("color", payload.color)
   if (typeof payload.active === "boolean") formData.append("active", String(payload.active))
-  
+
   if (payload.rol_id) formData.append("rol_id", payload.rol_id)
 
   // Subir avatar si existe
@@ -42,16 +43,40 @@ export async function createUser(payload: Partial<User>): Promise<User> {
 }
 
 
-export async function updateUser(id: string, payload: Partial<User>): Promise<User> {
+export async function updateUser(id: string, payload: Partial<User>, avatar?: File): Promise<User> {
+
+
+  const formData = new FormData()
+
+  if (payload.name) formData.append("name", payload.name)
+  if (payload.familyName) formData.append("familyName", payload.familyName)
+
+  if (payload.email) formData.append("email", payload.email)
+  if (payload.password) formData.append("password", payload.password)
+
+  if (payload.color) formData.append("color", payload.color)
+  if (typeof payload.active === "boolean") formData.append("active", String(payload.active))
+
+  if (payload.rol_id) formData.append("rol_id", payload.rol_id)
+
+  // Subir avatar si existe
+  if (payload.avatar) {
+    if (payload.avatar instanceof File)
+      formData.append("avatar", payload.avatar)
+    else if (payload.avatar._id)
+      formData.append("avatar", JSON.stringify(payload.avatar))
+  }
+
   return await fetcher(`/users/${id}`, {
     method: "PUT",
-    body: JSON.stringify(payload),
+    body: formData,
   })
 }
 
 export async function deleteUser(id: string): Promise<User> {
   return await fetcher(`/users/${id}`, {
-    method: "DELETE" })
+    method: "DELETE"
+  })
 }
 
 export async function uploadAvatar(id: string | undefined, file: File): Promise<User> {

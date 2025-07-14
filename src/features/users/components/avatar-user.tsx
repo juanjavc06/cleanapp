@@ -19,8 +19,8 @@ export function AvatarUser({ user }: AvatarUserProps) {
   }
 
 
-  if (user.avatar)
-  console.log("ASDA", getURLFile(user.avatar))
+  // if (user.avatar)
+  // console.log("ASDA", getURLFile(user.avatar))
 
   return (
     <Avatar>

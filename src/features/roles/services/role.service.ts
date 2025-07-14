@@ -15,11 +15,14 @@ export async function getRoles(body: PaginationMeta): Promise<Pagination<Role>> 
 }
 
 export async function getRoleById(id: string): Promise<Role> {
+  
   return await fetcher(`/roles/${id}`, { method: 'GET' })
 }
 
 export async function createRole(payload: CreateRoleDto): Promise<Role> {
-  return await fetcher('/roles', {
+
+  payload.type = 1;
+  return await fetcher('/roles/create', {
     method: 'POST',
     body: JSON.stringify(payload),
   })

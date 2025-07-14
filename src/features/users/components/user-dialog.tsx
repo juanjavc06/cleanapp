@@ -52,6 +52,8 @@ export function UserDialog({
 
 
   const handleSubmit = async (data: UserFormData) => {
+
+    console.log("DATA", data)
     setLoading(true)
     try {
       let saved: User
