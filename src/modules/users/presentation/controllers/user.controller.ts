@@ -51,9 +51,6 @@ export class UserController {
         @UploadedFile() avatar: Express.Multer.File,
         @Body() dto: UpdateUserDto,
     ) {
-        // console.log("D", avatar)
-        // console.log("D", dto)
-        // throw new ConflictException("DD")
         return this.userService.updateUser(id, dto, avatar);
     }
 

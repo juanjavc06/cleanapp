@@ -97,7 +97,7 @@ export class UserService {
         try {
             await this.deleteAvatar(id);   
         } catch (error) {
-            
+            console.log("ERROR",error)
         }
         const deleted = await this.userRepository.delete(id);
         if (!deleted) {
