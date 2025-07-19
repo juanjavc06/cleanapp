@@ -1,14 +1,7 @@
 "use client"
 
 import { useEffect, useMemo, useState } from "react"
-import {
-  Table,
-  TableHeader,
-  TableBody,
-  TableRow,
-  TableHead,
-  TableCell,
-} from "@/components/ui/table"
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell, } from "@/components/ui/table"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { PaginationLimitSelector, Paginator } from "@/components/ui/paginator"
@@ -19,35 +12,29 @@ import { usePaginationFiltersSort } from "@/hooks/use-pagination-filters-sort"
 import { FilterSortBadgeList } from "@/components/FiltersBadgeList"
 import { FilterDrawer, FilterSelect } from "@/components/filters"
 import type { FilterDefinition, FilterComponentProps } from "@/models/filter-definition"
-
 import type { User } from "@/features/users/models/user.model"
 import { getUsers, exportUsers } from "@/features/users/services/user.service"
-
 import { z } from "zod"
-import { Avatar } from "@radix-ui/react-avatar"
 import { UserDialog } from "@/features/users/components"
-
 import { MdOutlinePassword } from "react-icons/md";
-
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip"
+import { Tooltip, TooltipContent, TooltipTrigger, } from "@/components/ui/tooltip"
 import { AvatarUser } from "@/features/users/components/avatar-user"
 
 export default function UsuariosPage() {
   const {
+
     valueUpdated,
     pagination,
-    setPagination,
     controls,
+
+    setPaginationState,
+    setPagination,
     setFilter,
     setSort,
+
     removeControl,
-    // changePage,
-    updatePagination
-    // changeLimit,
+    updatePagination,
+
   } = usePaginationFiltersSort<User>()
 
   const { sorts, filters } = pagination.meta
@@ -57,12 +44,9 @@ export default function UsuariosPage() {
 
   const [dialogUserOpen, setDialogUserOpen] = useState(false)
   const [drawerOpen, setDrawerOpen] = useState(false)
+  const [search, setSearch] = useState<string | undefined>()
 
-  const filterSchema = z.object({
-    active: z.boolean().optional(),
-  })
-
-
+  const filterSchema = z.object({ active: z.boolean().optional(), })
 
   const filterDefinitions: FilterDefinition[] = useMemo(
     () => [
@@ -89,8 +73,7 @@ export default function UsuariosPage() {
   const loadUsers = async () => {
     try {
       setLoading(true)
-      const data = await getUsers(pagination.meta)
-      setPagination({ ...pagination, data: data.data, meta: { ...pagination.meta, ...data.meta } })
+      await loadUsersData()
     } catch (e) {
       console.error(e)
     } finally {
@@ -98,9 +81,27 @@ export default function UsuariosPage() {
     }
   }
 
+  const loadUsersData = async () => {
+    const data = await getUsers(pagination.meta)
+    setPaginationState(
+      {
+        ...pagination,
+        data: data.data,
+        meta: {
+          ...pagination.meta, ...data.meta
+        }
+      })
+  }
+
   useEffect(() => {
     loadUsers()
   }, [valueUpdated])
+
+
+  useEffect(() => {
+    const timeout = setTimeout(() => loadUsersData(), 300) 
+    return () => clearTimeout(timeout)
+  }, [search])
 
   const handleSort = (key: string) => {
     const current = pagination.meta.sorts?.find((s) => Object.prototype.hasOwnProperty.call(s, key))
@@ -109,8 +110,8 @@ export default function UsuariosPage() {
     setSort(key, direction, key)
   }
 
-  const handleFilterChange = (key: string, value: any) => {
-    setFilter(key, value, key)
+  const handleFilterChange = (filter: FilterDefinition) => {
+    setFilter(filter.key, filter.value, filter.label)
   }
 
   const handleClear = () => {
@@ -133,20 +134,23 @@ export default function UsuariosPage() {
     }
   }
 
-
+  console.log("controls", controls)
 
   return (
     <Spin spinning={loading} fullscreen>
-      { }
       <div className="space-y-4">
         <h1 className="text-xl font-semibold">Usuarios</h1>
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
           <div className="flex items-center gap-2 w-full sm:w-auto">
             <Input
               placeholder="Buscar usuarios..."
-              value={pagination.meta.search ?? ''}
-              onChange={(e) => setFilter('search', e.target.value, 'Búsqueda')}
+              value={search}
+              onChange={(e) => {
+                setPagination({ search: e.target.value })
+                setSearch(e.target.value)
+              }}
               className="w-full sm:w-64"
+              suffix={<Button variant="ghost" />}
             />
             <Button variant="outline" onClick={() => setDrawerOpen(true)}>
               <FiFilter className="mr-2" />
@@ -168,10 +172,7 @@ export default function UsuariosPage() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead
-                // className="cursor-pointer select-none"
-                // onClick={() => handleSort('name')}
-              >
+              <TableHead>
               </TableHead>
               <TableHead
                 className="cursor-pointer select-none"

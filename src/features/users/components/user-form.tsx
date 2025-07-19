@@ -1,38 +1,31 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { useForm, Controller } from "react-hook-form"
 import { z } from "zod"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
-// import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select"
 import type { User } from "../models/user.model"
 import { ColorPickerPopover } from "@/components/controllers/colorSelector"
-// import { SelectRol } from "@/features/roles/components/controllers/selectRoles"
 import { DialogFooter } from "@/components/ui/dialog"
-
 import { Role } from "@/features/roles/models/role.model"
 import { Select } from "@/components/select"
 import { RoleSelectAdapter } from "@/features/roles/components/controllers/selectRoles"
 import { RoleDialog } from "@/features/roles/components"
 import Uploader, { FileValue } from "@/components/uploader"
 
-const schema = z.object({
-  name: z.string().min(2, { message: "El nombre es obligatorio" }),
-  familyName: z.string().min(2, { message: "El apellido es obligatorio" }),
-  email: z.string().email("Correo inválido"),
-  password: z.string().min(6, "Mínimo 6 caracteres").optional(),
-  color: z.string().optional(),
-  active: z.boolean(),
-  // avatar: z.any(),
-  // Avatar NO obligatorio: acepta lo que sea o nada
-  avatar: z.any().optional().nullable(),
-  rol_id: z.string({ message: "Debe seleccionar un rol" }).min(1, { message: "Debes seleccionar un rol" }),
-})
-
-export type UserFormData = z.infer<typeof schema>;
+export type UserFormData = {
+  name: string
+  familyName: string
+  email: string
+  password?: string
+  color?: string
+  active: boolean
+  avatar?: FileValue | null
+  rol_id: string
+}
 
 interface UserFormProps {
   user?: User | null
@@ -40,7 +33,21 @@ interface UserFormProps {
   loading?: boolean
 }
 
-export function UserForm({ user, onSubmit, loading, }: UserFormProps) {
+export function UserForm({ user, onSubmit, loading }: UserFormProps) {
+
+
+  const schema = useMemo(() => z.object({
+    name: z.string().min(2, { message: "El nombre es obligatorio" }),
+    familyName: z.string().min(2, { message: "El apellido es obligatorio" }),
+    email: z.string().email("Correo inválido"),
+    password: user
+      ? z.string().optional()
+      : z.string().min(6, "Mínimo 6 caracteres"),
+    color: z.string().optional(),
+    active: z.boolean(),
+    avatar: z.any().optional().nullable(),
+    rol_id: z.string({ message: "Debe seleccionar un rol" }).min(1, { message: "Debes seleccionar un rol" }),
+  }), [user])
 
   const {
     register,
@@ -57,11 +64,10 @@ export function UserForm({ user, onSubmit, loading, }: UserFormProps) {
       password: "",
       color: "",
       active: true,
-      rol_id: undefined,
+      rol_id: "",
       avatar: null,
     },
   })
-
 
   useEffect(() => {
     if (user) {
@@ -97,9 +103,7 @@ export function UserForm({ user, onSubmit, loading, }: UserFormProps) {
             )}
           />
         </label>
-        {/* {errors.avatar && <span className="text-xs text-red-500">{errors.avatar.message}</span>} */}
       </div>
-
 
       <div className="grid grid-cols-2 gap-4">
         <div className="grid gap-2 justify-center">
@@ -112,8 +116,8 @@ export function UserForm({ user, onSubmit, loading, }: UserFormProps) {
             )}
           />
           {errors.color && <span className="text-xs text-red-500">{errors.color.message}</span>}
-
         </div>
+
         <div className="grid gap-2 justify-center">
           <label className="text-sm font-medium">Activo</label>
           <Controller
@@ -126,6 +130,7 @@ export function UserForm({ user, onSubmit, loading, }: UserFormProps) {
           {errors.active && <span className="text-xs text-red-500">{errors.active.message}</span>}
         </div>
       </div>
+
       <div className="grid grid-cols-2 gap-4">
         <div className="grid gap-2">
           <label htmlFor="name" className="text-sm font-medium">Nombres</label>
@@ -135,23 +140,25 @@ export function UserForm({ user, onSubmit, loading, }: UserFormProps) {
 
         <div className="grid gap-2">
           <label htmlFor="familyName" className="text-sm font-medium">Apellidos</label>
-          <Input id="familyName" placeholder="Garcia" {...register("familyName")} />
+          <Input id="familyName" placeholder="García" {...register("familyName")} />
           {errors.familyName && <span className="text-xs text-red-500">{errors.familyName.message}</span>}
-
         </div>
       </div>
+
       <div className="grid gap-2">
         <label htmlFor="email" className="text-sm font-medium">Correo electrónico</label>
-        <Input id="email" type="email" placeholder="juangarcia@empresa.com" {...register("email")} />
+        <Input id="email" type="email" placeholder="juan@empresa.com" {...register("email")} />
         {errors.email && <span className="text-xs text-red-500">{errors.email.message}</span>}
       </div>
+
+      {!user && <div className="grid gap-2">
+          <label htmlFor="password" className="text-sm font-medium">Contraseña</label>
+          <Input id="password" type="password" {...register("password")} />
+          {errors.password && <span className="text-xs text-red-500">{errors.password.message}</span>}
+        </div>}
+
       <div className="grid gap-2">
-        <label htmlFor="password" className="text-sm font-medium">Contraseña</label>
-        <Input id="password" type="password" {...register("password")} />
-        {errors.password && <span className="text-xs text-red-500">{errors.password.message}</span>}
-      </div>
-      <div className="grid gap-2">
-        <label htmlFor="email" className="text-sm font-medium">Rol</label>
+        <label className="text-sm font-medium">Rol</label>
         <Controller
           name="rol_id"
           control={control}
@@ -161,7 +168,6 @@ export function UserForm({ user, onSubmit, loading, }: UserFormProps) {
               value={field.value}
               onChange={field.onChange}
               onAdd={() => setRoleDialogOpen(true)}
-
             />
           )}
         />
@@ -169,6 +175,7 @@ export function UserForm({ user, onSubmit, loading, }: UserFormProps) {
           <span className="text-xs text-red-500">{errors.rol_id.message}</span>
         )}
       </div>
+
       <DialogFooter>
         <div className="flex justify-end">
           <Button type="submit" disabled={loading}>
@@ -176,10 +183,11 @@ export function UserForm({ user, onSubmit, loading, }: UserFormProps) {
           </Button>
         </div>
       </DialogFooter>
+
       <RoleDialog
         open={roleDialogOpen}
-        onOpenChange={() => { }}
-        onSaved={(open) => setRoleDialogOpen(false)}
+        onOpenChange={setRoleDialogOpen}
+        onSaved={() => setRoleDialogOpen(false)}
       />
     </form>
   )

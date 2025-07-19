@@ -25,7 +25,7 @@ interface FilterDrawerProps<TSchema extends ZodTypeAny> {
   open: boolean
   onOpenChange: (open: boolean) => void
   filters: FilterDefinition[]
-  onChange: (key: string, value: any) => void
+  onChange: (updatedFilter: FilterDefinition) => void
   onClear: () => void
   title?: string
   side?: "left" | "right"
@@ -55,10 +55,13 @@ export function FilterDrawer<TSchema extends ZodTypeAny>({
   })
 
   const handleApply = form.handleSubmit((data) => {
-    Object.entries(data).forEach(([k, v]) => {
-      const definition = filters.find((f) => f.key === k)
-      const shouldClean = definition?.cleanValueCondition?.(v)
-      onChange(k, shouldClean ? undefined : v)
+    filters.forEach((f) => {
+      const newValue = data[f.key]
+      const shouldClean = f.cleanValueCondition?.(newValue)
+      onChange({
+        ...f,
+        value: shouldClean ? undefined : newValue,
+      })
     })
     onSubmit?.(data)
   })
@@ -86,10 +89,11 @@ export function FilterDrawer<TSchema extends ZodTypeAny>({
                             value={field.value}
                             onChange={(val) => {
                               field.onChange(val)
-                              if (!onSubmit) {
-                                const shouldClean = f.cleanValueCondition?.(val)
-                                onChange(f.key, shouldClean ? undefined : val)
-                              }
+                              const shouldClean = f.cleanValueCondition?.(val)
+                              onChange({
+                                ...f,
+                                value: shouldClean ? undefined : val,
+                              })
                             }}
                           />
                         </FormControl>
