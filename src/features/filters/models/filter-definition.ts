@@ -1,17 +1,20 @@
-// /features/filters/models/filter-definition.ts
-
 import { ZodTypeAny } from "zod"
+
+export interface FilterValue<T> {
+  value: T
+  labelName: string | number
+}
 
 export interface FilterComponentProps<T = any> {
   value: T
-  onChange: (value: T) => void
+  onChange: (value: FilterValue<T>) => void
 }
 
 export interface FilterDefinition<T = any> {
   key: string
   label: string
   value: T
-  valueLabel?: string
+  labelName?: string
   component: React.ComponentType<FilterComponentProps<T>>
   zodRules?: ZodTypeAny
   cleanValueCondition?: (value: T) => boolean

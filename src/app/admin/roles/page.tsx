@@ -14,9 +14,9 @@ import { FiPlus, FiFilter, FiDownload, FiEdit, FiTrash2, } from "react-icons/fi"
 
 import { usePagination } from "@/hooks/use-pagination"
 
-import { FilterSortBadgeList } from "@/components/filters/FiltersBadgeList"
-import { FilterDrawer, FilterSelect, } from "@/components/filters"
-import type { FilterDefinition, FilterComponentProps, } from "@/models/filter-definition"
+import { FilterSortBadgeList } from "@/features/filters/components/FilterSortsBadgeList"
+import { FilterDrawer, FilterSelect } from "@/features/filters"
+import type { FilterDefinition, FilterComponentProps } from "@/features/filters/models/filter-definition"
 
 import { z } from "zod"
 
