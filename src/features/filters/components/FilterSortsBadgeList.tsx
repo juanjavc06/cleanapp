@@ -1,15 +1,18 @@
 // /features/filters/components/FilterSortBadgeList.tsx
 
 import { FilterSortControl } from "../hooks/use-controls"
+import type { FilterDefinition } from "@/models/filter-definition"
 import { Popover, PopoverContent, PopoverTrigger } from "@radix-ui/react-popover"
 import { FiX } from "react-icons/fi"
 
 export const FilterSortBadgeList = ({
   controls,
   onRemove,
+  onChange,
 }: {
   controls: FilterSortControl[]
   onRemove: (key: string, type: "filter" | "sort") => void
+  onChange?: (filter: FilterDefinition) => void
 }) => {
   return (
     <div className="flex flex-wrap gap-2 my-2">
@@ -26,7 +29,13 @@ export const FilterSortBadgeList = ({
             </span>
           </PopoverTrigger>
           <PopoverContent className="w-80 z-10">
-            {/* {c.component()} */}
+            {c.type === "filter" && c.definition && (
+              <c.definition.component
+                value={c.value}
+                onChange={(val) => onChange?.({ ...c.definition!, value: val })}
+              />
+            )}
+            {c.type === "sort" && c.component && c.component()}
           </PopoverContent>
         </Popover>
       ))}

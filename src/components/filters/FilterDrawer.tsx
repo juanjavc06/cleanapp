@@ -76,7 +76,7 @@ export function FilterDrawer<TSchema extends ZodTypeAny>({
           <Form {...form}>
             <form onSubmit={handleApply} className="flex-1 overflow-y-auto space-y-4">
               {filters.map((f) => {
-                const Component = f.Component
+                const Component = f.component
                 return (
                   <FormField
                     key={f.key}

@@ -87,7 +87,7 @@ export default function UsuariosPage() {
       key: "active",
       label: "Activo",
       value: pagination.meta.filters?.active,
-      Component: (p: FilterComponentProps<boolean>) => (
+      component: (p: FilterComponentProps<boolean>) => (
         <FilterSelect<boolean>
 
           value={p.value}
@@ -151,7 +151,7 @@ export default function UsuariosPage() {
 
   const handleFilterChange = (filter: FilterDefinition) => {
     setFilter(filter.key, filter.value)
-    setFilterControl(filter.key, filter.value, filter.component, filter.label, filter.valueLabel)
+    setFilterControl(filter)
 
   }
 
@@ -210,6 +210,7 @@ export default function UsuariosPage() {
         <FilterSortBadgeList
           controls={controls}
           onRemove={removeControl}
+          onChange={handleFilterChange}
         />
         <Table>
           <TableHeader>
