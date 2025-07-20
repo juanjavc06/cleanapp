@@ -43,29 +43,6 @@ export default function RolesPage() {
     editable: z.boolean().optional(),
   })
 
-  // const filterDefinitions: FilterDefinition[] = useMemo(
-  //   () => [
-  //     {
-  //       key: "editable",
-  //       label: "¿Se puede editar el rol?",
-  //       value: pagination.meta.filters?.editable,//( as boolean | undefined) ?? false,
-  //       Component: (p: FilterComponentProps<boolean>) => (
-  //         <FilterSelect<boolean>
-  //           {...p}
-  //           placeholder="Seleccione"
-  //           allowClear
-  //           options={[
-  //             { label: "Editable", value: true },
-  //             { label: "No editable", value: false },
-  //           ]}
-  //         />
-  //       ),
-  //     },
-  //   ],
-  //   [pagination.meta.filters]
-  // )
-
-
   const loadRoles = async ({ _search = false } = {}) => {
     try {
       setLoading(true)
@@ -79,9 +56,9 @@ export default function RolesPage() {
     }
   }
 
-  // useEffect(() => {
-  //   loadRoles()
-  // }, [valueUpdated])
+  useEffect(() => {
+    loadRoles()
+  }, [])
 
   const handleEdit = (id?: string) => {
     setCurrentId(id)

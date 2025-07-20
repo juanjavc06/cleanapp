@@ -85,7 +85,7 @@ export default function UsuariosPage() {
   const filterDefinitions: FilterDefinition[] = useMemo(() => [
     {
       key: "active",
-      label: "Activo",
+      label: "Estatus",
       value: pagination.meta.filters?.active,
       component: (p: FilterComponentProps<boolean>) => (
         <FilterSelect<boolean>
