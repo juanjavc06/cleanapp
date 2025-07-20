@@ -7,13 +7,10 @@ import {
   SelectItem,
   SelectValue,
 } from "@/components/ui/select"
-import type { FilterComponentProps } from "@/models/filter-definition"
+import type { FilterComponentProps, FilterValue } from "@/features/filters/models/filter-definition"
 
 
-interface Option<T> {
-  label: string
-  value: T
-}
+interface Option<T> extends FilterValue<T> {}
 
 interface FilterSelectProps<T> extends FilterComponentProps<T> {
   options: Option<T>[]
@@ -33,7 +30,8 @@ export function FilterSelect<T extends string | number | boolean | undefined>({
     let parsed: any = val
     if (typeof value === "boolean") parsed = val === "true"
     else if (typeof value === "number") parsed = Number(val)
-    onChange(parsed as T)
+    const opt = options.find((o) => String(o.value) === val)
+    onChange({ value: parsed as T, labelName: opt?.labelName ?? String(parsed) })
   }
   return (
     <Select
@@ -50,7 +48,7 @@ export function FilterSelect<T extends string | number | boolean | undefined>({
       <SelectContent>
         {options.map((o) => (
           <SelectItem key={String(o.value)} value={String(o.value)}>
-            {o.label}
+            {o.labelName}
           </SelectItem>
         ))}
       </SelectContent>
