@@ -1,4 +1,3 @@
-import { ReactNode } from "react"
 import { ZodTypeAny } from "zod"
 
 export interface FilterValue<T> {
@@ -14,12 +13,9 @@ export interface FilterComponentProps<T = any> {
 export interface FilterDefinition<T = any> {
   key: string
   label: string
-  
-  value: T,
-  valueLabel: string,
-
-  Component: React.ComponentType<FilterComponentProps<T>>
-  zodRules?: ZodTypeAny ,
-  
+  value: T
+  valueLabel?: string
+  component: React.ComponentType<FilterComponentProps<T>>
+  zodRules?: ZodTypeAny
   cleanValueCondition?: (value: T) => boolean
 }

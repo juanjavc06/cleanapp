@@ -1,6 +1,6 @@
 // /features/filters/components/adapters/FilterSelectAdapter.tsx
 
-import { FilterComponentProps } from "@/features/filters/models/filter-definition"
+import { FilterComponentProps } from "@/models/filter-definition"
 import { Select } from "@/components/ui/select"
 import { SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 
