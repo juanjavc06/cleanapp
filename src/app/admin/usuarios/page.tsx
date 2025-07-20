@@ -21,7 +21,8 @@ import { AvatarUser } from "@/features/users/components/avatar-user"
 
 import { useControls } from "@/features/filters/hooks/use-controls"
 import { FilterSortBadgeList } from "@/features/filters/components/FilterSortsBadgeList"
-import { FilterDrawer, FilterSelect } from "@/features/filters"
+import { FilterDrawer, FilterSelect, FilterDateRange } from "@/features/filters"
+import { FilterRole } from "@/features/users/components/filter-role"
 
 export default function UsuariosPage() {
   const {
@@ -80,28 +81,51 @@ export default function UsuariosPage() {
   const [search, setSearch] = useState<string | undefined>()
 
 
-  const filterSchema = z.object({ active: z.boolean().optional(), })
+  const filterSchema = z.object({
+    active: z.boolean().optional(),
+    rol_id: z.string().optional(),
+    dateRange: z
+      .object({ from: z.date().optional(), to: z.date().optional() })
+      .optional(),
+  })
 
-  const filterDefinitions: FilterDefinition[] = useMemo(() => [
-    {
-      key: "active",
-      label: "Estatus",
-      value: pagination.meta.filters?.active,
-      component: (p: FilterComponentProps<boolean>) => (
-        <FilterSelect<boolean>
-          value={p.value}
-          onChange={p.onChange}
-          placeholder="Seleccione"
-          allowClear
-          options={[
-            { labelName: "Activos", value: true },
-            { labelName: "Inactivos", value: false },
-          ]}
-        />
-      ),
-    } as FilterDefinition<boolean>,
-
-  ],
+  const filterDefinitions: FilterDefinition[] = useMemo(
+    () => [
+      {
+        key: "active",
+        label: "Estatus",
+        value: pagination.meta.filters?.active,
+        component: (p: FilterComponentProps<boolean>) => (
+          <FilterSelect<boolean>
+            value={p.value}
+            onChange={p.onChange}
+            placeholder="Seleccione"
+            allowClear
+            options={[
+              { labelName: "Activos", value: true },
+              { labelName: "Inactivos", value: false },
+            ]}
+          />
+        ),
+      } as FilterDefinition<boolean>,
+      {
+        key: "rol_id",
+        label: "Rol",
+        value: pagination.meta.filters?.rol_id,
+        component: (p: FilterComponentProps<string>) => (
+          <FilterRole value={p.value} onChange={p.onChange} />
+        ),
+      } as FilterDefinition<string>,
+      {
+        key: "dateRange",
+        label: "Fechas",
+        value: pagination.meta.filters?.dateRange,
+        component: (p: FilterComponentProps<any>) => (
+          <FilterDateRange value={p.value} onChange={p.onChange} />
+        ),
+        cleanValueCondition: (v: any) => !v?.from && !v?.to,
+      } as FilterDefinition<any>,
+    ],
     [pagination.meta.filters]
   )
 
