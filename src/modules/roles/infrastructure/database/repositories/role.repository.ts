@@ -39,20 +39,15 @@ export class MongoRoleRepository implements RoleRepository {
 
     async findPaginated(query: PaginationQueryDto<RoleFiltersDto>,): Promise<PaginatedResult<Role>> {
         const { page = 1, limit = 10, search, sorts, filters = {} } = query;
-
         const { ...rest } = filters as RoleFiltersDto;
-
-
         const mongoFilters: { [key: string]: unknown } = { ...rest };
-
         if (search) {
             const regex = new RegExp(search, 'i');
             mongoFilters.name = regex;
         }
-
+        console.log("mongoFilters", mongoFilters)
         const sortArg = prepareSortArgument(sorts);
 
-        console.log("mongoFilters", mongoFilters)
 
         const [data, total = 0] = await Promise.all([
             this.roleModel
@@ -60,6 +55,7 @@ export class MongoRoleRepository implements RoleRepository {
                 .sort(sortArg)
                 .skip((page! - 1) * limit)
                 .limit(limit),
+
             this.roleModel.countDocuments(mongoFilters),
         ]);
 

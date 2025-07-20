@@ -21,7 +21,6 @@ import { PaginationQueryDto } from 'src/shared/application/dtos/pagination-query
 import { PaginatedResult } from 'src/shared/application/dtos/paginationMeta.dto';
 import { Role } from '../../domain/entities/role.entity';
 import { RoleFiltersDto } from '../../application/dto/role-filters.dto';
-import { convertSortArrayToTuples } from 'src/shared/utils/convert-sort-array';
 
 @Controller('roles')
 export class RoleController {
@@ -35,7 +34,11 @@ export class RoleController {
 
   @Post("")
   async getRoles(@Body() query: PaginationQueryDto<RoleFiltersDto>): Promise<PaginatedResult<Role>> {
-    return this.roleService.getRoles(query);
+
+    console.log("@Body", query)
+    const result = await this.roleService.getRoles(query);
+    console.log("@Result", result)
+    return result;
   }
 
   @Post("/create")

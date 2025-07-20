@@ -81,7 +81,11 @@ export class RoleService {
     async getRoles(
         query: PaginationQueryDto<RoleFiltersDto>,
     ): Promise<PaginatedResult<Role>> {
+
         // Aquí puedes añadir lógica de negocio, como añadir filtros por rol del usuario
-        return this.roleRepository.findPaginated(query);
+        const result = await this.roleRepository.findPaginated(query);
+        console.log("QUERY", result)
+
+        return result;
       }
 }
