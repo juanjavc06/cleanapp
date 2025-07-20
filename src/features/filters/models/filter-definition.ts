@@ -2,7 +2,7 @@ import { ZodTypeAny } from "zod"
 
 export interface FilterValue<T> {
   value: T
-  labelName: string | number
+  labelName: string
 }
 
 export interface FilterComponentProps<T = any> {

@@ -152,12 +152,7 @@ export default function UsuariosPage() {
     setFilterControl(filter)
 
   }
-
-  // const handleClear = () => {
-  //   filterDefinitions.forEach((f) => removeControl(f.key, "filter"))
-  //   setDrawerOpen(false)
-  // }
-
+  
   const handleExport = async (format: 'csv' | 'xls' | 'pdf') => {
     try {
       const blob = await exportUsers(format, pagination.meta)

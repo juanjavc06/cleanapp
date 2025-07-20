@@ -2,8 +2,13 @@
 
 import { FilterSortControl } from "../hooks/use-controls"
 import type { FilterDefinition, FilterValue } from "@/features/filters/models/filter-definition"
-import { Popover, PopoverContent, PopoverTrigger } from "@radix-ui/react-popover"
 import { FiX } from "react-icons/fi"
+
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
 
 export const FilterSortBadgeList = ({
   controls,
@@ -28,7 +33,7 @@ export const FilterSortBadgeList = ({
               </button>
             </span>
           </PopoverTrigger>
-          <PopoverContent className="w-80 z-10">
+          <PopoverContent className="w-80 z-10 card">
             {c.type === "filter" && c.definition && (
               <c.definition.component
                 value={c.value}
