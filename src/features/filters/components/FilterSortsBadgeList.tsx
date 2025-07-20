@@ -1,7 +1,7 @@
 // /features/filters/components/FilterSortBadgeList.tsx
 
 import { FilterSortControl } from "../hooks/use-controls"
-import type { FilterDefinition } from "@/models/filter-definition"
+import type { FilterDefinition, FilterValue } from "@/features/filters/models/filter-definition"
 import { Popover, PopoverContent, PopoverTrigger } from "@radix-ui/react-popover"
 import { FiX } from "react-icons/fi"
 
@@ -21,7 +21,7 @@ export const FilterSortBadgeList = ({
           <PopoverTrigger asChild>
             <span className="px-2 py-1 text-sm rounded-full bg-gray-200 dark:bg-gray-700 flex items-center gap-1 cursor-pointer">
               <span>
-                {c.label}: {c.labelValue ?? String(c.value)}
+                {c.label}: {c.labelName ?? String(c.value)}
               </span>
               <button onClick={() => onRemove(c.key, c.type)}>
                 <FiX />
@@ -32,7 +32,9 @@ export const FilterSortBadgeList = ({
             {c.type === "filter" && c.definition && (
               <c.definition.component
                 value={c.value}
-                onChange={(val) => onChange?.({ ...c.definition!, value: val })}
+                onChange={(val: FilterValue<any>) =>
+                  onChange?.({ ...c.definition!, value: val.value, labelName: val.labelName })
+                }
               />
             )}
             {c.type === "sort" && c.component && c.component()}

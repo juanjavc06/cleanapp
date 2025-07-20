@@ -9,7 +9,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet"
-import type { FilterDefinition } from "@/models/filter-definition"
+import type { FilterDefinition, FilterValue } from "@/features/filters/models/filter-definition"
 import {
   Form,
   FormControl,
@@ -87,12 +87,13 @@ export function FilterDrawer<TSchema extends ZodTypeAny>({
                       //   <FormControl>
                           <Component
                             value={field.value}
-                            onChange={(val) => {
-                              field.onChange(val)
-                              const shouldClean = f.cleanValueCondition?.(val)
+                            onChange={(val: FilterValue<any>) => {
+                              field.onChange(val.value)
+                              const shouldClean = f.cleanValueCondition?.(val.value)
                               onChange({
                                 ...f,
-                                value: shouldClean ? undefined : val,
+                                value: shouldClean ? undefined : val.value,
+                                labelName: val.labelName,
                               })
                             }}
                           />

@@ -9,7 +9,7 @@ import { Spin } from "@/components/spin"
 import { FiFilter, FiDownload, FiUserPlus, FiEdit, FiTrash } from "react-icons/fi"
 
 import { usePagination } from "@/hooks/use-pagination"
-import type { FilterDefinition, FilterComponentProps } from "@/models/filter-definition"
+import type { FilterDefinition, FilterComponentProps } from "@/features/filters/models/filter-definition"
 import type { User } from "@/features/users/models/user.model"
 import { getUsers, exportUsers } from "@/features/users/services/user.service"
 import { z } from "zod"
@@ -21,7 +21,7 @@ import { AvatarUser } from "@/features/users/components/avatar-user"
 
 import { useControls } from "@/features/filters/hooks/use-controls"
 import { FilterSortBadgeList } from "@/features/filters/components/FilterSortsBadgeList"
-import { FilterDrawer, FilterSelect } from "@/components/filters"
+import { FilterDrawer, FilterSelect } from "@/features/filters"
 
 export default function UsuariosPage() {
   const {
@@ -89,15 +89,13 @@ export default function UsuariosPage() {
       value: pagination.meta.filters?.active,
       component: (p: FilterComponentProps<boolean>) => (
         <FilterSelect<boolean>
-
           value={p.value}
           onChange={p.onChange}
-
           placeholder="Seleccione"
           allowClear
           options={[
-            { label: "Activos", value: true },
-            { label: "Inactivos", value: false },
+            { labelName: "Activos", value: true },
+            { labelName: "Inactivos", value: false },
           ]}
         />
       ),

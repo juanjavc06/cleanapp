@@ -1,7 +1,7 @@
 // /features/filters/hooks/useControls.ts
 
 import { ReactNode, useCallback, useState } from "react"
-import type { FilterDefinition } from "@/models/filter-definition"
+import type { FilterDefinition } from "@/features/filters/models/filter-definition"
 
 export type ControlType = "filter" | "sort"
 
@@ -9,7 +9,7 @@ export interface FilterSortControl {
   key: string
   label: string
   value: any
-  labelValue?: string
+  labelName?: string
   component?: () => ReactNode
   definition?: FilterDefinition
   type: ControlType
@@ -33,7 +33,7 @@ export function useControls({ onFilterChange, onSortChange }: UseControlsOptions
                 key: filter.key,
                 label: filter.label ?? filter.key,
                 value: filter.value,
-                labelValue: filter.valueLabel,
+                labelName: filter.labelName,
                 type: "filter",
                 definition: filter,
               },
@@ -46,12 +46,12 @@ export function useControls({ onFilterChange, onSortChange }: UseControlsOptions
     [onFilterChange]
   )
 
-  const setSort = useCallback((key: string, direction: 1 | -1 | undefined, component: ReactNode, label?: string, labelValue?: string) => {
+  const setSort = useCallback((key: string, direction: 1 | -1 | undefined, component: ReactNode, label?: string, labelName?: string) => {
     setControls((prev) => {
       const filtered = prev.filter((c) => !(c.key === key && c.type === "sort"))
       return direction === undefined
         ? filtered
-        : [...filtered, { key, label: label ?? key, value: direction, labelValue, type: "sort", component }]
+        : [...filtered, { key, label: label ?? key, value: direction, labelName, type: "sort", component }]
     })
 
     onSortChange?.(key, direction)
