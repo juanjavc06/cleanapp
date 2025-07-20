@@ -8,10 +8,8 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import type { FilterComponentProps } from "@/models/filter-definition"
-import * as SelectPrimitive from "@radix-ui/react-select"
-import { ChevronDownIcon } from "lucide-react";
 
-import { IoClose } from "react-icons/io5";
+
 interface Option<T> {
   label: string
   value: T

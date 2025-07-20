@@ -83,8 +83,8 @@ export function FilterDrawer<TSchema extends ZodTypeAny>({
                     control={form.control}
                     name={f.key as any}
                     render={({ field }) => (
-                      <FormItem className="space-y-2">
-                        <FormControl>
+                      // <FormItem className="space-y-2">
+                      //   <FormControl>
                           <Component
                             value={field.value}
                             onChange={(val) => {
@@ -96,9 +96,9 @@ export function FilterDrawer<TSchema extends ZodTypeAny>({
                               })
                             }}
                           />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
+                      //   </FormControl>
+                      //   <FormMessage />
+                      // </FormItem>
                     )}
                   />
                 )

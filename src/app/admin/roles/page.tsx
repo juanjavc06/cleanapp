@@ -12,9 +12,9 @@ import { Spin } from "@/components/spin"
 
 import { FiPlus, FiFilter, FiDownload, FiEdit, FiTrash2, } from "react-icons/fi"
 
-import { usePaginationFiltersSort } from "@/hooks/use-pagination-filters-sort"
+import { usePagination } from "@/hooks/use-pagination"
 
-import { FilterSortBadgeList } from "@/components/FiltersBadgeList"
+import { FilterSortBadgeList } from "@/components/filters/FiltersBadgeList"
 import { FilterDrawer, FilterSelect, } from "@/components/filters"
 import type { FilterDefinition, FilterComponentProps, } from "@/models/filter-definition"
 
@@ -23,16 +23,13 @@ import { z } from "zod"
 export default function RolesPage() {
 
   const {
-    valueUpdated,
+    
     pagination,
-
-    updatePagination,
     setPagination,
-    controls,
-    setFilter,
-    setSort,
-    removeControl,
-  } = usePaginationFiltersSort<Role>()
+    updateMetaData
+    // setPaginationState,
+
+  } = usePagination<Role>()
 
   const { sorts, filters } = pagination.meta
 
@@ -46,33 +43,34 @@ export default function RolesPage() {
     editable: z.boolean().optional(),
   })
 
-  const filterDefinitions: FilterDefinition[] = useMemo(
-    () => [
-      {
-        key: "editable",
-        label: "¿Se puede editar el rol?",
-        value: pagination.meta.filters?.editable,//( as boolean | undefined) ?? false,
-        Component: (p: FilterComponentProps<boolean>) => (
-          <FilterSelect<boolean>
-            {...p}
-            placeholder="Seleccione"
-            allowClear
-            options={[
-              { label: "Editable", value: true },
-              { label: "No editable", value: false },
-            ]}
-          />
-        ),
-      },
-    ],
-    [pagination.meta.filters]
-  )
+  // const filterDefinitions: FilterDefinition[] = useMemo(
+  //   () => [
+  //     {
+  //       key: "editable",
+  //       label: "¿Se puede editar el rol?",
+  //       value: pagination.meta.filters?.editable,//( as boolean | undefined) ?? false,
+  //       Component: (p: FilterComponentProps<boolean>) => (
+  //         <FilterSelect<boolean>
+  //           {...p}
+  //           placeholder="Seleccione"
+  //           allowClear
+  //           options={[
+  //             { label: "Editable", value: true },
+  //             { label: "No editable", value: false },
+  //           ]}
+  //         />
+  //       ),
+  //     },
+  //   ],
+  //   [pagination.meta.filters]
+  // )
 
 
   const loadRoles = async ({ _search = false } = {}) => {
     try {
       setLoading(true)
       const data = await getRoles(pagination.meta)
+      // setPaginationState({ ...pagination, data: data.data })
       setPagination({ ...pagination, data: data.data })
     } catch (e) {
       console.error(e)
@@ -81,9 +79,9 @@ export default function RolesPage() {
     }
   }
 
-  useEffect(() => {
-    loadRoles()
-  }, [valueUpdated])
+  // useEffect(() => {
+  //   loadRoles()
+  // }, [valueUpdated])
 
   const handleEdit = (id?: string) => {
     setCurrentId(id)
@@ -107,16 +105,16 @@ export default function RolesPage() {
       ? 1
       : (currentDirection === 1 ? -1 : undefined)
 
-    setSort(key, direction, "Nombre")
+    // setSort(key, direction, "Nombre")
   }
 
   const handleFilterChange = (key: string, value: any) => {
-    setFilter(key, value, key)
+    // setFilter(key, value, key)
   }
 
   const handleClear = () => {
-    filterDefinitions.forEach((f) => removeControl(f.key, "filter"))
-    setDrawerOpen(false)
+    // filterDefinitions.forEach((f) => removeControl(f.key, "filter"))
+    // setDrawerOpen(false)
   }
 
   return (
@@ -129,7 +127,7 @@ export default function RolesPage() {
             <Input
               placeholder="Buscar roles..."
               value={pagination.meta.search ?? ""}
-              onChange={(e) => setFilter("search", e.target.value, "Búsqueda")}
+              // onChange={(e) => setFilter("search", e.target.value, "Búsqueda")}
               className="w-full sm:w-64"
             />
             <Button variant="outline" onClick={() => setDrawerOpen(true)}>
@@ -146,10 +144,10 @@ export default function RolesPage() {
             Crear rol
           </Button>
         </div>
-        <FilterSortBadgeList
+        {/* <FilterSortBadgeList
           controls={controls}
           onRemove={removeControl}
-        />
+        /> */}
         <Table>
           <TableHeader>
             <TableRow>
@@ -192,12 +190,12 @@ export default function RolesPage() {
         <div className="flex justify-between">
           <PaginationLimitSelector
             value={pagination.meta.limit}
-            onChange={limit => updatePagination({limit: limit})}
+            onChange={limit => updateMetaData({limit: limit})}
           />
           <Paginator
             className="justify-end"
             meta={pagination.meta}
-            onChangePage={page => updatePagination({page: page})}
+            onChangePage={page => updateMetaData({page: page})}
           />
         </div>
 
@@ -210,7 +208,7 @@ export default function RolesPage() {
           roleId={currentId}
           onSaved={handleSaved}
         />
-        <FilterDrawer
+        {/* <FilterDrawer
           title="Filtros"
 
           open={drawerOpen}
@@ -220,7 +218,7 @@ export default function RolesPage() {
           schema={filterSchema}
           onChange={handleFilterChange}
           onClear={handleClear}
-        />
+        /> */}
       </div>
     </Spin>
   )

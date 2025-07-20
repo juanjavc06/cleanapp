@@ -17,7 +17,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { FiMoreVertical, FiPlus } from "react-icons/fi"
-import { usePaginationFiltersSort } from "@/hooks/use-pagination-filters-sort"
+import { usePagination } from "@/hooks/use-pagination"
 import { Pagination, PaginationMeta } from "@/models/pagination"
 
 /* ---------- Adaptador ---------- */
@@ -54,7 +54,7 @@ export function Select<T>({
   const [loading, setLoading] = useState(false)
 
   /* listado paginado */
-  const { pagination, setPagination } = usePaginationFiltersSort<T>()
+  const { pagination, setPagination, setPaginationState } = usePagination<T>()
 
   /* ítem seleccionado (objeto completo) */
   const [selectedItem, setSelectedItem] = useState<T | null>(null)
@@ -101,7 +101,7 @@ export function Select<T>({
       setLoading(true)
       pagination.meta.search = search;
       const data = await adapter.fetchData(pagination.meta)
-      setPagination({ ...pagination, data: data.data })
+      setPaginationState({ ...pagination, data: data.data })
     } catch (e) {
       console.error(e)
     } finally {
