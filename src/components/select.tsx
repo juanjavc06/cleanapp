@@ -54,7 +54,7 @@ export function Select<T>({
   const [loading, setLoading] = useState(false)
 
   /* listado paginado */
-  const { pagination, setPagination, setPaginationState } = usePagination<T>()
+  const { pagination, setPagination, updateMetaData } = usePagination<T>()
 
   /* ítem seleccionado (objeto completo) */
   const [selectedItem, setSelectedItem] = useState<T | null>(null)
@@ -101,7 +101,7 @@ export function Select<T>({
       setLoading(true)
       pagination.meta.search = search;
       const data = await adapter.fetchData(pagination.meta)
-      setPaginationState({ ...pagination, data: data.data })
+      setPagination({ ...pagination, data: data.data })
     } catch (e) {
       console.error(e)
     } finally {

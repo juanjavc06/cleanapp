@@ -108,6 +108,8 @@ export default function UsuariosPage() {
           />
         ),
       } as FilterDefinition<boolean>,
+
+      
       {
         key: "rol_id",
         label: "Rol",
@@ -116,6 +118,8 @@ export default function UsuariosPage() {
           <FilterRole value={p.value} onChange={p.onChange} />
         ),
       } as FilterDefinition<string>,
+
+
       {
         key: "dateRange",
         label: "Fechas",
@@ -176,7 +180,7 @@ export default function UsuariosPage() {
     setFilterControl(filter)
 
   }
-  
+
   const handleExport = async (format: 'csv' | 'xls' | 'pdf') => {
     try {
       const blob = await exportUsers(format, pagination.meta)
