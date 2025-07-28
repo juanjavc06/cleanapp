@@ -2,6 +2,53 @@
 
 Este módulo se encarga de la gestión de archivos dentro de la aplicación. Proporciona un conjunto de servicios y controladores para subir, actualizar y eliminar archivos. A continuación se detallan los campos principales de la entidad que representa a los archivos y de los DTOs utilizados para su manipulación.
 
+## Estructura general
+
+```
+src/modules/storage
+├── application
+│   ├── interfaces
+│   │   └── file-storage.interface.ts
+│   └── services
+│       ├── file.service.ts
+│       └── tests/
+├── domain
+│   ├── entities
+│   │   └── file.entity.ts
+│   └── interfaces
+│       ├── file-props.interface.ts
+│       └── file-repository.interface.ts
+├── infrastructure
+│   ├── database
+│   │   ├── repositories
+│   │   │   ├── file.repository.ts
+│   │   │   └── tests/
+│   │   └── schemas
+│   │       └── file.schema.ts
+│   └── storage
+│       ├── in-memory-storage.adapter.ts
+│       ├── minio-storage.adapter.ts
+│       ├── s3aws.storage.ts
+│       └── tests/
+├── presentation
+│   └── controllers
+│       └── file.controller.ts
+├── storage-locations.ts
+└── storage.module.ts
+```
+
+## Archivos principales
+- **storage.module.ts**: registra servicios y controladores del módulo.
+- **storage-locations.ts**: define carpetas comunes para organizar archivos.
+- **application/interfaces/file-storage.interface.ts**: contrato de los adaptadores de almacenamiento.
+- **application/services/file.service.ts**: lógica para subir, reemplazar y eliminar archivos.
+- **domain/entities/file.entity.ts**: modelo de archivo con su historial.
+- **domain/interfaces/file-repository.interface.ts**: define operaciones del repositorio.
+- **infrastructure/database**: implementación con Mongoose del repositorio y el esquema `file.schema.ts`.
+- **infrastructure/storage/**: adaptadores a distintos proveedores (memoria, MinIO, S3).
+- **presentation/controllers/file.controller.ts**: expone las rutas HTTP.
+
+
 ## Entidad `File`
 La entidad `File` se encuentra en `src/modules/storage/domain/entities/file.entity.ts` y contiene la siguiente información:
 
