@@ -3,9 +3,10 @@
 ## Requisitos previos
 
 - Tener instalados **Node.js** y **npm**.
-- Tener instalado **Docker**.
-- Contar con una instancia de **MongoDB** (puede ejecutarse en Docker).
-- Contar con una instancia de **Minio** o compatible con S3 (puede ejecutarse en Docker).
+
+- Tener instalado **Docker** para levantar los servicios.
+- Disponer de una instancia de **MongoDB** (se iniciará con Docker).
+- Disponer de una instancia de **Minio** o compatible con S3 (se iniciará con Docker).
 
 ## Instalación del proyecto
 
@@ -27,6 +28,25 @@ docker run -d --name minio \
 docker run -d --name mongodb -p 27017:27017 \
   mongo@sha256:3e8fd506d185ea100867c9da5f90414cee744d1545449038c60190f3fd3cc274
 ```
+
+Una vez iniciados los contenedores, copia el archivo de ejemplo de variables de entorno:
+
+```bash
+cp ".env copy.ref" .env
+```
+
+Este archivo define la configuración necesaria para conectarse a MongoDB y Minio.
+
+### Variables de entorno principales
+
+En `.env` encontrarás variables como:
+
+- `MONGO_URI`: cadena de conexión hacia la base de datos MongoDB.
+- `STORAGE_DRIVER`: indica el tipo de almacenamiento; usa `minio` para emplear Minio.
+- `MINIO_ENDPOINT` y `MINIO_PORT`: dirección y puerto donde corre Minio.
+- `MINIO_ACCESS_KEY` y `MINIO_SECRET_KEY`: credenciales de acceso al servicio.
+- `MINIO_PUBLIC_URL` y `BASE_STORAGE_URL`: URL pública para generar enlaces a los archivos.
+
 
 ## Ejecutar la aplicación
 
