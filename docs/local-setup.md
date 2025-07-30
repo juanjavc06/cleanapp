@@ -3,6 +3,7 @@
 ## Requisitos previos
 
 - Tener instalados **Node.js** y **npm**.
+
 - Tener instalado **Docker** para levantar los servicios.
 - Disponer de una instancia de **MongoDB** (se iniciará con Docker).
 - Disponer de una instancia de **Minio** o compatible con S3 (se iniciará con Docker).
@@ -41,10 +42,11 @@ Este archivo define la configuración necesaria para conectarse a MongoDB y Mini
 En `.env` encontrarás variables como:
 
 - `MONGO_URI`: cadena de conexión hacia la base de datos MongoDB.
-- `STORAGE_DRIVER`: indica el tipo de almacenamiento; usa `s3` para emplear Minio.
+- `STORAGE_DRIVER`: indica el tipo de almacenamiento; usa `minio` para emplear Minio.
 - `MINIO_ENDPOINT` y `MINIO_PORT`: dirección y puerto donde corre Minio.
 - `MINIO_ACCESS_KEY` y `MINIO_SECRET_KEY`: credenciales de acceso al servicio.
 - `MINIO_PUBLIC_URL` y `BASE_STORAGE_URL`: URL pública para generar enlaces a los archivos.
+
 
 ## Ejecutar la aplicación
 
