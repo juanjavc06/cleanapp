@@ -58,8 +58,12 @@ $ npm run start:prod
 3. Asegúrate de tener Docker instalado y levanta las instancias de **Minio** y **MongoDB** con:
 
    ```bash
-   docker run -d --name minio -p 9000:9000 -p 9001:9001 \
+   docker run -d --name minio \
+     -p 9000:9000 -p 9001:9001 \
+     -e MINIO_ROOT_USER=minio \
+     -e MINIO_ROOT_PASSWORD=minio123 \
      quay.io/minio/minio:latest server /data --console-address ":9001"
+
    docker run -d --name mongodb -p 27017:27017 \
      mongo@sha256:3e8fd506d185ea100867c9da5f90414cee744d1545449038c60190f3fd3cc274
    ```
