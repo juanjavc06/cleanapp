@@ -28,8 +28,9 @@ Repositorio inicial de [Nest](https://github.com/nestjs/nest) con TypeScript.
 ## Requisitos previos
 
 - Tener instalados **Node.js** y **npm**.
-- Contar con una instancia de **MongoDB** en funcionamiento.
-- Contar con una instancia de **Minio** (o compatible con S3) en funcionamiento.
+- Tener instalado **Docker**.
+- Contar con una instancia de **MongoDB** en funcionamiento (puede ejecutarse en Docker).
+- Contar con una instancia de **Minio** (o compatible con S3) en funcionamiento (puede ejecutarse en Docker).
 
 ## Instalación del proyecto
 
@@ -54,7 +55,14 @@ $ npm run start:prod
 
 1. Copia `.env copy.ref` a `.env` y ajusta las variables a tu entorno.
 2. Instala las dependencias con `npm install`.
-3. Asegúrate de que MongoDB y Minio estén corriendo.
+3. Asegúrate de tener Docker instalado y levanta las instancias de **Minio** y **MongoDB** con:
+
+   ```bash
+   docker run -d --name minio -p 9000:9000 -p 9001:9001 \
+     quay.io/minio/minio:latest server /data --console-address ":9001"
+   docker run -d --name mongodb -p 27017:27017 \
+     mongo@sha256:3e8fd506d185ea100867c9da5f90414cee744d1545449038c60190f3fd3cc274
+   ```
 4. Ejecuta la aplicación en modo desarrollo:
 
 ```bash
