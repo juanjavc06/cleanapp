@@ -5,12 +5,12 @@ import { UserFiltersDto } from '../dto/user-filters.dto';
 import { UserRepository } from '../../domain/repositories/user.repository';
 import { User } from '../../domain/entities/user.entity';
 import { stringify } from 'csv/sync';
-import { TDocumentDefinitions } from 'pdfmake/interfaces';
+import { ContentText, TDocumentDefinitions } from 'pdfmake/interfaces';
 import { createPdf } from 'src/shared/resources/pdfmake';
 
 @Injectable()
 export class UserExportService {
-  constructor(private readonly repository: UserRepository) {}
+  constructor(private readonly repository: UserRepository) { }
 
   private async loadData(query: PaginationQueryDto<UserFiltersDto>): Promise<User[]> {
     const { data } = await this.repository.findPaginated(query);
@@ -45,8 +45,11 @@ export class UserExportService {
       ...data.map(u => [u.name, u.familyName, u.email]),
     ];
 
-    const filtersText = query.filters
-      ? { text: `Filtros: ${JSON.stringify(query.filters)}`, margin: [0, 0, 0, 10] }
+    const filtersText: ContentText | undefined = query.filters
+      ? {
+        text: `Filtros: ${JSON.stringify(query.filters)}`,
+        margin: [0, 0, 0, 10],
+      }
       : undefined;
 
      const doc: TDocumentDefinitions = {
