@@ -99,7 +99,7 @@ export class UserController {
         return res.send(buffer);
     }
 
-    @Get('export/pdf')
+/*     @Get('export/pdf')
     async exportPdf(
         @Query() query: PaginationQueryDto<UserFiltersDto>,
         @Res() res: Response,
@@ -108,5 +108,5 @@ export class UserController {
         res.setHeader('Content-Type', 'application/pdf');
         res.setHeader('Content-Disposition', 'attachment; filename="users.pdf"');
         return res.send(buffer);
-    }
+    } */
 }

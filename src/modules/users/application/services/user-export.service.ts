@@ -37,7 +37,7 @@ export class UserExportService {
     return Buffer.from(header + rows);
   }
 
-  async exportPDF(query: PaginationQueryDto<UserFiltersDto>): Promise<Buffer> {
+/*  async exportPDF(query: PaginationQueryDto<UserFiltersDto>): Promise<Buffer> {
     const data = await this.loadData(query);
 
     const tableBody = [
@@ -49,7 +49,7 @@ export class UserExportService {
       ? { text: `Filtros: ${JSON.stringify(query.filters)}`, margin: [0, 0, 0, 10] }
       : undefined;
 
-    const doc: TDocumentDefinitions = {
+     const doc: TDocumentDefinitions = {
       defaultStyle: { font: 'DejaVu' },
       content: [
         { text: 'Usuarios', style: 'header' },
@@ -59,5 +59,5 @@ export class UserExportService {
     };
 
     return createPdf(doc);
-  }
+  } */
 }
