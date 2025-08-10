@@ -28,6 +28,11 @@ export class CreateUserDto {
   @IsString()
   password: string;
 
+  @ValidateNested()
+  @Type(() => FileMetaDto)
+  @IsOptional()
+  avatar?: FileMetaDto;
+
   @IsString()
   @IsOptional()
   color: string;

@@ -12,6 +12,7 @@ const mockRepo = {
     create: jest.fn(),
     findAll: jest.fn(),
     findById: jest.fn(),
+    findByEmail: jest.fn(),
     update: jest.fn(),
     delete: jest.fn(),
     findPaginated: jest.fn(),
@@ -133,7 +134,7 @@ describe('UserService', () => {
         mockRepo.update.mockResolvedValue({ _id: '1', avatar: { _id: 'f' } });
         const file = {} as any;
         const result = await service.setAvatar('1', file);
-        expect(mockFileService.uploadFile).toHaveBeenCalledWith({ file, bucket: 'avatar-path', url: 'users/1/avatar', path: '' });
+        expect(mockFileService.uploadFile).toHaveBeenCalledWith({ file, bucket: 'avatar-path', url: '/users/1/avatar', path: '' });
         expect(result).toEqual({ _id: '1', avatar: { _id: 'f' } });
     });
 
@@ -143,7 +144,7 @@ describe('UserService', () => {
         mockRepo.update.mockResolvedValue({ _id: '1', avatar: { _id: 'f', key: 'k2' } });
         const file = {} as any;
         const result = await service.setAvatar('1', file);
-        expect(mockFileService.updateFile).toHaveBeenCalledWith({ id: 'f', bucket: 'avatar-path', file, url: 'users/1/avatar' });
+        expect(mockFileService.updateFile).toHaveBeenCalledWith({ id: 'f', bucket: 'avatar-path', file, url: '/users/1/avatar' });
         expect(result).toEqual({ _id: '1', avatar: { _id: 'f', key: 'k2' } });
     });
 
