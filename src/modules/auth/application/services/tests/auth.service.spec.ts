@@ -8,6 +8,7 @@ import { UnauthorizedException, NotFoundException } from '@nestjs/common';
 import { Session } from '../../../domain/entities/session.entity';
 import { PasswordForgot } from '../../../domain/entities/password-forgot.entity';
 import { SessionAttempt } from '../../../domain/entities/session-attempt.entity';
+import { hashPassword } from 'src/shared/utils/password-hash';
 
 jest.mock('nodemailer', () => ({
   createTransport: jest.fn(() => ({ sendMail: jest.fn().mockResolvedValue({}) })),
@@ -47,10 +48,12 @@ describe('AuthService', () => {
 
     service = module.get<AuthService>(AuthService);
     jest.clearAllMocks();
+    process.env.SECRET = 'secret';
   });
 
   it('should login a user', async () => {
-    mockUserRepo.findByEmail.mockResolvedValue({ _id: '1', email: 'a@a.com', password: 'hashed', active: true });
+    const hashed = await hashPassword('pass');
+    mockUserRepo.findByEmail.mockResolvedValue({ _id: '1', email: 'a@a.com', password: hashed, active: true });
     mockAttemptRepo.findRecentFailed.mockResolvedValue([]);
     mockSessionRepo.create.mockResolvedValue(new Session('s1', '1', new Date(), false, true, 'ip'));
     mockAttemptRepo.create.mockResolvedValue({});
@@ -61,7 +64,8 @@ describe('AuthService', () => {
   });
 
   it('should throw on invalid credentials', async () => {
-    mockUserRepo.findByEmail.mockResolvedValue({ _id: '1', email: 'a@a.com', password: 'hashed', active: true });
+    const hashed = await hashPassword('pass');
+    mockUserRepo.findByEmail.mockResolvedValue({ _id: '1', email: 'a@a.com', password: hashed, active: true });
     mockAttemptRepo.findRecentFailed.mockResolvedValue([]);
     await expect(service.login({ email: 'a@a.com', password: 'bad' }, 'ip')).rejects.toThrow(UnauthorizedException);
     expect(mockAttemptRepo.create).toHaveBeenCalled();

@@ -1,6 +1,6 @@
 import { IsOptional, IsNumber, IsString, IsEnum, ValidateNested, IsObject, IsArray } from 'class-validator';
 import { Type } from 'class-transformer';
-import { SortOrder } from 'mongoose';
+import type { SortOrder } from 'mongoose';
 
 
 
@@ -21,8 +21,10 @@ export class PaginationQueryDto<TFilters = Record<string, any>, TSort = Record<s
 
   @IsOptional()
   @IsArray()
-  sorts: TSort;
+  sorts?: TSort;
 
   @IsOptional()
   filters?: TFilters[];
 }
+
+export type { SortOrder };

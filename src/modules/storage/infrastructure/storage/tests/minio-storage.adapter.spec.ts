@@ -31,7 +31,7 @@ describe('MinioStorageAdapter', () => {
             originalname: 't.txt',
             buffer: Buffer.from(''),
             size: 0,
-        } as any, 'b');
+        } as any, 'b', 'url');
         expect(putObject).toHaveBeenCalled();
         expect(result.bucket).toBe('b');
     });
@@ -42,7 +42,7 @@ describe('MinioStorageAdapter', () => {
             originalname: 't.txt',
             buffer: Buffer.from(''),
             size: 0,
-        } as any, 'bucket/prefix', 'key');
+        } as any, 'bucket/prefix', 'url', 'key');
         expect(putObject).toHaveBeenCalledWith('app', 'bucket/prefix/key', expect.any(Buffer));
     });
 

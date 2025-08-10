@@ -11,6 +11,7 @@ import { MongoUserRepository } from "../user.repository";
 import { User } from "../../../../domain/entities/user.entity";
 import { UserRepository } from "src/modules/users/domain/repositories/user.repository";
 import { File } from "src/modules/storage/domain/entities/file.entity";
+import { hashPassword } from "src/shared/utils/password-hash";
 
 
 describe('UserRepository', () => {
@@ -62,11 +63,12 @@ describe('UserRepository', () => {
             size: 1,
             url: '/a.png',
         });
+        const hashed = await hashPassword('admin');
         const user = await repository.create(User.create({
             name: 'Admin',
             familyName: 'Admin',
             email: 'admin@admin.com',
-            password: 'admin',
+            password: hashed,
             avatar,
             color: 'admin',
             rol_id: '6840752eb89ff36c4853013e',
@@ -77,7 +79,7 @@ describe('UserRepository', () => {
         expect(user.name).toBe('Admin');
         expect(user.familyName).toBe('Admin');
         expect(user.email).toBe('admin@admin.com');
-        expect(user.password).not.toBe('admin');
+        expect(user.password).toBe(hashed);
         expect((user.avatar as any).bucket).toBe('b');
     })
 
