@@ -48,6 +48,7 @@ export default function UsuariosPage() {
           ...prev.meta,
           filters: {
             ...prev.meta.filters,
+            [key]: value === undefined ? undefined : value,
             [key]: value === undefined ? undefined : value
           }
         }

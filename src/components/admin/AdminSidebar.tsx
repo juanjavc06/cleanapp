@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useState } from "react"
-import { Users, Shield, ChevronLeft, ChevronRight } from "lucide-react"
+import { Users, Shield,Folder, ChevronLeft, ChevronRight } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -56,6 +56,7 @@ export default function AdminSidebar() {
       <nav className="space-y-2">
         <NavItem href="/admin/usuarios" label="Usuarios" Icon={Users} />
         <NavItem href="/admin/roles" label="Roles" Icon={Shield} />
+        <NavItem href="/admin/projects" label="Projectos" Icon={Folder} />
       </nav>
     </aside>
   )
