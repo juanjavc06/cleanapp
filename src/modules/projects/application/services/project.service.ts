@@ -1,7 +1,13 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
-import { Project } from '../../domain/entities/project.entity';
-import { ProjectProps, ProjectUpdateProps } from '../../domain/interfaces/project-props.interface';
-import { ProjectRepository } from '../../domain/repositories/project.repository';
+import { Injectable, NotFoundException } from "@nestjs/common";
+import { Project } from "../../domain/entities/project.entity";
+import {
+  ProjectProps,
+  ProjectUpdateProps,
+} from "../../domain/interfaces/project-props.interface";
+import { ProjectRepository } from "../../domain/repositories/project.repository";
+import { PaginationQueryDto } from "src/shared/application/dtos/pagination-query.dto";
+import { PaginatedResult } from "src/shared/application/dtos/paginationMeta.dto";
+import { ProjectFilterDto } from "../dto/project-filters.dto";
 
 @Injectable()
 export class ProjectService {
@@ -9,6 +15,25 @@ export class ProjectService {
 
     async createProject(projectProps: ProjectProps): Promise<Project> {
         return this.projectRepository.create(Project.create(projectProps));
+    }
+
+      async getProjects(query: PaginationQueryDto<ProjectFilterDto>,): Promise<PaginatedResult<Project>> {
+        return this.projectRepository.findPaginated(query);
+    }
+
+    async findProjects(): Promise<Project[]>{
+        return this.projectRepository.findAll();
+    }
+
+    async findProjectById(id: string): Promise<Project> {
+        const project = await this.projectRepository.findById(id);
+        if (!project) {
+            throw new NotFoundException(`Project ${id} no encontrado`);
+        }
+        return project;
+    }
+    async findAllProjects(): Promise<Project[]> {
+        return this.projectRepository.findAll();
     }
 
     async updateProject(id: string, data: ProjectUpdateProps): Promise<Project | null> {

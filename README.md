@@ -9,6 +9,7 @@ Bienvenido al código de la plataforma. Este repositorio usa [NestJS](https://ne
 - [Guía NestJS](docs/nestjs-guide.md)
 - [Autenticación y endpoints](docs/auth-endpoints.md)
 - [Ordenamiento y paginación](docs/sorting.md)
+- [Arquitectura](docs/architecture.md)
 
 ### Módulos
 
