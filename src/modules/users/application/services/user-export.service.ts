@@ -36,31 +36,4 @@ export class UserExportService {
       .join('\n');
     return Buffer.from(header + rows);
   }
-
-/*  async exportPDF(query: PaginationQueryDto<UserFiltersDto>): Promise<Buffer> {
-    const data = await this.loadData(query);
-
-    const tableBody = [
-      ['Name', 'Family Name', 'Email'],
-      ...data.map(u => [u.name, u.familyName, u.email]),
-    ];
-
-    const filtersText: ContentText | undefined = query.filters
-      ? {
-        text: `Filtros: ${JSON.stringify(query.filters)}`,
-        margin: [0, 0, 0, 10],
-      }
-      : undefined;
-
-     const doc: TDocumentDefinitions = {
-      defaultStyle: { font: 'DejaVu' },
-      content: [
-        { text: 'Usuarios', style: 'header' },
-        ...(filtersText ? [filtersText] : []),
-        { table: { body: tableBody } },
-      ],
-    };
-
-    return createPdf(doc);
-  } */
 }

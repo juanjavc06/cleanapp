@@ -21,7 +21,11 @@ export class UserService {
         private readonly avatarLocation: string,
     ) { }
 
-    async createUser(userProps: UserProps, file?: Express.Multer.File): Promise<User> {
+    async createUser(
+        userProps: UserProps,
+        file?: Express.Multer.File
+    ): Promise<User> {
+        
         let userExists = await this.userRepository.findByEmail(userProps.email);
         if (userExists != null) throw new ConflictException(new UserAlreadyExistsError().message)
 

@@ -37,6 +37,7 @@
     "csv": "^6.4.1",
     "dotenv": "^16.5.0",
     "jsonwebtoken": "^9.0.2",
+    "jspdf": "^3.0.3",
     "mime-types": "^2.1.35",
     "minio": "^8.0.5",
     "mongoose": "^8.15.1",

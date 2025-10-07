@@ -1,6 +1,6 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Document } from 'mongoose';
-import { FieldType } from '../../application/enums/field-type.enum';
+import { FieldType } from '../../../application/enums/field-type.enum';
 
 @Schema({ timestamps: true })
 export class ProspectFieldSchemaClass {

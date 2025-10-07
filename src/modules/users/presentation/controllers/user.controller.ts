@@ -13,8 +13,8 @@ import { UserService } from "../../application/services/user.service";
 import { UserExportService } from "../../application/services/user-export.service";
 import { CreateUserDto } from "../../application/dto/create-user.dto";
 import { UpdateUserDto } from "../../application/dto/update-user.dto";
-// import { plainToInstance } from "class-transformer";
-// import { validate } from "class-validator";
+import { createUserDtoUserProps } from "../../application/mappers/createUserDtoToUserProps.map";
+
 import { validate } from 'class-validator'
 import { plainToInstance } from 'class-transformer'
 
@@ -40,7 +40,7 @@ export class UserController {
         @UploadedFile() avatar: Express.Multer.File,
         @Body() createdUser: CreateUserDto,
     ) {
-        return this.userService.createUser(createdUser, avatar);
+        return this.userService.createUser(createUserDtoUserProps(createdUser), avatar);
     }
 
     @Get(':id')
@@ -79,7 +79,6 @@ export class UserController {
     @UseInterceptors(FileInterceptor('avatar'))
     setAvatar(@Param('id', ParseObjectIdPipe) id: string, @UploadedFile() file: Express.Multer.File) {
         if (!file) throw new ConflictException('Es necesario indicar el avatar');
-
         return this.userService.setAvatar(id, file);
     }
 
