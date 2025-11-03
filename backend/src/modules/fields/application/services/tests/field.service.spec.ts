@@ -67,7 +67,7 @@ describe('FieldService', () => {
 
     const found = await service.findById(String(created._id));
     expect(found).toBeTruthy();
-    expect(found.field_key).toBe('status');
+    expect(found!.field_key).toBe('status');
   });
 
   it('updates a field', async () => {

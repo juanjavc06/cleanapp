@@ -1,0 +1,17 @@
+export enum FieldTypeEnum {
+  text = 'text',
+  longtext = 'longtext',
+  number = 'number',
+  currency = 'currency',
+  date = 'date',
+  datetime = 'datetime',
+  boolean = 'boolean',
+  select = 'select',
+  multiselect = 'multiselect',
+  email = 'email',
+  phone = 'phone',
+  url = 'url',
+  user = 'user',
+  company = 'company',
+  relation = 'relation',
+}

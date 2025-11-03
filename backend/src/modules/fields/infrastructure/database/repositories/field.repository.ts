@@ -4,35 +4,48 @@ import { Model } from 'mongoose';
 import { PaginationQueryDto } from 'src/shared/application/dtos/pagination-query.dto';
 import { PaginatedResult } from 'src/shared/application/dtos/paginationMeta.dto';
 import { prepareSortArgument } from 'src/shared/utils/convert-sort-array';
+import { Field } from '../../../domain/entities/field.entity';
+import { FieldRepository } from '../../../domain/repositories/field.repository';
 
 @Injectable()
-export class MongoFieldRepository {
+export class MongoFieldRepository implements FieldRepository {
   constructor(@InjectModel('Field') private readonly model: Model<any>) {}
 
-  async findAll(): Promise<any[]> {
-    return this.model.find();
+  private toEntity(doc: any): Field {
+    if (!doc) return null as unknown as Field;
+    const obj = typeof doc.toObject === 'function' ? doc.toObject() : doc;
+    return Field.fromObject(obj);
   }
 
-  async findById(id: string): Promise<any | null> {
-    return this.model.findById(id);
+  async findAll(): Promise<Field[]> {
+    const docs = await this.model.find();
+    return docs.map((d) => this.toEntity(d));
   }
 
-  async create(data: any): Promise<any> {
+  async findById(id: string): Promise<Field | null> {
+    const doc = await this.model.findById(id);
+    return doc ? this.toEntity(doc) : null;
+  }
+
+  async create(data: any): Promise<Field> {
     const created = new this.model(data);
-    return created.save();
+    const saved = await created.save();
+    return this.toEntity(saved);
   }
 
-  async update(id: string, data: any): Promise<any | null> {
-    return this.model.findByIdAndUpdate(id, data, { new: true });
+  async update(id: string, data: any): Promise<Field | null> {
+    const updated = await this.model.findByIdAndUpdate(id, data, { new: true });
+    return updated ? this.toEntity(updated) : null;
   }
 
-  async delete(id: string): Promise<void> {
-    await this.model.findByIdAndDelete(id);
+  async delete(id: string): Promise<Field | null> {
+    const deleted = await this.model.findByIdAndDelete(id);
+    return deleted ? this.toEntity(deleted) : null;
   }
 
   async findPaginated(
     query: PaginationQueryDto<any>,
-  ): Promise<PaginatedResult<any>> {
+  ): Promise<PaginatedResult<Field>> {
     const { page = 1, limit = 10, search, sorts, filters = {} } = query;
 
     const { project_id, visible, required, readonly, indexed, unique_per_project, ...rest } =
@@ -62,7 +75,7 @@ export class MongoFieldRepository {
     ]);
 
     return {
-      data,
+      data: data.map((d) => this.toEntity(d)),
       meta: {
         total,
         limit: limit,

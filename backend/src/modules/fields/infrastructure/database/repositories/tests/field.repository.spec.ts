@@ -47,7 +47,7 @@ describe('MongoFieldRepository', () => {
 
     const found = await repository.findById(String(created._id));
     expect(found).toBeTruthy();
-    expect(found.field_key).toBe('status');
+    expect(found!.field_key).toBe('status');
   });
 
   it('should update a field', async () => {
