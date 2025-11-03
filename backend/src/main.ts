@@ -2,16 +2,17 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { ExpressAdapter } from '@nestjs/platform-express';
 
-
 import * as dotenv from 'dotenv';
 import { ValidationPipe } from '@nestjs/common';
 import { FileStorageInterface } from './modules/storage/application/interfaces/file-storage.interface';
 import { Express } from 'express';
+import mongoose from 'mongoose';
 
 
 dotenv.config();
 
 async function bootstrap() {
+  console.log("holaw");
   const app = await NestFactory.create(AppModule, new ExpressAdapter());
   app.useGlobalPipes(
     new ValidationPipe({
@@ -29,29 +30,14 @@ async function bootstrap() {
     optionsSuccessStatus: 200
   });
 
-  // Test storage adapter on startup
-  const storage = app.get<FileStorageInterface>('FileStorageInterface');
-  try {
-    await storage.uploadFile(
-      {
-        fieldname: 'file',
-        originalname: 'test.txt',
-        encoding: '7bit',
-        mimetype: 'text/plain',
-        size: 0,
-        buffer: Buffer.from(''),
-        destination: '',
-        filename: '',
-        path: '',
-        stream: undefined as any,
-      } as Express.Multer.File,
-      "",
-      'test'
-    );
-  } catch (err) {
-    console.error('Storage test failed:', err);
-  }
-
-  await app.listen(process.env.PORT ?? 3000);
+  console.log(`Application is running on port ${process.env.PORT}`);
+  await app.listen(process.env.PORT ?? 4000);
 }
-bootstrap();
+
+console.log("hola");
+try {
+  bootstrap();
+} catch (error) {
+  console.log(error);
+}
+

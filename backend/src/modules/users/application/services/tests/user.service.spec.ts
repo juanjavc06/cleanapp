@@ -92,7 +92,8 @@ describe('UserService', () => {
     });
 
     it('debe actualizar un usuario existente', async () => {
-        mockRepo.findById.mockResolvedValue({ _id: '1' });
+        mockRepo.findById.mockResolvedValue({ _id: '1', avatar: { _id: 'f' } });
+        mockFileService.deleteFile.mockResolvedValue(undefined);
         mockRepo.update.mockResolvedValue({ _id: '1', name: 'Nuevo' });
         const result = await service.updateUser('1', { name: 'Nuevo' });
         expect(result).toEqual({ _id: '1', name: 'Nuevo' });
@@ -104,12 +105,16 @@ describe('UserService', () => {
     });
 
     it('debe eliminar un usuario', async () => {
+        mockRepo.findById.mockResolvedValue({ _id: '1', avatar: { _id: 'f' } });
+        mockFileService.deleteFile.mockResolvedValue(undefined);
         mockRepo.delete.mockResolvedValue({ _id: '1' });
         const result = await service.deleteUser('1');
         expect(result).toEqual({ _id: '1' });
     });
 
     it('debe lanzar error si al eliminar no existe', async () => {
+        mockRepo.findById.mockResolvedValue({ _id: '1', avatar: { _id: 'f' } });
+        mockFileService.deleteFile.mockResolvedValue(undefined);
         mockRepo.delete.mockResolvedValue(null);
         await expect(service.deleteUser('1')).rejects.toThrow(NotFoundException);
     });
@@ -176,38 +181,5 @@ describe('UserService', () => {
         await expect(service.getAvatar('1')).rejects.toThrow(NotFoundException);
     });
 
-    //Debe crear un usuario
-    // it('Debe lanzar un error porque un usuario ya existe.', async () => {
-    //     await expect(mockRepo.create(User.create({
-    //         name: 'Admin',
-    //         familyName: 'Admin',
-    //         email: 'admin@admin.com',
-    //         password: 'admin',
-    //         avatar: 'admin',
-    //         color: 'admin',
-    //         rol_id: '1',
-    //     })))
-    //     // .rejects.toThrow(
-    //     //     'El usuario ya existe'
-    //     // )
-    //     ;
-    // })  
-    // it("Debe crear un usuario", async () => {
-    //     mockRepo.create.mockResolvedValue({ name: 'Admin' });
-    //     const result = await service.createUser(
-    //         <UserProps> {
-    //             name: 'Admin',
-    //             familyName: 'Admin',
-    //             email: 'admin@admin.com',
-    //             password: 'admin',
-    //             avatar: 'admin',
-    //             color: 'admin',
-    //             rol_id: '64d6d6d6d6d6d6d6d6d6d6d6',
-    //         }
-    //     );
-
-    //     expect(result).toEqual({ name: 'Admin' });
-    //     expect(mockRepo.create).toHaveBeenCalledWith(expect.any(User));
-    // })
 })
 

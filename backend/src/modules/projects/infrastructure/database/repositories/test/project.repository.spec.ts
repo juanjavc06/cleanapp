@@ -8,6 +8,9 @@ import { Project } from '../../../../domain/entities/project.entity';
 import { ProjectProps } from '../../../../domain/interfaces/project-props.interface';
 
 
+// Increase timeout for initial MongoDB binary download/startup
+jest.setTimeout(60000);
+
 describe('ProjectRepository', () => {
   let repository: MongoProjectRepository;
   let mongod: MongoMemoryServer;

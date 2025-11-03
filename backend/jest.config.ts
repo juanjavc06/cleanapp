@@ -13,6 +13,7 @@ const config: Config = {
   moduleNameMapper: {
     '^src/(.*)$': '<rootDir>/src/$1', // 👈 ahora sí funciona con tu tsconfig
   },
+  testTimeout: 60000,
 };
 
 export default config;
