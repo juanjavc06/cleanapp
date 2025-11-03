@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useState } from "react"
-import { Users, Shield, Folder, ChevronLeft, ChevronRight, List } from "lucide-react"
+import { Users, Shield, Folder, ChevronLeft, ChevronRight, List, ChevronDown } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -13,6 +13,7 @@ import {
 
 export default function AdminSidebar() {
   const [collapsed, setCollapsed] = useState(false)
+  const [prospectsOpen, setProspectsOpen] = useState(true)
 
   function NavItem({
     href,
@@ -57,7 +58,35 @@ export default function AdminSidebar() {
         <NavItem href="/admin/usuarios" label="Usuarios" Icon={Users} />
         <NavItem href="/admin/roles" label="Roles" Icon={Shield} />
         <NavItem href="/admin/projects" label="Projectos" Icon={Folder} />
-        <NavItem href="/admin/prospects" label="Prospectos" Icon={List} />
+        {/* Prospects submenu */}
+        <div className="space-y-1">
+          <button
+            onClick={() => !collapsed && setProspectsOpen((v) => !v)}
+            className="flex w-full items-center gap-2 p-2 rounded hover:bg-muted"
+          >
+            <List className="size-4" />
+            {!collapsed && <span className="flex-1 text-left">Prospectos</span>}
+            {!collapsed && (
+              <ChevronDown
+                className={`size-4 transition-transform ${prospectsOpen ? "rotate-180" : "rotate-0"}`}
+              />
+            )}
+          </button>
+          {/* Children hidden when collapsed */}
+          {!collapsed && prospectsOpen && (
+            <div className="ml-6 flex flex-col gap-1">
+              <Link href="/admin/prospects" className="flex items-center gap-2 p-2 rounded hover:bg-muted">
+                <span>Lista</span>
+              </Link>
+              <Link href="/admin/prospects/details" className="flex items-center gap-2 p-2 rounded hover:bg-muted">
+                <span>Detalles</span>
+              </Link>
+              <Link href="/admin/prospects/board" className="flex items-center gap-2 p-2 rounded hover:bg-muted">
+                <span>Board</span>
+              </Link>
+            </div>
+          )}
+        </div>
       </nav>
     </aside>
   )
