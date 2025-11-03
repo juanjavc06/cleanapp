@@ -7,6 +7,7 @@ import { ProjectsModule } from './modules/projects/project.module';
 import { MongooseModule } from '@nestjs/mongoose';
 import { FieldsModule } from './modules/fields/fields.module';
 import { FieldDefinitionsModule } from './modules/field-definitions/field-definitions.module';
+import { LeadsModule } from './modules/leads/leads.module';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { FieldDefinitionsModule } from './modules/field-definitions/field-defini
     ProjectsModule,
     FieldsModule,
     FieldDefinitionsModule,
+    LeadsModule,
   ],
 })
 export class AppModule {}
