@@ -62,7 +62,7 @@ describe('FieldDefinitionService', () => {
     const created = await service.create({ project_id: projectId, key: 'status', name: 'Status' });
     const found = await service.findById(String(created._id));
     expect(found).toBeTruthy();
-    expect(found.key).toBe('status');
+    expect(found!.key).toBe('status');
   });
 
   it('updates a field-definition', async () => {

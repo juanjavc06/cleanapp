@@ -49,7 +49,7 @@ describe('MongoFieldDefinitionRepository', () => {
 
     const found = await repository.findById(String(created._id));
     expect(found).toBeTruthy();
-    expect(found.key).toBe('status');
+    expect(found!.key).toBe('status');
   });
 
   it('should update a field definition', async () => {
