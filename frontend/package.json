@@ -34,6 +34,7 @@
     "lucide-react": "^0.517.0",
     "next": "15.3.4",
     "next-themes": "^0.4.6",
+    "nextjs-toploader": "^3.9.17",
     "react": "^19.0.0",
     "react-color": "^2.19.3",
     "react-day-picker": "^9.8.0",

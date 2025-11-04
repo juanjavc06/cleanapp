@@ -7,8 +7,10 @@ import { ProjectsModule } from './modules/projects/project.module';
 import { MongooseModule } from '@nestjs/mongoose';
 import { FieldsModule } from './modules/fields/fields.module';
 import { FieldDefinitionsModule } from './modules/field-definitions/field-definitions.module';
-import { LeadsModule } from './modules/leads/leads.module';
+// import { LeadsModule } from './modules/leads/leads.module';
+import { AccountsModule } from './modules/accounts/accounts.module';
 import { ViewsModule } from './modules/views/views.module';
+import { SeedsModule } from './seeds/seeds.module';
 
 @Module({
   imports: [
@@ -20,7 +22,8 @@ import { ViewsModule } from './modules/views/views.module';
     ProjectsModule,
     FieldsModule,
     FieldDefinitionsModule,
-    LeadsModule,
+    AccountsModule,
+    SeedsModule,
     ViewsModule,
   ],
 })

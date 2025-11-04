@@ -58,14 +58,14 @@ export default function AdminSidebar() {
         <NavItem href="/admin/usuarios" label="Usuarios" Icon={Users} />
         <NavItem href="/admin/roles" label="Roles" Icon={Shield} />
         <NavItem href="/admin/projects" label="Projectos" Icon={Folder} />
-        {/* Prospects submenu */}
+        {/* Leads submenu */}
         <div className="space-y-1">
           <button
             onClick={() => !collapsed && setProspectsOpen((v) => !v)}
             className="flex w-full items-center gap-2 p-2 rounded hover:bg-muted"
           >
             <List className="size-4" />
-            {!collapsed && <span className="flex-1 text-left">Prospectos</span>}
+            {!collapsed && <span className="flex-1 text-left">Leads</span>}
             {!collapsed && (
               <ChevronDown
                 className={`size-4 transition-transform ${prospectsOpen ? "rotate-180" : "rotate-0"}`}
@@ -75,13 +75,13 @@ export default function AdminSidebar() {
           {/* Children hidden when collapsed */}
           {!collapsed && prospectsOpen && (
             <div className="ml-6 flex flex-col gap-1">
-              <Link href="/admin/prospects" className="flex items-center gap-2 p-2 rounded hover:bg-muted">
+              <Link href="/admin/leads" className="flex items-center gap-2 p-2 rounded hover:bg-muted">
                 <span>Lista</span>
               </Link>
-              <Link href="/admin/prospects/details" className="flex items-center gap-2 p-2 rounded hover:bg-muted">
+              <Link href="/admin/leads/details" className="flex items-center gap-2 p-2 rounded hover:bg-muted">
                 <span>Detalles</span>
               </Link>
-              <Link href="/admin/prospects/board" className="flex items-center gap-2 p-2 rounded hover:bg-muted">
+              <Link href="/admin/leads/board" className="flex items-center gap-2 p-2 rounded hover:bg-muted">
                 <span>Board</span>
               </Link>
             </div>
