@@ -12,6 +12,7 @@ import { AccountsModule } from './modules/accounts/accounts.module';
 import { ViewsModule } from './modules/views/views.module';
 import { SeedsModule } from './seeds/seeds.module';
 import { ProjectCategoriesModule } from './modules/project-categories/project-categories.module';
+import { TasksModule } from './modules/tasks/task.module';
 
 @Module({
   imports: [
@@ -27,6 +28,7 @@ import { ProjectCategoriesModule } from './modules/project-categories/project-ca
     SeedsModule,
     ViewsModule,
     ProjectCategoriesModule,
+    TasksModule,
   ],
 })
 export class AppModule {}

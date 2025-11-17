@@ -9,6 +9,8 @@ import { ViewSchema } from '../modules/views/infrastructure/database/schemas/vie
 import { UserSchema } from '../modules/users/infrastructure/database/schemas/user.schema';
 import { ProjectCategorySchema } from '../modules/project-categories/infrastructure/database/schemas/project-category.schema';
 import { ProjectCategoryTemplatesSeeder } from './templates/category-project-templates.seeder';
+import { OptionalTaskSchema } from '../modules/tasks/infrastructure/database/schemas/optional-task.schema';
+import { TaskTemplatesSeeder } from './templates/task-templates.seeder';
 
 @Module({
   imports: [
@@ -20,9 +22,10 @@ import { ProjectCategoryTemplatesSeeder } from './templates/category-project-tem
       { name: 'View', schema: ViewSchema },
       { name: 'User', schema: UserSchema },
       { name: 'ProjectCategory', schema: ProjectCategorySchema },
+      { name: 'OptionalTask', schema: OptionalTaskSchema },
     ]),
   ],
-  providers: [FieldTemplatesSeeder, ProjectCategoryTemplatesSeeder],
+  providers: [FieldTemplatesSeeder, ProjectCategoryTemplatesSeeder, TaskTemplatesSeeder],
 })
 export class SeedsModule {}
 

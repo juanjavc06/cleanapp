@@ -8,6 +8,7 @@ import { MongoProjectRepository } from './infrastructure/database/repositories/p
 import { ProjectSchema } from './infrastructure/database/schemas/project.schema';
 import { StorageModule } from '../storage/storage.module';
 import { ProjectCategoriesModule } from '../project-categories/project-categories.module';
+import { TasksModule } from '../tasks/task.module';
 import { ScaffoldingService } from './application/services/scaffolding.service';
 import { StorageLocations } from '../storage/storage-locations';
 import { FieldDefinitionSchema } from '../field-definitions/infrastructure/database/schemas/field-definition.schema';
@@ -24,6 +25,7 @@ import { ViewSchema } from '../views/infrastructure/database/schemas/view.schema
         ]),
         StorageModule,
         ProjectCategoriesModule,
+        TasksModule,
     ],
     controllers: [ProjectController],
     providers: [

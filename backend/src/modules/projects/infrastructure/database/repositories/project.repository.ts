@@ -19,8 +19,15 @@ export class MongoProjectRepository implements ProjectRepository {
 
     async findPaginated(query: PaginationQueryDto<ProjectFilterDto>): Promise<PaginatedResult<Project>> {
         const { page = 1, limit = 10, search, sorts, filters = {} } = query;
-        const { ...rest } = filters as ProjectFilterDto;
-        const mongoFilters: any = { ...rest };
+        const { isTemplate, ...rest } = filters as ProjectFilterDto;
+
+        // Por defecto, ocultar proyectos plantilla (isTemplate: true)
+        // Solo si el cliente envía explícitamente isTemplate, usamos ese valor.
+        const mongoFilters: any = {
+            ...rest,
+            ...(typeof isTemplate === 'boolean' ? { isTemplate } : { isTemplate: false }),
+        };
+
         if (search) {
             const regex = new RegExp(search, "i");
             mongoFilters.$or = [{ name: regex }, { description: regex }];
@@ -37,7 +44,8 @@ export class MongoProjectRepository implements ProjectRepository {
     }
 
     async findAll(): Promise<Project[]> {
-        return this.projectModel.find();
+        // Ocultar proyectos plantilla también en listados simples
+        return this.projectModel.find({ isTemplate: false });
     }
 
     async update(id: string, data: Partial<Project>): Promise<Project | null> {

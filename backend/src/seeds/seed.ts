@@ -3,6 +3,10 @@ import { RoleSchema } from '../modules/roles/infrastructure/database/schemas/rol
 import { UserSchema } from '../modules/users/infrastructure/database/schemas/user.schema';
 import { hashPassword } from '../shared/utils/password-hash';
 
+// Seeder de roles y usuarios base
+// - Crea los roles "Admin" y "User".
+// - Crea dos usuarios ejemplo (Admin Root y John Doe) con password 123456.
+// - Úsalo en entornos de desarrollo para tener credenciales iniciales.
 async function seed() {
   const uri = process.env.MONGO_URI ?? 'mongodb://localhost/leadconnect';
   await mongoose.connect(uri);
@@ -10,8 +14,9 @@ async function seed() {
   const Role = mongoose.model('Role', RoleSchema);
   const User = mongoose.model('User', UserSchema);
 
-
+  // Elimina todos los roles existentes
   await Role.deleteMany({});
+  // Inserta los roles base
   const roles = await Role.insertMany([
     { name: 'Admin', description: 'Administrador', editable: false, type: 1 },
     { name: 'User', description: 'Usuario', editable: true, type: 0 },
@@ -20,7 +25,9 @@ async function seed() {
   const admin = roles.find(r => r.name === 'Admin');
   const userRole = roles.find(r => r.name === 'User');
 
+  // Elimina todos los usuarios existentes
   await User.deleteMany({});
+  // Inserta los usuarios ejemplo
   await User.insertMany([
     {
       name: 'Admin',
@@ -44,7 +51,10 @@ async function seed() {
   await mongoose.disconnect();
 }
 
-seed().catch(err => {
-  console.error(err);
-  process.exit(1);
-});
+// EJECUCIÓN DEL SEEDER
+// - Descomenta el bloque siguiente para ejecutar este seeder directamente con `ts-node` o `node`.
+// - Vuelve a comentarlo cuando ya no lo necesites para evitar resembrar datos cada vez.
+// seed().catch(err => {
+//   console.error(err);
+//   process.exit(1);
+// });
