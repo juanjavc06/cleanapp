@@ -1,3 +1,12 @@
+# Documentation moved
+
+This file is kept for backwards compatibility. Please refer to the centralized docs:
+
+- DOCS index: ./DOCS/README.md
+- Backend docs: ./DOCS/backend.md
+- Frontend docs: ./DOCS/frontend.md
+- Database schemas and relations: ./backend/README.database.md
+
 # LeadConnect Monorepo – Agents Overview and Glossary
 
 This monorepo contains two primary applications that work together:

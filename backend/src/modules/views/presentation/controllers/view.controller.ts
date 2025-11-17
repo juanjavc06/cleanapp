@@ -14,6 +14,11 @@ export class ViewController {
     return this.service.findAll();
   }
 
+  @Get('default/:project_id')
+  getDefault(@Param('project_id', ParseObjectIdPipe) project_id: string): Promise<View | null> {
+    return this.service.getDefaultByProject(project_id);
+  }
+
   @Get(':id')
   findOne(@Param('id', ParseObjectIdPipe) id: string): Promise<View | null> {
     return this.service.findById(id);
@@ -37,3 +42,4 @@ export class ViewController {
     return this.service.delete(id);
   }
 }
+

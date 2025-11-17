@@ -8,8 +8,10 @@ import { FileStorageInterface } from './modules/storage/application/interfaces/f
 import { Express } from 'express';
 import mongoose from 'mongoose';
 import { FieldTemplatesSeeder } from './seeds/templates/field-templates.seeder';
+import { ProjectCategoryTemplatesSeeder } from './seeds/templates/category-project-templates.seeder';
 
 dotenv.config();
+
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, new ExpressAdapter());
@@ -31,6 +33,16 @@ async function bootstrap() {
 
   console.log(`Application is running on port ${process.env.PORT}`);
 
+  // Seeder opcional de categorías + proyecto plantilla.
+  // Modo 1 (recomendado): habilitar por variable de entorno solo cuando se requiera.
+  if (process.env.SEED_CATEGORIES === 'true') {
+    const catSeeder = app.get(ProjectCategoryTemplatesSeeder);
+    await catSeeder.run();
+  }
+
+  // Modo 2 (manual, temporal): descomentar para ejecutar una sola vez y luego volver a comentar.
+  // const catSeeder = app.get(ProjectCategoryTemplatesSeeder)
+  // await catSeeder.run()
 
   // after app creation and before listen
   // const seeder = app.get(FieldTemplatesSeeder) 
@@ -43,4 +55,3 @@ try {
 } catch (error) {
   console.log(error);
 }
-

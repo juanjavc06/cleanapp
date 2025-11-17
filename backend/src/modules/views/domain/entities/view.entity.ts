@@ -6,6 +6,7 @@ export class View {
     public sorts?: any,
     public columns?: any,
     public view_template_id?: string,
+    public is_default?: boolean,
   ) {}
 
   static create(props: Partial<View>): View {
@@ -16,6 +17,7 @@ export class View {
       props.sorts,
       props.columns,
       props.view_template_id ? String(props.view_template_id) : undefined,
+      props.is_default,
     );
   }
 
@@ -27,6 +29,7 @@ export class View {
       obj?.sorts,
       obj?.columns,
       obj?.view_template_id ? String(obj.view_template_id) : undefined,
+      obj?.is_default,
     );
   }
 }

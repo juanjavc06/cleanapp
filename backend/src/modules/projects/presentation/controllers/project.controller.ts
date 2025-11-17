@@ -1,4 +1,4 @@
-import { Controller, Post, Put, Delete, Get, Body, Param, HttpCode, HttpStatus, Query, Res } from '@nestjs/common';
+import { Controller, Post, Put, Delete, Get, Body, Param, HttpCode, HttpStatus, Query, Res, UploadedFiles, UseInterceptors } from '@nestjs/common';
 import { ParseObjectIdPipe } from '@nestjs/mongoose';
 import { Response } from 'express';
 import { ProjectService } from '../../application/services/project.service';
@@ -9,6 +9,7 @@ import { PaginationQueryDto } from "src/shared/application/dtos/pagination-query
 import { PaginatedResult } from "src/shared/application/dtos/paginationMeta.dto";
 import { ProjectFilterDto } from "../../application/dto/project-filters.dto";
 import { Project } from "../../domain/entities/project.entity";
+import { FileFieldsInterceptor } from '@nestjs/platform-express';
 
 @Controller('projects')
 export class ProjectController {
@@ -34,18 +35,49 @@ export class ProjectController {
     
     @Post('/create')
     @HttpCode(HttpStatus.CREATED)
-    async createUser(
+    @UseInterceptors(FileFieldsInterceptor([
+      { name: 'imagen', maxCount: 1 },
+      { name: 'logo', maxCount: 1 },
+      { name: 'banner', maxCount: 1 },
+    ]))
+    async createProject(
+        @UploadedFiles() files: { imagen?: Express.Multer.File[]; logo?: Express.Multer.File[]; banner?: Express.Multer.File[] },
         @Body() createdProject: CreateProjectDto,
     ) {
-        return this.projectService.createProject(createdProject);
+        const image = files?.imagen?.[0] || files?.logo?.[0];
+        const banner = files?.banner?.[0];
+        const normalized: CreateProjectDto = {
+          name: (createdProject as any).name ?? (createdProject as any).nombre,
+          description: (createdProject as any).description ?? (createdProject as any).descripcion,
+          content: (createdProject as any).content ?? (createdProject as any).contenido,
+          active: (createdProject as any).active,
+          categoryId: (createdProject as any).categoryId,
+          applyTemplate: (createdProject as any).applyTemplate,
+        } as any;
+        return this.projectService.createProject(normalized as any, image, banner);
     }
 
     @Put(':id')
+    @UseInterceptors(FileFieldsInterceptor([
+      { name: 'imagen', maxCount: 1 },
+      { name: 'logo', maxCount: 1 },
+      { name: 'banner', maxCount: 1 },
+    ]))
     update(
         @Param('id', ParseObjectIdPipe) id: string,
+        @UploadedFiles() files: { imagen?: Express.Multer.File[]; logo?: Express.Multer.File[]; banner?: Express.Multer.File[] },
         @Body() dto: UpdateProjectDto,
     ) {
-        return this.projectService.updateProject(id, dto);
+        const image = files?.imagen?.[0] || files?.logo?.[0];
+        const banner = files?.banner?.[0];
+        const normalized: UpdateProjectDto = {
+          name: (dto as any).name ?? (dto as any).nombre,
+          description: (dto as any).description ?? (dto as any).descripcion,
+          content: (dto as any).content ?? (dto as any).contenido,
+          active: (dto as any).active,
+          categoryId: (dto as any).categoryId,
+        } as any;
+        return this.projectService.updateProject(id, normalized, image, banner);
     }
 
     @Delete(':id')

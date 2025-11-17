@@ -7,6 +7,8 @@ import { FieldTemplatesSeeder } from './templates/field-templates.seeder';
 import { AccountSchema } from '../modules/accounts/infrastructure/database/schemas/account.schema';
 import { ViewSchema } from '../modules/views/infrastructure/database/schemas/view.schema';
 import { UserSchema } from '../modules/users/infrastructure/database/schemas/user.schema';
+import { ProjectCategorySchema } from '../modules/project-categories/infrastructure/database/schemas/project-category.schema';
+import { ProjectCategoryTemplatesSeeder } from './templates/category-project-templates.seeder';
 
 @Module({
   imports: [
@@ -17,8 +19,10 @@ import { UserSchema } from '../modules/users/infrastructure/database/schemas/use
       { name: 'Account', schema: AccountSchema },
       { name: 'View', schema: ViewSchema },
       { name: 'User', schema: UserSchema },
+      { name: 'ProjectCategory', schema: ProjectCategorySchema },
     ]),
   ],
-  providers: [FieldTemplatesSeeder],
+  providers: [FieldTemplatesSeeder, ProjectCategoryTemplatesSeeder],
 })
 export class SeedsModule {}
+

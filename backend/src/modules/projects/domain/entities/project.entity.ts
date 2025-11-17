@@ -6,6 +6,9 @@ export class Project {
         public name: string,
         public description: string | undefined,
         public active: boolean,
+        public image?: string | null,
+        public banner?: string | null,
+        public content?: string | undefined,
     ) {}
 
     static create(props: ProjectProps): Project {
@@ -14,6 +17,9 @@ export class Project {
             props.name,
             props.description,
             props.active ?? true,
+            props.image ?? null,
+            props.banner ?? null,
+            props.content,
         );
     }
 }

@@ -3,4 +3,8 @@ export const StorageLocations = {
         Avatar: 'users/avatar',
         IDDocumentation: 'users/id-documentation',
     },
+    Project: {
+        Image: 'projects/image',
+        Banner: 'projects/banner',
+    },
 } as const;

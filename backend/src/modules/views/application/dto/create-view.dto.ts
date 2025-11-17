@@ -1,4 +1,4 @@
-import { IsMongoId, IsOptional, IsString } from 'class-validator';
+import { IsBoolean, IsMongoId, IsOptional, IsString } from 'class-validator';
 
 export class CreateViewDto {
   @IsMongoId()
@@ -17,4 +17,8 @@ export class CreateViewDto {
   @IsOptional()
   @IsMongoId()
   view_template_id?: string;
+
+  @IsOptional()
+  @IsBoolean()
+  is_default?: boolean;
 }

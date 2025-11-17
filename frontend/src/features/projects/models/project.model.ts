@@ -4,4 +4,7 @@ export interface Project {
   description?: string
   active?: boolean
   image?: string
+  banner?: string
+  content?: string
+  categoryId?: string
 }

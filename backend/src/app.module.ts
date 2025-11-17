@@ -11,6 +11,7 @@ import { FieldDefinitionsModule } from './modules/field-definitions/field-defini
 import { AccountsModule } from './modules/accounts/accounts.module';
 import { ViewsModule } from './modules/views/views.module';
 import { SeedsModule } from './seeds/seeds.module';
+import { ProjectCategoriesModule } from './modules/project-categories/project-categories.module';
 
 @Module({
   imports: [
@@ -25,6 +26,7 @@ import { SeedsModule } from './seeds/seeds.module';
     AccountsModule,
     SeedsModule,
     ViewsModule,
+    ProjectCategoriesModule,
   ],
 })
 export class AppModule {}

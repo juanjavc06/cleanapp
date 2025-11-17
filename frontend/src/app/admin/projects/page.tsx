@@ -10,7 +10,7 @@ import { FiPlus, FiEdit, FiTrash, FiDownload, FiArrowUp, FiArrowDown, FiFilter }
 import { usePagination } from "@/hooks/use-pagination"
 import type { Project } from "@/features/projects/models/project.model"
 import { getProjects, deleteProject } from "@/features/projects/services/project.service"
-import { ProjectDialog } from "@/features/projects/components"
+import { ProjectDialog, ProjectDrawer } from "@/features/projects/components"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { toast } from "sonner"
 import { showError } from "@/components/showError"
@@ -25,6 +25,7 @@ export default function ProjectsPage() {
   const [dialogOpen, setDialogOpen] = useState(false)
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
   const [drawerOpen, setDrawerOpen] = useState(false)
+  const [createDrawerOpen, setCreateDrawerOpen] = useState(false)
 
     const { controls, setFilterControl, removeControl } = useControls({
     onFilterChange: (key, value) => setFilter(key, value),
@@ -138,7 +139,7 @@ export default function ProjectsPage() {
             </Button>
           </div>
           <div className="flex items-center gap-2 w-full sm:w-auto">
-            <Button onClick={() => { setSelectedProject(null); setDialogOpen(true) }}>
+            <Button onClick={() => { setSelectedProject(null); setCreateDrawerOpen(true) }}>
               <FiPlus className="mr-2" />
               Agregar proyecto
             </Button>
@@ -152,7 +153,7 @@ export default function ProjectsPage() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Imagen</TableHead>
+              <TableHead>Logo o imagen representativa</TableHead>
               <TableHead
                 onClick={() => toggleSort('name')}
                 className="cursor-pointer select-none"
@@ -184,7 +185,7 @@ export default function ProjectsPage() {
                 <TableCell>{p.description}</TableCell>
                 <TableCell className="flex gap-2 justify-end">
                   <Tooltip>
-                    <TooltipTrigger>
+                    <TooltipTrigger asChild>
                       <Button
                         variant="outline"
                         size="icon"
@@ -197,7 +198,7 @@ export default function ProjectsPage() {
                     <TooltipContent>Editar</TooltipContent>
                   </Tooltip>
                   <Tooltip>
-                    <TooltipTrigger>
+                    <TooltipTrigger asChild>
                       <Button
                         variant="outline"
                         size="icon"
@@ -228,6 +229,15 @@ export default function ProjectsPage() {
           schema={filterSchema}
           onChange={handleFilterChange}
           onClear={handleClearFilters}
+        />
+        <ProjectDrawer
+          open={createDrawerOpen}
+          onOpenChange={setCreateDrawerOpen}
+          project={null}
+          onSaved={() => {
+            setCreateDrawerOpen(false)
+            loadProjects()
+          }}
         />
         <ProjectDialog
           open={dialogOpen}

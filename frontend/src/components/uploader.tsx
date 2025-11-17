@@ -3,6 +3,7 @@
 import { getURLFile } from "@/lib/get-url-file"
 import { FileModel } from "@/models/file"
 import { useEffect, useState } from "react"
+import { ImageCropUpload } from "@/components/controllers/ImageCropUpload"
 
 export type FileValue = File | FileModel | null | undefined
 
@@ -12,6 +13,10 @@ export interface UploaderProps {
     /** Devuelvo: File | FileModel | null (null = eliminado) */
     onChange: (value: FileValue) => void
     maxMB?: number
+    accept?: string
+    className?: string
+    placeholder?: string
+    cropSquare?: boolean
 }
 
 export default function Uploader({
@@ -19,11 +24,17 @@ export default function Uploader({
     value,
     onChange,
     maxMB = 2,
+    accept = "image/*",
+    className = "",
+    placeholder = "Subir archivo",
+    cropSquare = false,
 }: UploaderProps) {
 
 
     console.log("value", value)
     const [preview, setPreview] = useState<string | null>(null)
+    const [cropOpen, setCropOpen] = useState(false)
+    const [pendingFile, setPendingFile] = useState<File | null>(null)
 
 
 
@@ -46,33 +57,38 @@ export default function Uploader({
     }, [value])
 
     /* ---------- handlers ---------- */
-    const handleSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const handleSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0]
         if (!file) return
         if (file.size > maxMB * 1024 ** 2) {
             alert(`Máx. ${maxMB} MB`)
             return
         }
-        onChange(file) // parent recibe File (reemplaza FileModel)
+        if (cropSquare) {
+            setPendingFile(file)
+            setCropOpen(true)
+        } else {
+            onChange(file)
+        }
     }
 
     // const handleDelete =
 
     /* ---------- render ---------- */
     return (
-        <div className="relative w-full h-full">
+        <div className={`relative w-full h-full ${className}`}>
             <label className="block w-full h-full border border-dashed rounded-md overflow-hidden cursor-pointer">
                 {preview ? (
                     <img src={preview} alt="preview" className="w-full h-full object-cover" />
                 ) : (
-                    <span className="flex items-center justify-center w-full h-full text-xs text-gray-400">
-                        Subir archivo
+                    <span className="flex items-center justify-center w-full h-full text-xs text-gray-400 p-4">
+                        {placeholder}
                     </span>
                 )}
                 <input
                     type="file"
                     name={name}
-                    accept="image/*"
+                    accept={accept}
                     className="absolute inset-0 opacity-0"
                     onChange={handleSelect}
                 />
@@ -101,6 +117,19 @@ export default function Uploader({
                     </button>
                 )}
             </label>
+            {cropSquare && (
+                <ImageCropUpload
+                  open={cropOpen}
+                  file={pendingFile}
+                  onCancel={() => { setCropOpen(false); setPendingFile(null) }}
+                  onConfirm={(cropped) => { onChange(cropped); setCropOpen(false); setPendingFile(null) }}
+                  title="Recortar logo"
+                  aspect={1}
+                />
+            )}
         </div>
     )
 }
+
+// El recorte ahora se maneja con ImageCropUpload modal
+

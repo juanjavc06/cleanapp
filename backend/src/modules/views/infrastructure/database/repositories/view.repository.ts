@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { FilterQuery, Model } from 'mongoose';
 import { View } from '../../../domain/entities/view.entity';
 import { ViewRepository } from '../../../domain/repositories/view.repository';
 
@@ -14,8 +14,8 @@ export class MongoViewRepository implements ViewRepository {
     return View.fromObject(obj);
   }
 
-  async findAll(): Promise<View[]> {
-    const docs = await this.model.find();
+  async findAll(filter?: FilterQuery<any>): Promise<View[]> {
+    const docs = await this.model.find(filter ?? {});
     return docs.map((d) => this.toEntity(d));
   }
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { AuthProvider } from "@/features/auth/providers/auth.provider";
 import NextTopLoader from "nextjs-toploader";
+import { Providers } from "./providers";
 
 import { Toaster } from "@/components/ui/sonner"
  
@@ -29,7 +29,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <NextTopLoader
           color="#ef4444"
@@ -39,7 +39,7 @@ export default function RootLayout({
           easing="ease"
         />
         <Toaster />
-        <AuthProvider>{children}</AuthProvider>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
@@ -26,6 +26,15 @@ type Column = {
 };
 
 export default function LeadsBoardPage() {
+  const [cookieProjectId, setCookieProjectId] = useState<string | null>(null);
+  useEffect(() => {
+    try {
+      const m = document.cookie.match(/(?:^|; )lc_project=([^;]+)/);
+      setCookieProjectId(m ? decodeURIComponent(m[1]) : null);
+    } catch {
+      setCookieProjectId(null);
+    }
+  }, []);
   const columns = useMemo<Column[]>(
     () => [
       {
@@ -99,6 +108,7 @@ export default function LeadsBoardPage() {
 
   return (
     <div className="flex flex-col gap-5 p-6">
+      <div className="text-xs text-muted-foreground">cookie lc_project: {cookieProjectId ?? '(none)'}</div>
       <div className="flex items-center justify-between">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
