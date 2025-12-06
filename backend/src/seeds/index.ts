@@ -1,9 +1,9 @@
 import 'dotenv/config';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from '../app.module';
-import { FieldTemplatesSeeder } from './templates/field-templates.seeder';
-import { ProjectCategoryTemplatesSeeder } from './templates/category-project-templates.seeder';
-import { TaskTemplatesSeeder } from './templates/task-templates.seeder';
+// import { FieldTemplatesSeeder } from './templates/field-templates.seeder';
+// import { ProjectCategoryTemplatesSeeder } from './templates/category-project-templates.seeder';
+// import { TaskTemplatesSeeder } from './templates/task-templates.seeder';
 import './seed';
 
 // Método principal de seeds: aquí decides qué seeders ejecutar

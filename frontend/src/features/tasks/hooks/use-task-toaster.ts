@@ -2,26 +2,17 @@
 
 import { useEffect } from 'react'
 import { toast } from 'sonner'
-import { getTasksSocket } from '../lib/tasks-socket'
+import { getSocket } from '../../../lib/socket'
 
-interface UseTaskToasterProps {
-  projectId?: string | null
-}
-
-export function useTaskToaster({ projectId }: UseTaskToasterProps) {
+export function useTaskToaster() {
   useEffect(() => {
-    if (!projectId) return
-
-    const socket = getTasksSocket()
+    const socket = getSocket('tasks')
 
     const handleStatus = (payload: {
       taskId: string
-      projectId?: string
       status: 'queued' | 'processing' | 'completed' | 'failed'
       error?: string
     }) => {
-      if (!payload.projectId || payload.projectId !== projectId) return
-
       if (payload.status === 'processing' || payload.status === 'queued') {
         toast.loading('Creando proyecto...', { id: payload.taskId })
       }
@@ -42,5 +33,5 @@ export function useTaskToaster({ projectId }: UseTaskToasterProps) {
     return () => {
       socket.off('task-status', handleStatus)
     }
-  }, [projectId])
+  }, [])
 }

@@ -5,7 +5,7 @@ export default function Home() {
   return (
     <main className="min-h-screen w-full bg-background">
       <section className="mx-auto max-w-4xl px-6 py-20 text-center">
-        <h1 className="text-4xl sm:text-5xl font-bold tracking-tight">LeadConnect</h1>
+        <h1 className="text-4xl sm:text-5xl font-bold tracking-tight">Jappy</h1>
         <p className="mt-4 text-muted-foreground text-lg">
           Plataforma para gestionar leads, cuentas y proyectos con una UI modular y dinámica.
         </p>

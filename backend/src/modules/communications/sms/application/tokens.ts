@@ -1,0 +1,1 @@
+export const SMS_CONFIG_ADAPTER = 'SMS_CONFIG_ADAPTER';
