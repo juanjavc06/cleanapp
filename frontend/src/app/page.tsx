@@ -7,11 +7,11 @@ export default function Home() {
       <section className="mx-auto max-w-4xl px-6 py-20 text-center">
         <h1 className="text-4xl sm:text-5xl font-bold tracking-tight">Jappy</h1>
         <p className="mt-4 text-muted-foreground text-lg">
-          Plataforma para gestionar leads, cuentas y proyectos con una UI modular y dinámica.
+          Plataforma para gestionar clientes, cuentas y proyectos con una UI modular y dinámica.
         </p>
         <div className="mt-8 flex items-center justify-center gap-3">
-          <Link href="/admin/leads">
-            <Button size="lg">Ir a Leads</Button>
+          <Link href="/admin/customers">
+            <Button size="lg">Ir a Clientes</Button>
           </Link>
           <Link href="/auth/login">
             <Button variant="outline" size="lg">Iniciar sesión</Button>

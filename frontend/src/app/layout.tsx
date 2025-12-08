@@ -20,7 +20,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Jappy",
-  description: "Jappy – Plataforma para gestionar leads, cuentas y proyectos",
+  description: "Jappy – Plataforma para gestionar clientes, cuentas y proyectos",
 };
 
 export default function RootLayout({

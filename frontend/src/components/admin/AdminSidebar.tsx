@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { useEffect, useState } from "react"
 import { useSearchParams } from "next/navigation"
-import { Users, Shield, Folder, ChevronLeft, ChevronRight, List, ChevronDown } from "lucide-react"
+import { Users, Shield, Folder, ChevronLeft, ChevronRight, List } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -18,7 +18,6 @@ import type { Project } from "@/features/projects/models/project.model"
 
 export default function AdminSidebar() {
   const [collapsed, setCollapsed] = useState(false)
-  const [prospectsOpen, setProspectsOpen] = useState(true)
   const [projects, setProjects] = useState<Project[]>([])
   const searchParams = useSearchParams()
   // const { currentProjectId, setProject } = useProject()
@@ -109,38 +108,7 @@ export default function AdminSidebar() {
         <NavItem href="/admin/usuarios" label="Usuarios" Icon={Users} />
         <NavItem href="/admin/roles" label="Roles" Icon={Shield} />
         <NavItem href="/admin/projects" label="Projectos" Icon={Folder} />
-        {/* Leads submenu */}
-        <div className="space-y-1">
-          <button
-            onClick={() => !collapsed && setProspectsOpen((v) => !v)}
-            className="flex w-full items-center gap-2 p-2 rounded hover:bg-muted"
-          >
-            <List className="size-4" />
-            {!collapsed && <span className="flex-1 text-left">Leads</span>}
-            {!collapsed && (
-              <ChevronDown
-                className={`size-4 transition-transform ${prospectsOpen ? "rotate-180" : "rotate-0"}`}
-              />
-            )}
-          </button>
-          {/* Children hidden when collapsed */}
-          {!collapsed && prospectsOpen && (
-            <div className="ml-6 flex flex-col gap-1">
-              {/* <Link href="/admin/leads" className="flex items-center gap-2 p-2 rounded hover:bg-muted">
-                <span>Lista</span>
-              </Link> */}
-              {/* <Link href="/admin/leads/details" className="flex items-center gap-2 p-2 rounded hover:bg-muted">
-                <span>Detalles</span>
-              </Link> */}
-              <Link href="/admin/leads" className="flex items-center gap-2 p-2 rounded hover:bg-muted">
-                <span>Leads</span>
-              </Link>
-              <Link href="/admin/leads/board" className="flex items-center gap-2 p-2 rounded hover:bg-muted">
-                <span>Board</span>
-              </Link>
-            </div>
-          )}
-        </div>
+        <NavItem href="/admin/customers" label="Clientes" Icon={List} />
       </nav>
     </aside>
   )
